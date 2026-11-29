@@ -80,6 +80,9 @@
   .conta.pessoal{ background:var(--tintaP); border-left-color:var(--laranja); }
   .conta.pulada{ background:var(--cinza); border-left-color:var(--cinzaTx); }
   .conta.paga{ opacity:.55; }
+  .conta.prioritaria{ background:#fdecea; border-left-color:#c62a12; }
+  .conta.prioritaria .nome{ color:#a3240f; }
+  .miniBtn.prio.on{ background:#c62a12; color:#fff; opacity:1; font-weight:700; }
   .linhaTopo{ display:flex; align-items:flex-start; gap:6px; }
   .alca{ touch-action:none; cursor:grab; padding:2px 3px; flex-shrink:0; display:flex; align-items:center; }
   .alca:active{ cursor:grabbing; }
@@ -507,7 +510,7 @@
     var cor = c.tipo === "empresa" ? "#10607a" : "#c2693f";
     var st = statusDe(c, dataCol);
     var wrap = document.createElement("div");
-    wrap.className = "conta " + c.tipo + (st==="paga" ? " paga" : "") + (st==="pulada" ? " pulada" : "") + (estaSel(c, dataCol) ? " sel" : "");
+    wrap.className = "conta " + c.tipo + (st==="paga" ? " paga" : "") + (st==="pulada" ? " pulada" : "") + (c.prioridade ? " prioritaria" : "") + (estaSel(c, dataCol) ? " sel" : "");
     wrap.style.setProperty("--fg", "#2a333c");
     wrap.style.setProperty("--ctrl", "rgba(42,51,60,.14)");
     wrap.dataset.occ = occKey(c, dataCol);
@@ -561,6 +564,13 @@
 
     var acoes = document.createElement("div");
     acoes.className = "acoes";
+
+    var prio = document.createElement("button");
+    prio.className = "miniBtn prio" + (c.prioridade ? " on" : "");
+    prio.title = c.prioridade ? "Tirar prioridade" : "Marcar como prioritária";
+    prio.textContent = "!";
+    prio.addEventListener("click", function(){ c.prioridade = !c.prioridade; salvar(); render(); });
+    acoes.appendChild(prio);
 
     var pular = document.createElement("button");
     pular.className = "miniBtn pular" + (st==="pulada" ? " on" : "");
