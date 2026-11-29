@@ -77,6 +77,8 @@
   .rodapeDia .val{ font-family:var(--serif); font-weight:700; font-size:14px; color:var(--vinho); }
   .rodapeDia .prio{ display:none; }
   .rodapeDia .prio .rot, .rodapeDia .prio .val{ color:#c62a12; }
+  .rodapeDia .aten{ display:none; }
+  .rodapeDia .aten .rot, .rodapeDia .aten .val{ color:#b07400; }
 
   .conta{ border-radius:9px; padding:6px 7px; background:var(--carta); border:1px solid rgba(35,43,51,.10); border-left:4px solid var(--cinzaTx); box-shadow:0 1px 2px rgba(35,43,51,.09); }
   .conta.empresa{ background:var(--tintaE); border-left-color:var(--vermelho); }
@@ -85,7 +87,10 @@
   .conta.paga{ opacity:.55; }
   .conta.prioritaria{ background:#fdecea; border-left-color:#c62a12; }
   .conta.prioritaria .nome{ color:#a3240f; }
-  .miniBtn.prio.on{ background:#c62a12; color:#fff; opacity:1; font-weight:700; }
+  .conta.atencao{ background:#fff6e0; border-left-color:#d79000; }
+  .conta.atencao .nome{ color:#8a5a00; }
+  .miniBtn.prio.alta{ background:#c62a12; color:#fff; opacity:1; font-weight:700; }
+  .miniBtn.prio.media{ background:#d79000; color:#fff; opacity:1; font-weight:700; }
   .linhaTopo{ display:flex; align-items:flex-start; gap:6px; }
   .alca{ touch-action:none; cursor:grab; padding:2px 3px; flex-shrink:0; display:flex; align-items:center; }
   .alca:active{ cursor:grabbing; }
@@ -445,8 +450,18 @@
   var hoje = new Date(); hoje.setHours(0,0,0,0);
   var tipoNovo = "empresa";
 
-  var refDias = [], refTotDia = [], refPrioDia = [], refEmpresa, refPessoal, refGeral, refPago;
+  var refDias = [], refTotDia = [], refPrioDia = [], refAtenDia = [], refEmpresa, refPessoal, refGeral, refPago;
 
+  function nivelPrio(c){
+    if(c.prioridade === true || c.prioridade === "alta") return "alta";
+    if(c.prioridade === "media") return "media";
+    return "";
+  }
+  function proximoNivel(nivel){
+    if(nivel === "alta") return "media";
+    if(nivel === "media") return false;
+    return "alta";
+  }
   function contasDoDia(data){
     var y=data.getFullYear(), m=data.getMonth(), dd=data.getDate();
     var ym=chaveMes(y,m), ymd=chaveDia(data), ult=ultimoDia(y,m);
@@ -466,16 +481,20 @@
     var e=0, p=0, pago=0;
     for(var i=0;i<7;i++){
       var d = refDias[i];
-      var td = 0, prio = 0;
+      var td = 0, prio = 0, aten = 0;
       contasDoDia(d).forEach(function(c){
-        var st = statusDe(c, d), v = parseValor(valorDe(c, d));
-        if(st === "aberta"){ td += v; if(c.prioridade) prio += v; if(c.tipo==="empresa") e += v; else p += v; }
+        var st = statusDe(c, d), v = parseValor(valorDe(c, d)), nv = nivelPrio(c);
+        if(st === "aberta"){ td += v; if(nv==="alta") prio += v; else if(nv==="media") aten += v; if(c.tipo==="empresa") e += v; else p += v; }
         else if(st === "paga"){ pago += v; }
       });
       if(refTotDia[i]) refTotDia[i].textContent = "R$ " + formatValor(td);
       if(refPrioDia[i]){
         refPrioDia[i].querySelector(".val").textContent = "R$ " + formatValor(prio);
         refPrioDia[i].style.display = prio > 0 ? "flex" : "none";
+      }
+      if(refAtenDia[i]){
+        refAtenDia[i].querySelector(".val").textContent = "R$ " + formatValor(aten);
+        refAtenDia[i].style.display = aten > 0 ? "flex" : "none";
       }
     }
     refEmpresa.textContent = "R$ " + formatValor(e);
@@ -517,7 +536,8 @@
     var cor = c.tipo === "empresa" ? "#10607a" : "#c2693f";
     var st = statusDe(c, dataCol);
     var wrap = document.createElement("div");
-    wrap.className = "conta " + c.tipo + (st==="paga" ? " paga" : "") + (st==="pulada" ? " pulada" : "") + (c.prioridade ? " prioritaria" : "") + (estaSel(c, dataCol) ? " sel" : "");
+    var nvl = nivelPrio(c);
+    wrap.className = "conta " + c.tipo + (st==="paga" ? " paga" : "") + (st==="pulada" ? " pulada" : "") + (nvl==="alta" ? " prioritaria" : "") + (nvl==="media" ? " atencao" : "") + (estaSel(c, dataCol) ? " sel" : "");
     wrap.style.setProperty("--fg", "#2a333c");
     wrap.style.setProperty("--ctrl", "rgba(42,51,60,.14)");
     wrap.dataset.occ = occKey(c, dataCol);
@@ -572,11 +592,12 @@
     var acoes = document.createElement("div");
     acoes.className = "acoes";
 
+    var nivel = nivelPrio(c);
     var prio = document.createElement("button");
-    prio.className = "miniBtn prio" + (c.prioridade ? " on" : "");
-    prio.title = c.prioridade ? "Tirar prioridade" : "Marcar como prioritária";
+    prio.className = "miniBtn prio" + (nivel ? " " + nivel : "");
+    prio.title = nivel === "alta" ? "Prioritária (vermelho) · clique para atenção" : (nivel === "media" ? "Atenção (amarelo) · clique para tirar" : "Marcar como prioritária");
     prio.textContent = "!";
-    prio.addEventListener("click", function(){ c.prioridade = !c.prioridade; salvar(); render(); });
+    prio.addEventListener("click", function(){ c.prioridade = proximoNivel(nivel); salvar(); render(); });
     acoes.appendChild(prio);
 
     var pular = document.createElement("button");
@@ -648,7 +669,7 @@
   function render(){
     var grade = document.getElementById("grade");
     grade.innerHTML = "";
-    refDias = []; refTotDia = []; refPrioDia = [];
+    refDias = []; refTotDia = []; refPrioDia = []; refAtenDia = [];
 
     for(var i=0;i<7;i++){
       var data = addDias(inicioSemana, i);
@@ -685,6 +706,12 @@
       linhaPrio.appendChild(prioEl);
       rod.appendChild(linhaPrio);
       refPrioDia.push(linhaPrio);
+      var linhaAten = document.createElement("div"); linhaAten.className = "linha aten";
+      var atenEl = document.createElement("span"); atenEl.className = "val"; atenEl.textContent = "R$ 0,00";
+      linhaAten.innerHTML = '<span class="rot">Atenção</span>';
+      linhaAten.appendChild(atenEl);
+      rod.appendChild(linhaAten);
+      refAtenDia.push(linhaAten);
       var linhaTot = document.createElement("div"); linhaTot.className = "linha";
       var totEl = document.createElement("span"); totEl.className = "val"; totEl.textContent = "R$ 0,00";
       linhaTot.innerHTML = '<span class="rot">A pagar</span>';
