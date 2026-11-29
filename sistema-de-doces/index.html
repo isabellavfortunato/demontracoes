@@ -117,6 +117,10 @@ tfoot td{font-weight:600}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 13px;font-family:var(--body);font-size:14px;cursor:pointer;color:var(--ink)}
 .chip.on{background:var(--mauve);color:#fff;border-color:var(--mauve)}
+a.chip{text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.chips.sub{margin-bottom:18px}
+.chips.sub .chip{font-size:16px;padding:8px 18px}
+.chip .cont{background:var(--rose);color:var(--choc);border-radius:999px;font-size:12px;min-width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
 input,select,textarea{font-family:var(--body);font-size:15px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;color:var(--ink);width:100%}
 textarea{min-height:80px;resize:vertical}
 label{font-size:14px;color:var(--muted);display:block;margin-bottom:4px}
@@ -243,12 +247,11 @@ label{font-size:14px;color:var(--muted);display:block;margin-bottom:4px}
     <div class="topo-dir">
       <nav class="tabs" id="tabs" hidden>
         <a href="#painel">Painel</a>
-        <a href="#vender">Venda na hora</a>
-        <a href="#encomendas">Encomendas</a>
-        <a href="#producao">Produção</a>
-        <a href="#vendas">Relatório de vendas</a>
+        <a href="#vender">Vendas e encomendas</a>
         <a href="#doces">Doces</a>
+        <a href="#producao">Produção</a>
         <a href="#estoque">Estoque</a>
+        <a href="#vendas">Relatório de vendas</a>
         <a href="#compras">Compras</a>
         <a href="#financeiro">Financeiro</a>
         <a href="#configuracoes">Configurações</a>
@@ -652,12 +655,13 @@ V.painel = () => {
 };
 
 /* ---------- vender ---------- */
+const subVendas = ativa => `<div class="chips sub">${[["vender", "Venda na hora"], ["encomendas", "Encomendas"]].map(([k, t]) => `<a class="chip ${ativa === k ? "on" : ""}" href="#${k}">${t}${k === "encomendas" ? ` <span class="cont">${state.encomendas.filter(e => e.status === "aberta").length}</span>` : ""}</a>`).join("")}</div>`;
 V.vender = () => {
   const cats = state.config.categorias || [];
   const ativos = state.doces.filter(p => p.ativo !== false && (state.catPdv === "todos" || p.categoria === state.catPdv));
   const tc = totalPedido();
   const ultimas = state.vendas.filter(v => v.data === hojeIso()).slice().reverse();
-  return `
+  return `${subVendas("vender")}
   <div class="head"><h1>Venda na hora<em>para doces que já estão prontos; pedido com data futura vai em Encomendas</em></h1></div>
   <div class="pdv">
     <div class="pdv-prods">
@@ -697,7 +701,7 @@ V.encomendas = () => {
   const semana = abertas.filter(e => diasAte(e.entrega) <= 7);
   const grupos = {};
   lista.forEach(e => (grupos[e.entrega] ??= []).push(e));
-  return `
+  return `${subVendas("encomendas")}
   <div class="head"><h1>Encomendas<em>pedidos com data de entrega e sinal</em></h1><button class="btn" ${on("click", "formEncomenda")}>Nova encomenda</button></div>
   <div class="grid cards">
     ${kpi("Em aberto", abertas.length, `${brl(soma(abertas, totalEnc))} no total`, "destaque")}
@@ -935,7 +939,8 @@ function render() {
   $("cidadeTopo").textContent = state.config.cidade ? `doceria, ${state.config.cidade}` : "controle da doceria";
   if (state.carregado.size < COLECOES.length + 1) { app.innerHTML = '<div class="loading">Carregando os dados…</div>'; return; }
   const h = (location.hash || "#painel").slice(1), rota = ROTAS.includes(h) ? h : "painel";
-  tabs.querySelectorAll("a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + rota));
+  const aba = rota === "encomendas" ? "vender" : rota;
+  tabs.querySelectorAll("a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + aba));
   const foco = document.activeElement?.id, pos = document.activeElement?.selectionStart;
   app.innerHTML = V[rota]();
   if (["buscaEst", "pdv-o"].includes(foco) && $(foco)) { $(foco).focus(); try { $(foco).setSelectionRange(pos, pos); } catch (e) {} }
