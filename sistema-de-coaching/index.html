@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sistema de coaching e mentoria · Demonstração</title>
+<meta name="theme-color" content="#FFFFFF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Coaching">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAKlElEQVR4Xu3dfWwT5x0H8OfO59e8GTtx3giBQnhbIEVt0kHQoFohMDG6ijbrWtoV/ihbERPaoGwSm9oyJibRFpWp01bEVK1U69aNjrHRUmDpxvv7AoT3QJsQkjjvtuM7++KbiCfGhu+JL3ZsP+fvR/mzNPHdz7/n+zz33B1Xu66HAEQiKIqCIwMR8TguoAbFASgO0E5A5AA1AiEIpIBAChohkAICKWiHQAoIpKAdMgcgc4B2yByAzgHaIXMAZiugHToHqHcOXJUFNegcgOIA7bCfA5A5QDtkDkDmAO3QOQCdA7TD7ZCAzgHaIXMAOgdohwtvoArL54BhBbRDIAV0DtAOgRTQOUA7zFYAnQO0Q+YAdA7QDuscoAqBFDCsgHYIpIDOAdoJ2v+JznEcMZs4i4mzmjmziZNlIgYVSVI8/SGdf/L7oDiII5svLzNNLDUW5QmFuYZ8p8Fk5O4/UoGg0tETauuUG5vla03ByzeD7V0D+i4X7msrW/T9CdWMLzF+tcpaWW4uyhvmN6S5TT5xQTp8VmxoDOjyGKZdcZiM3IJq28LZtjEFw6yJ+91ql/cd9e852K+zoSeNiiNcFk/Ny3TkjMjSn19S9hzs33nA29Wrk3SSLsUx9QHT6qU5xa64dQs1YkD54GPvzgO+oMz8u0r0XxxGgVv2eNbiuRlchJQ5Ulrc8pb3ei9cZzuLcAtfujVSRygF5GTyP1nhmPKAKfF/i6KQP3zqfW+3Rx5gtYWMyOibIkoLhS0v5yWlMgi5s15SOz+zYmIS6jJeRnwMTpaSAuHnq3OzMzVUvywrV78IftEq33bL7d0DoqSIkhJSiM3C2SycI9tQUiCMLhDGjzZGXAiJLIFjWdzpszjynYafrXJGWRne/tBnp/wHz4gXGwOB4NBDgMnIlU8wPTTFPOdhqyPHEPdTkjp0eOEtw8pvXOV02oc+bW2dAzv+6qk76dc0s5ACyqkG6VSDtG1nX1W5ZdFXMh6aalY9o8qd8MEoHXaOH3zbPuSiZyCovLvLs6vOF0taDIXI0XrxaL04dbzphcXZ08oYjhcR6W2zz5LHMmdOt9C/qY3NwU3bu5pa5Xh9oRuuSy+/6Z77sPW7tfZIYxmrrUNDXkt9YwqFFx7Ppv+dJxvENa+741gZd9Wd9L/4WtvBM/7UP1BR0lVxrPymXTDQpgeHz/pfebvTL43UV7nXG9r4Ttf2nb0hXSyg6yeQPlppmz5RPRgS0tAY2LS9Wx75y+y/3+u91hRc/6LTZuEUwnAg1UnnEAzcsm/QBpTuvoFXf9kZzUw1Lk5flH64pcPjY7uB6CSQPlplczloc9c3f9vd6x35pnGPK59La99wGwWOMBtI9TCVHVyozqJ84/cf6z9+XoxLS9DkZktQ03+favSQOSrLLSXqO3cCQeU3H/WyuxKVRHrIHPO+nEE5gn+p87q7Ezqg6AbzxWGz8I+or3qFQuSjv3t1c7YSjPlAOnuGxRxps3jYkXp/e1fcVkLTDfOd45HpVso5++SQL93OaByxHUg5jlSoL3z5JeX0RRFRdNjY7hzjS0xZGaof4cR5f8JWvXSJ7eKgtA1CyJlLki7PWcKwXRwTxtC2UFy4huKICdsv4xlXrLrC6/OHbrYEEDhiwXDn4HlSUmBU+/A3bgVRGTFiuDiKXcbBy1qRNbWyfV0jFTBcHLnULcTNbVj7ihXDxUHfX97WieKIFcOBlH6zfHffgILQERuGO4cjm7a7p8eDK7GxYrg4bFbaH9/jYXuLXipguDgoUxVCSDCKGxuBjuELb/S7maUgIkesGO4c9OKQ2X+wTtIxvNmH8qSewWnKSN25lD4Y7hyUVMFxxMCz/GSM1MBwcQSoA4dR9aoLRIvhQBoI0AYOgeeQSGPEcOcQqcWRpeWBTxARw4G010O7emLP4lvakUljwnDn6OihLZCPoi6uQzQYzhyd1OJw2hn+aCmC5c7RTRtWSvIxXYkVw8XR3CZTrslTdhBClBguDr8UalXf0TO2CJ0jVgzPVgghN5oDhbmRN6C7nILTztNzCdCxndquN0mzHrSpfcLyCZa6E7hXdvgYHlYIIfVXaM/rqZhEu8cahsR2cZy7IlKeTF09Q7WpQDTYLg4xoDRcV73n0eUQJo2lPXwShswcbK8xHz/XXzFJ9XnWj83MvHQjCY+K0we2OwchZP8x2lOdFs7OspiZ/4zJwvyBu+0Onr+m2hsybXzNrMxkHVzWMV8chJC9hzyU0/Dc10eZTdgVNhx6KI5Pj3i96i+az3MIT87LGc6xSXu8MvgqIaZ/fP7Qn/b10ptHUZ4x8Z/RbOJdjjvLjIz+8IO7tJn/+XBvj6S+Mcxq4devcPF8Qj9mhpV7Y23h4CWehP7eOP46PQwrhNy5M/bDvT2U5vGlCZaVT+cmbKAYlW1460fF5WVDvDMqxemkOAgh7+7qpj+P9qka+5Pz7Qk4H5PHmbe9WlJWyvz6G9sX3u7lF0Nbd3RsWFVAOf2rnsk18OR3e2g9JkaL5mZ///m8u/fx4mU8qaLuhLfuBG1NjOPIym/lrn7uvycvjvKdwuY1ReuWu+h3eDOE7f0c99u0ra2s1Fzsou30WTIvp2KSZcOv2hqb4vMsSouJWzLf/vxih81y/zAdTohM0k/mCPP5Qz/eenvIBxdPGGPe/lrJuuWufGdMryPKsPG1NfYPXh/3ndrcSJXBtpgOTWq6+rn0ytutP11VyFMr32DgFs3NqZmdffiM72//7Dt+rj/6FxAbBW76JOuC6qy5VVkW/S6/6ieQ3usfJ70bf926fkUB5U78MKPAzanMnFOZKUqh+ivivy77b94KNLcF27uCflEJl4tg4GxWPtduKC0ylRaZppVZKyZbo6yJ8PIXo3TYOcI+OeQxCtzaZS4D9U2zd1nMfNU0W9W0/9kfJA8+dE43AVMrvWWOe+3+rG/N5hbKZZchCQYulso4fMZ3sTE+mTcpuOqll5PyixNmbJFpw/eKxhXTHqEfd6IU2vq++88HaFd8Uh8361mdF0c4WCx7wrl00agoh5gY7Tvi+cX7bjf1hjwmpEVxhJWVml96Ou//UkV8nW7of+ePnfWX/fH93yZLGhVHWHmZZfkTzqppGUNOZKI3MKAcOuvbsbvr/FVd7VdNu+IIK8wz1lRnLZidXVIw/CyiKOTyTXH/Uc/HB/u6enX4wGRu1rOXov+K6M/ofNODU6wzJtumjrcU5tHe0REWlJXGZulSo3juqnis3tfVq+fH73Mzn0nr4rgXz5H8XGORy2jPMljMvNXMm02cLCtiQOkXQx3dcmtHsL1LHhhcGUsHul0EG4aQcmcv+2033uLzH3peBIMYoThAFcMv44GRhs4BqlAcgOIA7dA5gBZIcXQgMr3tPoc4wrACCKSgnT53n0NcYFgB9dlK6t+sd2jzbV2ewOo1hSn+udA5AIEUtEMgTZrUv00Swwqo4iprL+DwQEQMzFYgWZA5ALMV0A6BFNA5QDsEUlCFQAoYVkA7BFJA5wDtkDlAPZCm/mYfSBZkDkDmAO3QOUA9c6T+fiRIFgRSQOYA7ZA5AJkDtEPnAGQO0A6zFUDnAO2wCAboHKAdZiugvs6B/RygBpkDkDlAO2QOQOcA7f4NtXpLBoLtq68AAAAASUVORK5CYII=">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600;700&family=Barlow+Semi+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+[hidden]{display:none !important}
+:root{
+  --creme:#F3F4F8; --papel:#FFFFFF; --tinta:#1E2340; --suave:#6B7086; --linha:#E3E6EE;
+  --ameixa:#3557D6; --ameixa-claro:#E6ECFC; --dourado:#D69E55; --dourado-claro:#FBEBD3;
+  --verde:#4E7D5B; --verde-claro:#E3EFE5; --vermelho:#B5523B; --vermelho-claro:#F7E3DD;
+  --azul:#2A3566; --azul-claro:#E4E7F1;
+  --raio:16px; --sombra:0 6px 22px rgba(30,35,64,.07);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{min-height:100vh}
+body{font-family:'Barlow Semi Condensed',system-ui,sans-serif;background:linear-gradient(180deg,#FFFFFF 0,var(--creme) 340px) fixed;color:var(--tinta);font-size:16px;line-height:1.45;-webkit-text-size-adjust:100%}
+h1,h2,h3,h4,.titulo{font-family:'Barlow Condensed',system-ui,sans-serif;font-weight:600;letter-spacing:.02em;margin:0}
+button,input,select,textarea{font-family:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+a{color:var(--ameixa)}
+
+/* Login */
+#telaLogin{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom))}
+.cartaoLogin{background:var(--papel);border:1px solid var(--linha);border-radius:24px;padding:34px 26px;width:100%;max-width:410px;box-shadow:0 18px 50px rgba(30,35,64,.10)}
+.cartaoLogin h1{font-size:34px;font-weight:300;text-transform:uppercase;letter-spacing:.08em;color:var(--tinta);text-align:center;line-height:1.1}
+.cartaoLogin .sobre{display:block;text-align:center;font-family:'Barlow Condensed','Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.45em;font-size:13px;color:var(--suave);margin-bottom:6px}
+.cartaoLogin p.sub{text-align:center;color:var(--suave);margin:4px 0 22px}
+.marca{width:64px;height:64px;border-radius:50%;background:linear-gradient(180deg,#5677F0,#2E4FCF);box-shadow:0 8px 20px rgba(53,87,214,.3);color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:30px;font-weight:600}
+.check{display:flex;align-items:center;gap:10px;margin:10px 0 4px;min-height:44px}
+.check input{width:22px;height:22px;accent-color:var(--ameixa)}
+.linkBtn{background:none;border:none;color:var(--ameixa);text-decoration:underline;padding:10px 0;min-height:44px}
+
+/* Campos */
+label.campo{display:block;margin-bottom:14px}
+label.campo>span{display:block;font-size:14px;font-weight:600;color:var(--suave);margin-bottom:5px;text-transform:uppercase;letter-spacing:.04em;font-family:'Barlow Condensed'}
+input[type=text],input[type=email],input[type=password],input[type=tel],input[type=date],input[type=time],input[type=number],input[type=url],select,textarea{width:100%;padding:11px 12px;border:1px solid var(--linha);border-radius:10px;background:#fff;min-height:46px}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--ameixa);outline-offset:0;border-color:var(--ameixa)}
+.grade2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.grade3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 12px}
+@media (max-width:520px){.grade3{grid-template-columns:1fr 1fr}}
+
+.btn{border:none;border-radius:999px;padding:11px 22px;min-height:44px;font-weight:600;font-size:15px;text-transform:uppercase;letter-spacing:.08em;font-family:'Barlow Condensed','Arial Narrow',sans-serif;background:linear-gradient(180deg,#5677F0,#2E4FCF);box-shadow:0 6px 16px rgba(53,87,214,.25);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.sec{background:var(--papel);color:var(--tinta);border:1px solid var(--linha);box-shadow:none}
+.btn.ouro{background:linear-gradient(180deg,#FBE3BC,#F2C98C);color:#5A3E16;box-shadow:0 6px 16px rgba(214,158,85,.25)}
+.btn.perigo{background:var(--papel);color:var(--vermelho);border:1px solid var(--vermelho);box-shadow:none}
+.btn.pequeno{padding:6px 12px;min-height:38px;font-size:15px}
+.btn.cheio{width:100%}
+.btn:disabled{opacity:.5}
+
+/* Estrutura */
+header.topo{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);color:var(--tinta);border-bottom:1px solid var(--linha);padding:calc(10px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 10px calc(16px + env(safe-area-inset-left));display:flex;align-items:center;justify-content:space-between;gap:10px}
+header.topo h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;font-size:22px;font-weight:400;text-transform:uppercase;letter-spacing:.12em}
+header.topo .direita{display:flex;align-items:center;gap:8px}
+header.topo .email{font-size:14px;color:var(--suave);max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#btnSair{background:transparent;border:1px solid var(--ameixa);color:var(--ameixa);border-radius:999px;min-height:40px;padding:6px 14px;font-weight:600}
+nav.abas{display:flex;gap:4px;background:rgba(255,255,255,.96);border-bottom:1px solid var(--linha);padding:0 calc(10px + env(safe-area-inset-right)) 0 calc(10px + env(safe-area-inset-left));overflow-x:auto;position:sticky;top:calc(60px + env(safe-area-inset-top));z-index:19;scrollbar-width:none}
+nav.abas::-webkit-scrollbar{display:none}
+nav.abas button{background:none;border:none;border-bottom:3px solid transparent;padding:12px 14px;min-height:48px;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:16px;font-weight:500;text-transform:uppercase;letter-spacing:.1em;color:var(--suave);white-space:nowrap}
+nav.abas button.ativa{color:var(--ameixa);border-bottom-color:var(--ameixa);font-weight:600}
+main{padding:18px calc(16px + env(safe-area-inset-right)) calc(90px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));max-width:1280px;margin:0 auto}
+.secao-topo{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.secao-topo h2{font-size:32px;font-weight:300;text-transform:uppercase;letter-spacing:.08em}
+.acoes{display:flex;gap:8px;flex-wrap:wrap}
+
+.cartao{background:var(--papel);border:1px solid var(--linha);border-radius:var(--raio);padding:16px;box-shadow:var(--sombra)}
+.vazio{text-align:center;color:var(--suave);padding:30px 10px}
+
+/* Cards de números */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:18px}
+.card{background:var(--papel);border:1px solid var(--linha);border-radius:var(--raio);padding:16px 18px;box-shadow:var(--sombra);position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--ameixa)}
+.card.destaque{background:linear-gradient(160deg,#FCEFD9,#F6D9A8);border-color:#F1D3A3}
+.card .rot{font-family:'Barlow Condensed','Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.05em;font-size:14px;color:var(--suave)}
+.card .val{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:32px;font-weight:500;margin-top:2px}
+.card .det{font-size:14px;color:var(--suave)}
+.card.verde::before{background:var(--verde)} .card.ouro::before{background:var(--dourado)} .card.verm::before{background:var(--vermelho)} .card.azul::before{background:var(--azul)}
+
+/* Agenda */
+.semanaNav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.semanaNav .rotulo{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:20px;font-weight:600;min-width:190px;text-align:center}
+.legenda{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--suave);margin:4px 0 12px}
+.legenda i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.cor-coaching{background:var(--ameixa)} .cor-mentoria{background:#F0C27F} .cor-grupo{background:var(--azul)} .cor-reuniao{background:var(--suave)}
+
+.gradeSemana{display:grid;grid-template-columns:54px repeat(7,1fr);background:var(--papel);border:1px solid var(--linha);border-radius:var(--raio);overflow:hidden;box-shadow:var(--sombra)}
+.gradeSemana .cab{padding:8px 4px;text-align:center;border-bottom:1px solid var(--linha);border-left:1px solid var(--linha);font-family:'Barlow Condensed'}
+.gradeSemana .cab .dsem{font-size:14px;text-transform:uppercase;color:var(--suave);letter-spacing:.05em}
+.gradeSemana .cab .dnum{font-size:22px;font-weight:600}
+.gradeSemana .cab.hoje .dnum{color:#fff;background:var(--ameixa);border-radius:50%;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center}
+.gradeSemana .horas{position:relative}
+.gradeSemana .horas div{height:48px;font-size:12px;color:var(--suave);text-align:right;padding-right:6px;transform:translateY(-7px)}
+.gradeSemana .coluna{position:relative;border-left:1px solid var(--linha);background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 47px,var(--linha) 47px,var(--linha) 48px);cursor:pointer}
+.evento{position:absolute;left:3px;right:3px;border-radius:7px;padding:3px 6px;font-size:13px;line-height:1.2;color:#fff;overflow:hidden;cursor:pointer;border:none;text-align:left;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.evento b{display:block;font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.evento.coaching{background:linear-gradient(180deg,#5677F0,#2E4FCF)} .evento.mentoria{background:linear-gradient(180deg,#FBE3BC,#F0C27F);color:#5A3E16} .evento.grupo{background:var(--azul)} .evento.reuniao{background:var(--suave)}
+.evento.cancelada{opacity:.45;text-decoration:line-through}
+.evento.realizada::after{content:'✓';position:absolute;right:5px;top:3px;font-weight:700}
+
+.listaDias{display:none}
+@media (max-width:820px){
+  .gradeSemana{display:none}
+  .listaDias{display:block}
+}
+.dia{margin-bottom:14px}
+.dia h3{font-size:18px;margin:0 0 6px;color:var(--suave)}
+.dia.hoje h3{color:var(--ameixa)}
+.itemAgenda{display:flex;gap:12px;align-items:stretch;background:var(--papel);border:1px solid var(--linha);border-radius:14px;box-shadow:var(--sombra);margin-bottom:8px;width:100%;text-align:left;padding:0;overflow:hidden;min-height:56px}
+.itemAgenda .barra{width:6px;flex:none}
+.itemAgenda .hora{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:18px;font-weight:600;padding:10px 0;min-width:52px}
+.itemAgenda .info{padding:10px 10px 10px 0;flex:1;min-width:0}
+.itemAgenda .info b{display:block}
+.itemAgenda .info small{color:var(--suave)}
+.diaVazio{color:var(--suave);font-size:14px;padding:4px 0 6px}
+
+/* Tabelas e listas */
+.tabela{width:100%;border-collapse:collapse;background:var(--papel);border:1px solid var(--linha);border-radius:var(--raio);overflow:hidden}
+.tabela th{font-family:'Barlow Condensed','Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size:14px;color:var(--suave);text-align:left;padding:10px 12px;background:var(--creme);border-bottom:1px solid var(--linha)}
+.tabela td{padding:10px 12px;border-bottom:1px solid var(--linha);vertical-align:middle}
+.tabela tr:last-child td{border-bottom:none}
+.tabela .num{text-align:right;white-space:nowrap}
+.rolagem{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:var(--raio)}
+@media (max-width:520px){header.topo h1{font-size:18px;letter-spacing:.08em} header.topo .email{display:none}}
+@media (max-width:700px){
+  .tabela.resp thead{display:none}
+  .tabela.resp,.tabela.resp tbody,.tabela.resp tr,.tabela.resp td{display:block;width:100%}
+  .tabela.resp tr{border-bottom:1px solid var(--linha);padding:8px 0}
+  .tabela.resp td{border:none;padding:4px 12px;display:flex;justify-content:space-between;gap:10px;text-align:right}
+  .tabela.resp td::before{content:attr(data-rot);font-family:'Barlow Condensed','Arial Narrow',sans-serif;text-transform:uppercase;font-size:13px;color:var(--suave);text-align:left}
+  .tabela.resp td.num{text-align:right}
+}
+.selo{display:inline-block;padding:2px 9px;border-radius:20px;font-size:13px;font-weight:600;white-space:nowrap}
+.selo.verde{background:var(--verde-claro);color:var(--verde)}
+.selo.verm{background:var(--vermelho-claro);color:var(--vermelho)}
+.selo.ouro{background:var(--dourado-claro);color:#8A6A35}
+.selo.ameixa{background:var(--ameixa-claro);color:var(--ameixa)}
+.selo.azul{background:var(--azul-claro);color:var(--azul)}
+.selo.cinza{background:#EEE;color:#666}
+
+.listaAlunos{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.cartaoAluno{background:var(--papel);border:1px solid var(--linha);border-radius:var(--raio);padding:16px 18px;text-align:left;width:100%;display:block;box-shadow:var(--sombra)}
+.cartaoAluno h3{font-size:22px;font-weight:500}
+.cartaoAluno .linhaInfo{color:var(--suave);font-size:15px;margin-top:2px}
+.progresso{height:8px;border-radius:8px;background:var(--linha);overflow:hidden;margin-top:8px}
+.progresso div{height:100%;background:linear-gradient(90deg,#5677F0,#2E4FCF)}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.filtros input,.filtros select{width:auto;flex:1;min-width:150px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.chip{border:1px solid var(--linha);background:var(--papel);border-radius:20px;padding:6px 14px;min-height:40px;font-weight:500}
+.chip.ativo{background:var(--ameixa);color:#fff;border-color:var(--ameixa)}
+
+/* Janelas */
+.fundoJanela{position:fixed;inset:0;background:rgba(30,35,64,.4);z-index:50;display:flex;align-items:flex-start;justify-content:center;padding:40px 16px;overflow-y:auto}
+.janela{background:var(--papel);border-radius:22px;width:100%;max-width:720px;display:flex;flex-direction:column;max-height:calc(100vh - 80px)}
+.janela .jcab{padding:16px 20px;border-bottom:1px solid var(--linha);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.janela .jcab h2{font-size:24px;font-weight:400;text-transform:uppercase;letter-spacing:.06em}
+.janela .jcorpo{padding:18px 20px;overflow-y:auto;flex:1}
+.janela .jrodape{padding:12px 20px;border-top:1px solid var(--linha);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;background:var(--papel);border-radius:0 0 16px 16px}
+.janela .jrodape .esq{margin-right:auto}
+.fechar{background:none;border:none;font-size:28px;line-height:1;width:44px;height:44px;color:var(--suave)}
+@media (max-width:700px){
+  .fundoJanela{padding:0}
+  .janela{max-width:none;min-height:100vh;max-height:none;border-radius:0}
+  .janela .jcab{padding-top:calc(14px + env(safe-area-inset-top));position:sticky;top:0;background:var(--papel);z-index:2}
+  .janela .jrodape{position:sticky;bottom:0;border-radius:0;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+  .janela .jrodape .btn{flex:1}
+  .janela .jrodape .esq{flex:0 0 100%;margin:0}
+}
+
+/* Ficha da sessão */
+.blocoSessao{border:1px solid var(--linha);border-radius:12px;padding:14px;margin-bottom:14px;background:#fff}
+.blocoSessao h4{font-size:17px;text-transform:uppercase;letter-spacing:.05em;color:var(--ameixa);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.blocoSessao h4 .n{background:var(--ameixa);color:#fff;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:14px}
+.blocoSessao textarea{min-height:110px}
+.dadosAluno{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px 14px;font-size:15px}
+.dadosAluno div span{display:block;font-size:13px;color:var(--suave);font-family:'Barlow Condensed','Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.ajuda{font-size:14px;color:var(--suave);margin:-6px 0 10px}
+
+.historico .itemHist{border:1px solid var(--linha);border-radius:10px;margin-bottom:10px;background:#fff}
+.historico .itemHist>button{width:100%;background:none;border:none;text-align:left;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px}
+.historico .itemHist .conteudo{padding:0 14px 14px;font-size:15px}
+.historico .itemHist .conteudo h5{font-family:'Barlow Condensed','Arial Narrow',sans-serif;text-transform:uppercase;font-size:14px;letter-spacing:.04em;color:var(--ameixa);margin:10px 0 2px}
+.historico .itemHist .conteudo p{margin:0;white-space:pre-wrap}
+.abasFicha{display:flex;gap:4px;border-bottom:1px solid var(--linha);margin:0 0 14px;overflow-x:auto}
+.abasFicha button{background:none;border:none;border-bottom:3px solid transparent;padding:10px 12px;min-height:44px;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:17px;color:var(--suave);white-space:nowrap}
+.abasFicha button.ativa{color:var(--ameixa);border-bottom-color:var(--ameixa);font-weight:600}
+.participantes{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px;max-height:260px;overflow-y:auto;border:1px solid var(--linha);border-radius:10px;padding:8px;background:#fff}
+.participantes label{display:flex;align-items:center;gap:8px;min-height:40px;padding:2px 4px}
+.participantes input{width:20px;height:20px;accent-color:var(--ameixa)}
+
+/* Avisos */
+#avisos{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:100;display:flex;flex-direction:column;gap:8px;width:min(92vw,420px);pointer-events:none}
+.aviso{background:var(--tinta);color:#fff;padding:12px 16px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.2);font-size:15px}
+.aviso.erro{background:var(--vermelho)}
+.aviso.ok{background:var(--verde)}
+.erroLogin{color:var(--vermelho);font-size:15px;min-height:20px;margin:4px 0 8px}
+.carregando{text-align:center;padding:40px;color:var(--suave)}
+.botaoFlutuante{position:fixed;right:calc(18px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;background:linear-gradient(180deg,#5677F0,#2E4FCF);color:#fff;border:none;font-size:30px;box-shadow:0 8px 20px rgba(53,87,214,.35);z-index:30}
+@media (min-width:821px){.botaoFlutuante{display:none}}
+
+.faixaDemo{background:linear-gradient(90deg,#FCEFD9,#F6D9A8);color:#5A3E16;font-size:14px;padding:8px calc(16px + env(safe-area-inset-right)) 8px calc(16px + env(safe-area-inset-left));padding-top:calc(8px + env(safe-area-inset-top));display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid #F1D3A3}
+.faixaDemo button{border:1px solid currentColor;background:transparent;color:inherit;border-radius:999px;min-height:32px;padding:0 12px;font:inherit;font-weight:600;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div id="avisos"></div>
+
+<section id="telaLogin" hidden>
+  <div class="cartaoLogin">
+    <div class="marca">C</div>
+    <span class="sobre">Sua agenda</span>
+    <h1>Coaching e mentoria</h1>
+    <p class="sub" style="color:#8A6A35">Demonstração: digite qualquer e-mail e senha para entrar.</p>
+    <p class="sub" id="subLogin">Entre para acessar a sua agenda e as fichas dos seus alunos</p>
+    <form id="formLogin" autocomplete="on">
+      <label class="campo"><span>E-mail</span><input type="email" id="loginEmail" inputmode="email" autocomplete="username" required></label>
+      <label class="campo"><span>Senha</span><input type="password" id="loginSenha" autocomplete="current-password" required></label>
+      <label class="campo" id="campoSenha2" hidden><span>Repita a senha</span><input type="password" id="loginSenha2" autocomplete="new-password"></label>
+      <label class="check"><input type="checkbox" id="manterConectado" checked> Manter conectado neste aparelho</label>
+      <div class="erroLogin" id="erroLogin"></div>
+      <button type="submit" class="btn cheio" id="btnEntrar">Entrar</button>
+    </form>
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-top:8px">
+      <button class="linkBtn" id="btnTrocarModo" type="button">Criar uma conta</button>
+      <button class="linkBtn" id="btnEsqueci" type="button">Esqueci a senha</button>
+    </div>
+  </div>
+</section>
+
+<section id="telaApp" hidden>
+  <div class="faixaDemo"><span><strong>Demonstração com dados fictícios.</strong> Tudo funciona, mas nada fica salvo depois que a página é fechada.</span><button type="button" id="btnRestaurar">Restaurar exemplo</button></div>
+  <header class="topo">
+    <h1>Coaching e mentoria</h1>
+    <div class="direita">
+      <span class="email" id="emailUsuario"></span>
+      <button id="btnSair" type="button">Sair</button>
+    </div>
+  </header>
+  <nav class="abas" id="abas">
+    <button data-aba="agenda" class="ativa">Agenda</button>
+    <button data-aba="alunos">Alunos</button>
+    <button data-aba="encontros">Encontros em grupo</button>
+    <button data-aba="financeiro">Financeiro</button>
+    <button data-aba="ajustes">Ajustes</button>
+  </nav>
+  <main id="conteudo"><div class="carregando">Carregando...</div></main>
+  <button class="botaoFlutuante" id="btnFlutuante" type="button" aria-label="Novo">+</button>
+</section>
+
+<div id="areaJanela"></div>
+
+<script type="module">
+const firebaseConfig = {};
+/* ===== Dados fictícios da demonstração, calculados a partir da data de hoje ===== */
+function __semente() {
+  const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const hojeD = new Date(); hojeD.setHours(0, 0, 0, 0);
+  const hojeS = iso(hojeD);
+  const seg = new Date(hojeD); seg.setDate(seg.getDate() - ((seg.getDay() + 6) % 7));
+  const diaDaSemana = (semanas, dow) => { const d = new Date(seg); d.setDate(d.getDate() + semanas * 7 + dow); return iso(d); };
+  const maisMeses = (s, n) => { const [a, m, d] = s.split('-').map(Number); const x = new Date(a, m - 1 + n, Math.min(d, 28)); return iso(x); };
+  const db = {}; const put = (c, id, v) => { db[`usuarios/demo/${c}/${id}`] = v; };
+  let n = 0; const id = p => `${p}${String(++n).padStart(4, '0')}`; const t0 = Date.now() - 90 * 864e5;
+
+  put('config', 'geral', { nome: 'Isabella Fortunato', valorPadrao: 2500, sessoesPadrao: 12, duracaoPadrao: 60, horaInicio: 7, horaFim: 22, atualizadoEm: t0 });
+
+  const coaching = [
+    ['Levantamento da rotina atual: onde o tempo vai durante a semana e o que gera mais cansaço.', 'Anotar por 5 dias, de hora em hora, o que fez e o nível de energia de 1 a 5.'],
+    ['Leitura do registro da semana. Identificamos 3 ladrões de tempo: WhatsApp aberto o dia todo, reuniões sem pauta e retrabalho na revisão.', 'Escolher 2 horários fixos por dia para responder mensagens e testar por 1 semana.'],
+    ['Roda da vida e definição das 3 áreas prioritárias para os próximos 3 meses.', 'Escrever, para cada área, como seria um resultado bom daqui a 90 dias.'],
+    ['Transformação das áreas prioritárias em metas com prazo e indicador.', 'Dividir a meta principal em entregas mensais e colocar a primeira na agenda.'],
+    ['Crenças sobre delegar: "ninguém faz como eu" e "é mais rápido eu mesma fazer".', 'Listar 10 tarefas que só ela faz hoje e marcar quais poderiam ser feitas por outra pessoa.'],
+    ['Plano de delegação de 3 tarefas, com o que precisa ser explicado e como acompanhar sem refazer.', 'Delegar a primeira tarefa e anotar o que deu certo e o que faltou explicar.'],
+    ['Conversa difícil com a sócia sobre divisão de responsabilidades. Ensaio da conversa com a estrutura fato, impacto e pedido.', 'Marcar a conversa com a sócia e trazer o resultado na próxima sessão.'],
+    ['Resultado da conversa com a sócia e ajuste do plano de 90 dias.', 'Revisar a agenda da próxima semana e bloquear 2 manhãs para trabalho estratégico.'],
+    ['Autossabotagem e procrastinação nas tarefas de vendas. Mapa do que acontece antes de adiar.', 'Fazer 3 contatos de venda por dia, logo no começo do expediente.'],
+    ['Revisão dos indicadores do mês: o que avançou, o que travou e por quê.', 'Escolher 1 hábito para manter e 1 para abandonar no próximo mês.'],
+    ['Comunicação com a equipe: reunião semanal curta com pauta fixa.', 'Fazer a primeira reunião com a pauta nova e pedir retorno da equipe.'],
+    ['Balanço do processo: o que mudou desde a primeira sessão e próximos passos.', 'Escrever uma carta para si mesma com os aprendizados do processo.']
+  ];
+  const mentoria = [
+    ['Diagnóstico do negócio: oferta atual, preço, canais de venda e números dos últimos 3 meses.', 'Preencher a planilha de faturamento por produto dos últimos 6 meses.'],
+    ['Análise do faturamento por produto. O produto mais vendido é o que dá menos margem.', 'Calcular o custo real de cada produto, incluindo as horas de trabalho.'],
+    ['Revisão de preço com base no custo real e no posicionamento.', 'Montar a nova tabela de preços e testar com 3 clientes novos.'],
+    ['Estrutura da oferta principal: promessa, entregáveis, garantia e bônus.', 'Escrever a página de vendas da oferta principal em tópicos.'],
+    ['Correção da página de vendas e roteiro do primeiro conteúdo de lançamento.', 'Gravar 3 vídeos curtos a partir do roteiro.'],
+    ['Processo comercial: do primeiro contato ao fechamento, com mensagens prontas.', 'Usar as mensagens prontas com todos os contatos da semana e anotar as objeções.'],
+    ['Objeções mais comuns e respostas. Simulação de conversa de venda.', 'Fazer 5 conversas de venda e registrar quantas fecharam.'],
+    ['Organização financeira: separação das contas e pró-labore fixo.', 'Abrir a conta da empresa e definir o valor do pró-labore.'],
+    ['Planejamento do trimestre: metas de faturamento e calendário de ações.', 'Transformar o calendário de ações em tarefas na agenda.'],
+    ['Revisão de resultados do mês e ajuste de rota.', 'Escolher o canal de venda com melhor resultado e dobrar a frequência.'],
+    ['Contratação da primeira assistente: o que delegar e como selecionar.', 'Escrever a descrição da vaga com as tarefas da primeira fase.'],
+    ['Fechamento do ciclo e plano para os próximos 6 meses.', 'Apresentar o plano de 6 meses no encontro em grupo.']
+  ];
+
+  // [nome, email, telefone, profissão, empresa, programa, objetivo, dia da semana, hora, sessões feitas, forma, parcelas, status]
+  const alunos = [
+    ['Mariana Albuquerque', 'mariana.albuquerque@exemplo.com', '(21) 99812-4410', 'Arquiteta', 'Albuquerque Arquitetura', 'coaching', 'Organizar a rotina para crescer o escritório sem trabalhar nos fins de semana.', 0, '09:00', 5, 'parcelado', 3, 'ativo'],
+    ['Camila Duarte', 'camila.duarte@exemplo.com', '(21) 98745-2231', 'Nutricionista', 'Consultório Camila Duarte', 'coaching', 'Delegar as tarefas administrativas e ganhar tempo para atender e produzir conteúdo.', 1, '10:30', 10, 'parcelado', 4, 'ativo'],
+    ['Renata Moreira', 'renata.moreira@exemplo.com', '(11) 99601-7785', 'Dona de loja', 'Ateliê Renata Moreira', 'mentoria', 'Dobrar o faturamento da loja virtual em 6 meses com uma oferta mais lucrativa.', 2, '14:00', 7, 'avista', 1, 'ativo'],
+    ['Patrícia Nogueira', 'patricia.nogueira@exemplo.com', '(21) 97733-9014', 'Advogada', 'Nogueira Advocacia', 'ambos', 'Estruturar o escritório e liderar a equipe com mais clareza.', 3, '08:30', 11, 'parcelado', 6, 'ativo'],
+    ['Juliana Prado', 'juliana.prado@exemplo.com', '(31) 99128-6630', 'Psicóloga', 'Clínica Prado', 'mentoria', 'Lançar o primeiro curso online e sair da dependência dos atendimentos individuais.', 0, '16:00', 3, 'parcelado', 2, 'ativo'],
+    ['Vanessa Torres', 'vanessa.torres@exemplo.com', '(21) 99456-1182', 'Gerente comercial', 'Grupo Atlântico', 'coaching', 'Preparar a transição de gerente para diretora comercial.', 2, '18:30', 2, 'avista', 1, 'ativo'],
+    ['Carolina Mendes', 'carolina.mendes@exemplo.com', '(48) 98877-3409', 'Designer', 'Estúdio Mendes', 'mentoria', 'Montar um processo comercial previsível e parar de depender de indicação.', 4, '11:00', 6, 'parcelado', 3, 'ativo'],
+    ['Tatiana Rocha', 'tatiana.rocha@exemplo.com', '(21) 98210-5547', 'Esteticista', 'Espaço Rocha Estética', 'coaching', 'Reorganizar a agenda e a equipe do espaço de estética.', 1, '15:00', 12, 'avista', 1, 'encerrado']
+  ];
+  const ids = {};
+  alunos.forEach(([nome, email, tel, prof, emp, prog, obj, dow, hora, feitas, forma, parc, status], i) => {
+    const aid = id('a'); ids[nome] = aid;
+    const inicioSem = (diaDaSemana(0, dow) < hojeS ? 1 : 0) - feitas + (status === 'encerrado' ? -2 : 0);
+    const dataInicio = diaDaSemana(inicioSem, dow);
+    put('alunos', aid, { nome, email, telefone: tel, profissao: prof, empresa: emp, programa: prog, objetivo: obj, obs: i === 1 ? 'Prefere sessões pela manhã. Avisar com 1 dia de antecedência se precisar mudar o horário.' : '', status, dataInicio, criadoEm: t0 + i });
+    const pid = id('p');
+    const progPac = prog === 'ambos' ? 'coaching' : prog;
+    put('pacotes', pid, { alunoId: aid, programa: progPac, sessoes: 12, valor: 2500, dataInicio, forma, parcelas: parc, status: status === 'encerrado' ? 'concluido' : 'ativo', obs: '', renovadoDe: '', criadoEm: t0 + 100 + i });
+    // parcelas
+    const cent = 250000, base = Math.floor(cent / parc), resto = cent - base * parc;
+    for (let k = 0; k < parc; k++) {
+      const venc = maisMeses(dataInicio, k);
+      const atrasada = nome === 'Camila Duarte' && k === 2;
+      const pago = venc <= hojeS && !atrasada;
+      put('pagamentos', id('g'), { pacoteId: pid, alunoId: aid, numero: k + 1, total: parc, valor: (base + (k === parc - 1 ? resto : 0)) / 100, vencimento: venc, pago, dataPagamento: pago ? venc : '', meio: pago ? (k % 2 ? 'cartao' : 'pix') : '', obs: '', criadoEm: t0 + 200 + k });
+    }
+    // sessões
+    const banco = progPac === 'mentoria' ? mentoria : coaching;
+    let ant = null; let ant2 = false;
+    const total = status === 'encerrado' ? 12 : Math.min(12, feitas + 3);
+    for (let s = 0; s < total; s++) {
+      const data = diaDaSemana(inicioSem + s, dow);
+      const passou = data < hojeS;
+      let st = passou ? 'realizada' : 'agendada';
+      if (passou && nome === 'Mariana Albuquerque' && s === 2) st = 'falta';
+      const [trab, tar] = banco[s % banco.length];
+      const reg = st === 'realizada';
+      const anterior = ant ? `Sessão de ${ant.data.split('-').reverse().join('/')}\nTrabalhado: ${ant.trab}\nTarefas de casa: ${ant.tar}` : '';
+      put('sessoes', id('s'), { alunoId: aid, programa: progPac, data, hora, duracao: 60, formato: i % 3 === 2 ? 'presencial' : 'online', link: i % 3 === 2 ? 'Rua Visconde de Pirajá, 300, sala 504' : 'https://meet.google.com/abc-defg-hij',
+        status: st, pacoteId: pid, anterior: reg || (!passou && !ant2) ? anterior : '', trabalhado: reg ? trab : (!passou && !ant2 ? trab : ''), tarefas: reg ? tar : '',
+        anotacoes: reg && s === 1 ? 'Chegou animada e trouxe o registro completo. Boa consciência sobre os próprios padrões.' : '', criadoEm: t0 + 300 + s });
+      if (reg) ant = { data, trab, tar };
+      if (!passou) ant2 = true;
+    }
+    // sessão extra de mentoria individual para quem faz os 2 programas
+    if (prog === 'ambos') {
+      put('sessoes', id('s'), { alunoId: aid, programa: 'mentoria', data: diaDaSemana(1, 4), hora: '17:00', duracao: 60, formato: 'online', link: 'https://meet.google.com/abc-defg-hij', status: 'agendada', pacoteId: '', anterior: '', trabalhado: 'Revisão do processo comercial do escritório.', tarefas: '', anotacoes: '', criadoEm: t0 + 999 });
+    }
+  });
+  // sessão cancelada na semana
+  put('sessoes', id('s'), { alunoId: ids['Vanessa Torres'], programa: 'coaching', data: diaDaSemana(0, 4), hora: '18:30', duracao: 60, formato: 'online', link: '', status: 'cancelada', pacoteId: '', anterior: '', trabalhado: '', tarefas: '', anotacoes: 'Remarcada a pedido da aluna.', criadoEm: t0 + 1000 });
+
+  // encontros em grupo
+  const mentorados = ['Renata Moreira', 'Juliana Prado', 'Carolina Mendes', 'Patrícia Nogueira'].map(x => ids[x]);
+  const temas = ['Precificação sem medo', 'Oferta irresistível', 'Conteúdo que vende', 'Rotina da dona do negócio', 'Indicadores do mês', 'Contratar a primeira pessoa', 'Planejamento do próximo trimestre'];
+  for (let w = -4; w <= 2; w++) {
+    const data = diaDaSemana(w, 3); const feito = data < hojeS;
+    put('encontros', id('e'), { titulo: `Encontro da mentoria: ${temas[w + 4]}`, data, hora: '19:00', duracao: 90, link: 'https://meet.google.com/mnt-grupo-xyz',
+      participantes: mentorados, presentes: feito ? mentorados.filter((x, k) => (k + w) % 4 !== 0) : [], pauta: `Abertura e conquistas da semana\nTema: ${temas[w + 4]}\nPerguntas das mentoradas\nCompromissos para a próxima semana`,
+      anotacoes: feito ? 'Boa participação. As mentoradas pediram material de apoio sobre o tema, que foi enviado no grupo.' : '', status: feito ? 'realizado' : 'marcado', criadoEm: t0 + 2000 + w });
+  }
+  // reuniões
+  [['Reunião com parceira de eventos', 1, '12:00', 60, 'Café no Leblon'], ['Gravação de conteúdo', 2, '08:00', 90, 'Estúdio'], ['Planejamento do mês', 4, '14:00', 60, 'Online'], ['Reunião com a contadora', 8, '10:00', 45, 'https://meet.google.com/ctb-abc-def']]
+    .forEach(([titulo, d, hora, dur, local], k) => put('reunioes', id('r'), { titulo, data: diaDaSemana(Math.floor(d / 7), d % 7), hora, duracao: dur, local, obs: '', criadoEm: t0 + 3000 + k }));
+  return db;
+}
+
+/* ===== Versão de demonstração: o Firebase é simulado e os dados ficam só nesta página ===== */
+const __store = new Map(Object.entries(__semente()));
+const __ouvintes = new Set(); let __usuario = { uid: 'demo', email: 'demonstracao@exemplo.com' }; const __authCbs = [];
+function initializeApp() { return {}; }
+function getAuth() { return {}; }
+function getFirestore() { return {}; }
+const browserLocalPersistence = 'L', browserSessionPersistence = 'S';
+async function setPersistence() {}
+function __avisarAuth() { __authCbs.forEach(f => f(__usuario)); }
+function onAuthStateChanged(a, f) { __authCbs.push(f); setTimeout(() => f(__usuario), 0); return () => {}; } /* demonstração: entra sozinho */
+async function signInWithEmailAndPassword(a, e) { __usuario = { uid: 'demo', email: e || 'demonstracao@exemplo.com' }; __avisarAuth(); }
+async function createUserWithEmailAndPassword(a, e) { return signInWithEmailAndPassword(a, e); }
+async function sendPasswordResetEmail() {}
+async function signOut() { __usuario = null; __avisarAuth(); }
+function collection(db, ...p) { return { tipo: 'col', path: p.join('/') }; }
+function doc(db, ...p) { return { tipo: 'doc', path: p.join('/'), id: p[p.length - 1] }; }
+function __notificar() { __ouvintes.forEach(o => o.disparar()); }
+function onSnapshot(ref, cb) {
+  const o = { disparar() {
+    if (ref.tipo === 'col') {
+      const prof = ref.path.split('/').length + 1;
+      const docs = [...__store.entries()].filter(([k]) => k.startsWith(ref.path + '/') && k.split('/').length === prof)
+        .map(([k, v]) => ({ id: k.split('/').pop(), data: () => JSON.parse(JSON.stringify(v)) }));
+      cb({ forEach: f => docs.forEach(f) });
+    } else { const v = __store.get(ref.path); cb({ exists: () => !!v, data: () => JSON.parse(JSON.stringify(v || {})) }); }
+  } };
+  __ouvintes.add(o); setTimeout(() => o.disparar(), 0);
+  return () => __ouvintes.delete(o);
+}
+async function setDoc(ref, d) { __store.set(ref.path, JSON.parse(JSON.stringify(d))); __notificar(); }
+async function deleteDoc(ref) { __store.delete(ref.path); __notificar(); }
+function writeBatch() { const ops = []; return { set(r, d) { ops.push(() => __store.set(r.path, JSON.parse(JSON.stringify(d)))); }, delete(r) { ops.push(() => __store.delete(r.path)); }, async commit() { ops.forEach(f => f()); __notificar(); } }; }
+document.getElementById('btnRestaurar').addEventListener('click', () => { if (confirm('Restaurar o exemplo? Tudo o que você mudou nesta demonstração será desfeito.')) location.reload(); });
+
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+/* ============================================================
+   Esquema dos dados: igual às regras do Firestore (firestore.rules)
+   s = texto, n = número, b = sim ou não, d = data, l = lista de ids
+   ============================================================ */
+const ESQUEMA = {
+  alunos: {
+    nome: ['s', 150, true], email: ['s', 150], telefone: ['s', 40], profissao: ['s', 150], empresa: ['s', 150],
+    programa: ['s', 20], objetivo: ['s', 3000], obs: ['s', 5000], status: ['s', 20], dataInicio: ['d'],
+    criadoEm: ['n', 0, 99999999999999]
+  },
+  sessoes: {
+    alunoId: ['s', 40, true], programa: ['s', 20], data: ['d'], hora: ['s', 5], duracao: ['n', 0, 600],
+    formato: ['s', 20], link: ['s', 500], status: ['s', 20], pacoteId: ['s', 40],
+    anterior: ['s', 10000], trabalhado: ['s', 10000], tarefas: ['s', 10000], anotacoes: ['s', 10000],
+    criadoEm: ['n', 0, 99999999999999]
+  },
+  encontros: {
+    titulo: ['s', 150, true], data: ['d'], hora: ['s', 5], duracao: ['n', 0, 600], link: ['s', 500],
+    participantes: ['l', 300], presentes: ['l', 300], pauta: ['s', 10000], anotacoes: ['s', 10000],
+    status: ['s', 20], criadoEm: ['n', 0, 99999999999999]
+  },
+  reunioes: {
+    titulo: ['s', 150, true], data: ['d'], hora: ['s', 5], duracao: ['n', 0, 600], local: ['s', 500],
+    obs: ['s', 5000], criadoEm: ['n', 0, 99999999999999]
+  },
+  pacotes: {
+    alunoId: ['s', 40, true], programa: ['s', 20], sessoes: ['n', 1, 500], valor: ['n', 0, 10000000],
+    dataInicio: ['d'], forma: ['s', 20], parcelas: ['n', 1, 60], status: ['s', 20], obs: ['s', 3000],
+    renovadoDe: ['s', 40], criadoEm: ['n', 0, 99999999999999]
+  },
+  pagamentos: {
+    pacoteId: ['s', 40, true], alunoId: ['s', 40], numero: ['n', 1, 60], total: ['n', 1, 60],
+    valor: ['n', 0, 10000000], vencimento: ['d'], pago: ['b'], dataPagamento: ['d'], meio: ['s', 30],
+    obs: ['s', 1000], criadoEm: ['n', 0, 99999999999999]
+  },
+  config: {
+    nome: ['s', 150], valorPadrao: ['n', 0, 10000000], sessoesPadrao: ['n', 1, 500], duracaoPadrao: ['n', 10, 600],
+    horaInicio: ['n', 0, 23], horaFim: ['n', 1, 24], atualizadoEm: ['n', 0, 99999999999999]
+  }
+};
+const COLECOES = ['alunos', 'sessoes', 'encontros', 'reunioes', 'pacotes', 'pagamentos'];
+
+function limpar(colecao, dados) {
+  const esq = ESQUEMA[colecao];
+  const saida = {};
+  for (const [campo, def] of Object.entries(esq)) {
+    if (!(campo in dados)) continue;
+    let v = dados[campo];
+    const tipo = def[0];
+    if (tipo === 's') {
+      if (v == null) continue;
+      v = String(v).slice(0, def[1]);
+      saida[campo] = v;
+    } else if (tipo === 'n') {
+      v = Number(v);
+      if (!Number.isFinite(v)) continue;
+      v = Math.min(def[2], Math.max(def[1], v));
+      saida[campo] = v;
+    } else if (tipo === 'b') {
+      saida[campo] = !!v;
+    } else if (tipo === 'd') {
+      v = v == null ? '' : String(v);
+      saida[campo] = /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : '';
+    } else if (tipo === 'l') {
+      saida[campo] = (Array.isArray(v) ? v : []).filter(x => typeof x === 'string' && x.length <= 40).slice(0, def[1]);
+    }
+  }
+  for (const [campo, def] of Object.entries(esq)) {
+    if (def[2] === true && def[0] === 's' && !saida[campo]) throw new Error('Preencha o campo obrigatório.');
+  }
+  return saida;
+}
+
+/* ============================================================
+   Estado
+   ============================================================ */
+const PADRAO_CONFIG = { nome: '', valorPadrao: 2500, sessoesPadrao: 12, duracaoPadrao: 60, horaInicio: 7, horaFim: 22 };
+const estado = {
+  uid: null, assinaturas: [],
+  alunos: new Map(), sessoes: new Map(), encontros: new Map(), reunioes: new Map(), pacotes: new Map(), pagamentos: new Map(),
+  config: { ...PADRAO_CONFIG },
+  aba: 'agenda', semana: segundaDa(new Date()), mesFin: mesAtual(),
+  filtroAlunos: { busca: '', status: 'ativo', programa: '' }, filtroParcelas: 'mes', filtroEncontros: 'proximos'
+};
+let janelasAbertas = [];
+
+/* ============================================================
+   Utilidades
+   ============================================================ */
+function esc(t) {
+  return String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+function novoId() {
+  const a = new Uint8Array(12); crypto.getRandomValues(a);
+  return Array.from(a, b => b.toString(16).padStart(2, '0')).join('').slice(0, 20);
+}
+function isoData(d) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+function hoje() { return isoData(new Date()); }
+function deIso(s) { const [a, m, d] = s.split('-').map(Number); return new Date(a, m - 1, d); }
+function somaDias(s, n) { const d = deIso(s); d.setDate(d.getDate() + n); return isoData(d); }
+function somaMeses(s, n) {
+  const d = deIso(s); const dia = d.getDate();
+  d.setDate(1); d.setMonth(d.getMonth() + n);
+  const ultimo = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+  d.setDate(Math.min(dia, ultimo)); return isoData(d);
+}
+function segundaDa(d) {
+  const x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const dow = (x.getDay() + 6) % 7; x.setDate(x.getDate() - dow); return isoData(x);
+}
+function mesAtual() { return hoje().slice(0, 7); }
+const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+const DIAS = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
+const DIAS_CURTOS = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+function dataBr(s) { if (!s) return ''; const [a, m, d] = s.split('-'); return `${d}/${m}/${a}`; }
+function nomeMes(ym) { const [a, m] = ym.split('-').map(Number); return `${MESES[m - 1]} de ${a}`; }
+function somaMes(ym, n) { const [a, m] = ym.split('-').map(Number); const d = new Date(a, m - 1 + n, 1); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; }
+const moeda = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+function reais(v) { return moeda.format(Number(v) || 0); }
+function minutos(h) { if (!h || !/^\d{2}:\d{2}$/.test(h)) return null; const [a, b] = h.split(':').map(Number); return a * 60 + b; }
+function horaFim(h, dur) { const m = minutos(h); if (m == null) return ''; const t = m + (Number(dur) || 0); return `${String(Math.floor(t / 60) % 24).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`; }
+function chave(s) { return `${s.data || ''} ${s.hora || ''}`; }
+function primeiroNome(n) { return String(n || '').trim().split(/\s+/)[0] || ''; }
+function linkSeguro(u) { const t = String(u || '').trim(); return /^https?:\/\//i.test(t) ? t : ''; }
+
+const PROGRAMAS = { coaching: 'Coaching', mentoria: 'Mentoria', ambos: 'Coaching e mentoria' };
+const STATUS_SESSAO = { agendada: 'Agendada', realizada: 'Realizada', cancelada: 'Cancelada', falta: 'Falta' };
+const STATUS_ALUNO = { ativo: 'Ativo', pausado: 'Pausado', encerrado: 'Encerrado' };
+const MEIOS = { pix: 'Pix', cartao: 'Cartão', boleto: 'Boleto', transferencia: 'Transferência', dinheiro: 'Dinheiro', outro: 'Outro' };
+
+function aviso(msg, tipo = '') {
+  const el = document.createElement('div');
+  el.className = 'aviso ' + tipo; el.textContent = msg;
+  $('#avisos').appendChild(el);
+  const todos = $('#avisos').children; while (todos.length > 2) todos[0].remove();
+  setTimeout(() => el.remove(), tipo === 'erro' ? 6000 : 3200);
+}
+
+/* ============================================================
+   Gravação
+   ============================================================ */
+function ref(colecao, id) { return doc(db, 'usuarios', estado.uid, colecao, id); }
+async function salvar(colecao, id, dados) {
+  const limpo = limpar(colecao, dados);
+  try { await setDoc(ref(colecao, id), limpo); }
+  catch (e) { console.error(e); aviso('Não foi possível salvar. Confira a conexão e tente de novo.', 'erro'); throw e; }
+  return limpo;
+}
+async function apagar(colecao, id) {
+  try { await deleteDoc(ref(colecao, id)); }
+  catch (e) { console.error(e); aviso('Não foi possível apagar. Tente de novo.', 'erro'); throw e; }
+}
+async function emLote(operacoes) {
+  // operacoes: [{tipo:'set'|'del', colecao, id, dados}]
+  for (let i = 0; i < operacoes.length; i += 400) {
+    const lote = writeBatch(db);
+    for (const op of operacoes.slice(i, i + 400)) {
+      if (op.tipo === 'del') lote.delete(ref(op.colecao, op.id));
+      else lote.set(ref(op.colecao, op.id), limpar(op.colecao, op.dados));
+    }
+    try { await lote.commit(); }
+    catch (e) { console.error(e); aviso('Não foi possível salvar tudo. Tente de novo.', 'erro'); throw e; }
+  }
+}
+
+/* ============================================================
+   Login
+   ============================================================ */
+let modoCriar = false;
+function mostrarLogin() {
+  $('#telaApp').hidden = true; $('#telaLogin').hidden = false;
+}
+$('#btnTrocarModo').addEventListener('click', () => {
+  modoCriar = !modoCriar;
+  $('#campoSenha2').hidden = !modoCriar;
+  $('#btnEntrar').textContent = modoCriar ? 'Criar conta' : 'Entrar';
+  $('#btnTrocarModo').textContent = modoCriar ? 'Já tenho conta' : 'Criar uma conta';
+  $('#subLogin').textContent = modoCriar ? 'Crie a sua conta com e-mail e uma senha de pelo menos 8 caracteres' : 'Entre para acessar a sua agenda e as fichas dos seus alunos';
+  $('#loginSenha').autocomplete = modoCriar ? 'new-password' : 'current-password';
+  $('#erroLogin').textContent = '';
+});
+$('#formLogin').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const email = $('#loginEmail').value.trim();
+  const senha = $('#loginSenha').value;
+  const erro = $('#erroLogin'); erro.textContent = '';
+  if (modoCriar) {
+    if (senha.length < 8) { erro.textContent = 'A senha precisa ter pelo menos 8 caracteres.'; return; }
+    if (senha !== $('#loginSenha2').value) { erro.textContent = 'As 2 senhas não são iguais.'; return; }
+  }
+  const btn = $('#btnEntrar'); btn.disabled = true;
+  try {
+    await setPersistence(auth, $('#manterConectado').checked ? browserLocalPersistence : browserSessionPersistence);
+    if (modoCriar) await createUserWithEmailAndPassword(auth, email, senha);
+    else await signInWithEmailAndPassword(auth, email, senha);
+    $('#loginSenha').value = ''; $('#loginSenha2').value = '';
+  } catch (e) {
+    erro.textContent = modoCriar ? 'Não foi possível criar a conta. Confira o e-mail ou tente entrar.' : 'E-mail ou senha incorretos.';
+  } finally { btn.disabled = false; }
+});
+$('#btnEsqueci').addEventListener('click', async () => {
+  const email = $('#loginEmail').value.trim();
+  if (!email) { $('#erroLogin').textContent = 'Digite o seu e-mail no campo acima e clique de novo em Esqueci a senha.'; return; }
+  try { await sendPasswordResetEmail(auth, email); } catch (e) { /* mensagem genérica */ }
+  $('#erroLogin').textContent = '';
+  aviso('Se o e-mail estiver cadastrado, você vai receber um link para criar uma nova senha.', 'ok');
+});
+$('#btnSair').addEventListener('click', () => signOut(auth));
+
+onAuthStateChanged(auth, usuario => {
+  pararAssinaturas();
+  if (!usuario) { estado.uid = null; limparTudo(); mostrarLogin(); return; }
+  estado.uid = usuario.uid;
+  $('#emailUsuario').textContent = usuario.email || '';
+  $('#telaLogin').hidden = true; $('#telaApp').hidden = false;
+  try { const a = localStorage.getItem('coaching.aba'); if (a) estado.aba = a; } catch (e) { }
+  marcarAba();
+  $('#conteudo').innerHTML = '<div class="carregando">Carregando...</div>';
+  iniciarAssinaturas();
+});
+
+function pararAssinaturas() { estado.assinaturas.forEach(f => { try { f(); } catch (e) { } }); estado.assinaturas = []; }
+function limparTudo() {
+  for (const c of COLECOES) estado[c] = new Map();
+  estado.config = { ...PADRAO_CONFIG };
+  fecharTodasJanelas();
+  $('#conteudo').innerHTML = '';
+  $('#emailUsuario').textContent = '';
+}
+let carregadas = 0;
+function iniciarAssinaturas() {
+  carregadas = 0;
+  for (const c of COLECOES) {
+    const f = onSnapshot(collection(db, 'usuarios', estado.uid, c), snap => {
+      const m = new Map(); snap.forEach(d => m.set(d.id, { id: d.id, ...d.data() }));
+      estado[c] = m; aoMudar();
+    }, err => { console.error(err); aviso('Não foi possível carregar os dados. Saia e entre de novo.', 'erro'); });
+    estado.assinaturas.push(f);
+  }
+  const fc = onSnapshot(doc(db, 'usuarios', estado.uid, 'config', 'geral'), d => {
+    estado.config = { ...PADRAO_CONFIG, ...(d.exists() ? d.data() : {}) }; aoMudar();
+  }, err => console.error(err));
+  estado.assinaturas.push(fc);
+}
+let agendado = false;
+function aoMudar() {
+  if (agendado) return; agendado = true;
+  requestAnimationFrame(() => {
+    agendado = false;
+    if (!estado.uid) return;
+    desenhar();
+    janelasAbertas.forEach(j => j.atualizar && j.atualizar());
+  });
+}
+
+/* ============================================================
+   Navegação
+   ============================================================ */
+$('#abas').addEventListener('click', ev => {
+  const b = ev.target.closest('button[data-aba]'); if (!b) return;
+  estado.aba = b.dataset.aba;
+  try { localStorage.setItem('coaching.aba', estado.aba); } catch (e) { }
+  marcarAba(); desenhar(); window.scrollTo(0, 0);
+});
+function marcarAba() { $$('#abas button').forEach(b => b.classList.toggle('ativa', b.dataset.aba === estado.aba)); }
+$('#btnFlutuante').addEventListener('click', () => {
+  if (estado.aba === 'alunos') abrirAluno();
+  else if (estado.aba === 'encontros') abrirEncontro();
+  else if (estado.aba === 'financeiro') abrirPacote();
+  else abrirMenuNovo();
+});
+
+function desenhar() {
+  const alvo = $('#conteudo');
+  const f = { agenda: telaAgenda, alunos: telaAlunos, encontros: telaEncontros, financeiro: telaFinanceiro, ajustes: telaAjustes }[estado.aba] || telaAgenda;
+  const foco = document.activeElement && alvo.contains(document.activeElement) ? document.activeElement.id : null;
+  const pos = foco ? document.activeElement.selectionStart : null;
+  alvo.innerHTML = f();
+  if (foco) { const el = document.getElementById(foco); if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch (e) { } } }
+  $('#btnFlutuante').hidden = estado.aba === 'ajustes';
+}
+
+/* ============================================================
+   Cálculos de pacotes
+   ============================================================ */
+function sessoesDoPacote(pid) {
+  return [...estado.sessoes.values()].filter(s => s.pacoteId === pid && s.status !== 'cancelada').sort((a, b) => chave(a).localeCompare(chave(b)));
+}
+function usoPacote(p) {
+  const lista = sessoesDoPacote(p.id);
+  const usadas = lista.filter(s => s.status === 'realizada' || s.status === 'falta').length;
+  const agendadas = lista.filter(s => s.status === 'agendada').length;
+  const total = Number(p.sessoes) || 0;
+  return { usadas, agendadas, total, restantes: Math.max(0, total - usadas) };
+}
+function numeroNoPacote(s) {
+  if (!s.pacoteId) return null;
+  const idx = sessoesDoPacote(s.pacoteId).findIndex(x => x.id === s.id);
+  return idx >= 0 ? idx + 1 : null;
+}
+function statusPacote(p) {
+  if (p.status === 'cancelado') return 'cancelado';
+  if (p.status === 'concluido') return 'concluido';
+  const u = usoPacote(p);
+  return u.restantes === 0 ? 'concluido' : 'ativo';
+}
+function pagamentosDoPacote(pid) {
+  return [...estado.pagamentos.values()].filter(x => x.pacoteId === pid).sort((a, b) => (a.numero || 0) - (b.numero || 0));
+}
+function statusParcela(x) {
+  if (x.pago) return 'pago';
+  return x.vencimento && x.vencimento < hoje() ? 'atrasado' : 'aberto';
+}
+function pacotesDoAluno(aid) {
+  return [...estado.pacotes.values()].filter(p => p.alunoId === aid).sort((a, b) => (b.dataInicio || '').localeCompare(a.dataInicio || '') || (b.criadoEm || 0) - (a.criadoEm || 0));
+}
+function pacotePadrao(aid, programa) {
+  const lista = pacotesDoAluno(aid).filter(p => statusPacote(p) === 'ativo');
+  return lista.find(p => p.programa === programa) || lista[0] || null;
+}
+function precisaRenovar(p) {
+  if (p.status === 'cancelado' || p.status === 'concluido') return false;
+  const al = estado.alunos.get(p.alunoId); if (!al || al.status === 'encerrado') return false;
+  const u = usoPacote(p);
+  if (u.restantes > 2) return false;
+  const temNovo = [...estado.pacotes.values()].some(o => o.renovadoDe === p.id || (o.alunoId === p.alunoId && o.id !== p.id && o.programa === p.programa && (o.criadoEm || 0) > (p.criadoEm || 0) && o.status !== 'cancelado'));
+  return !temNovo;
+}
+function nomeAluno(id) { const a = estado.alunos.get(id); return a ? a.nome : 'Aluno apagado'; }
+function proximaSessao(aid) {
+  const agora = `${hoje()} ${new Date().toTimeString().slice(0, 5)}`;
+  return [...estado.sessoes.values()].filter(s => s.alunoId === aid && s.status === 'agendada' && chave(s) >= agora).sort((a, b) => chave(a).localeCompare(chave(b)))[0] || null;
+}
+
+/* ============================================================
+   Agenda semanal
+   ============================================================ */
+function itensEntre(ini, fim) {
+  const itens = [];
+  for (const s of estado.sessoes.values()) {
+    if (!s.data || s.data < ini || s.data > fim) continue;
+    const prog = s.programa === 'mentoria' ? 'mentoria' : 'coaching';
+    const n = numeroNoPacote(s); const p = s.pacoteId ? estado.pacotes.get(s.pacoteId) : null;
+    itens.push({ tipo: 'sessao', id: s.id, data: s.data, hora: s.hora, duracao: s.duracao || 60, classe: prog, status: s.status,
+      titulo: nomeAluno(s.alunoId), sub: `${PROGRAMAS[prog]}${n && p ? ` · sessão ${n} de ${p.sessoes}` : ''}${s.status !== 'agendada' ? ` · ${STATUS_SESSAO[s.status] || ''}` : ''}` });
+  }
+  for (const e of estado.encontros.values()) {
+    if (!e.data || e.data < ini || e.data > fim) continue;
+    itens.push({ tipo: 'encontro', id: e.id, data: e.data, hora: e.hora, duracao: e.duracao || 60, classe: 'grupo', status: e.status,
+      titulo: e.titulo, sub: `Encontro em grupo · ${(e.participantes || []).filter(x => estado.alunos.has(x)).length} participantes` });
+  }
+  for (const r of estado.reunioes.values()) {
+    if (!r.data || r.data < ini || r.data > fim) continue;
+    itens.push({ tipo: 'reuniao', id: r.id, data: r.data, hora: r.hora, duracao: r.duracao || 60, classe: 'reuniao', status: '', titulo: r.titulo, sub: 'Reunião' + (r.local ? ' · ' + r.local : '') });
+  }
+  return itens.sort((a, b) => chave(a).localeCompare(chave(b)));
+}
+
+function telaAgenda() {
+  const ini = estado.semana, fim = somaDias(ini, 6);
+  const itens = itensEntre(ini, fim);
+  const hi = Math.max(0, Math.min(23, Number(estado.config.horaInicio) || 7));
+  const hf = Math.max(hi + 1, Math.min(24, Number(estado.config.horaFim) || 22));
+  const alturaHora = 48;
+  const d1 = deIso(ini), d7 = deIso(fim);
+  const rotulo = d1.getMonth() === d7.getMonth()
+    ? `${d1.getDate()} a ${d7.getDate()} de ${MESES[d7.getMonth()]}`
+    : `${d1.getDate()} de ${MESES[d1.getMonth()]} a ${d7.getDate()} de ${MESES[d7.getMonth()]}`;
+  const hj = hoje();
+
+  // Cards da semana
+  const ses = itens.filter(i => i.tipo === 'sessao' && i.status !== 'cancelada');
+  const realizadas = ses.filter(i => i.status === 'realizada').length;
+  const encontros = itens.filter(i => i.tipo === 'encontro' && i.status !== 'cancelado').length;
+  const reunioes = itens.filter(i => i.tipo === 'reuniao').length;
+  const pendFicha = [...estado.sessoes.values()].filter(s => s.status === 'realizada' && !String(s.trabalhado || '').trim()).length;
+
+  let html = `
+  <div class="secao-topo">
+    <h2>Agenda</h2>
+    <div class="semanaNav">
+      <button class="btn sec pequeno" data-acao="semana" data-n="-7" aria-label="Semana anterior">‹</button>
+      <span class="rotulo">${esc(rotulo)}</span>
+      <button class="btn sec pequeno" data-acao="semana" data-n="7" aria-label="Próxima semana">›</button>
+      <button class="btn sec pequeno" data-acao="semanaHoje">Hoje</button>
+      <button class="btn pequeno" data-acao="novo">Novo</button>
+    </div>
+  </div>
+  <div class="cards">
+    <div class="card"><div class="rot">Sessões na semana</div><div class="val">${ses.length}</div><div class="det">${realizadas} realizadas</div></div>
+    <div class="card azul"><div class="rot">Encontros em grupo</div><div class="val">${encontros}</div><div class="det">nesta semana</div></div>
+    <div class="card ouro"><div class="rot">Reuniões</div><div class="val">${reunioes}</div><div class="det">nesta semana</div></div>
+    <div class="card verm"><div class="rot">Fichas sem preencher</div><div class="val">${pendFicha}</div><div class="det">sessões realizadas sem registro</div></div>
+  </div>
+  <div class="legenda"><span><i class="cor-coaching"></i>Coaching</span><span><i class="cor-mentoria"></i>Mentoria individual</span><span><i class="cor-grupo"></i>Encontro em grupo</span><span><i class="cor-reuniao"></i>Reunião</span></div>`;
+
+  // Grade (computador)
+  html += `<div class="gradeSemana"><div class="cab"></div>`;
+  for (let i = 0; i < 7; i++) {
+    const d = somaDias(ini, i); const dd = deIso(d);
+    html += `<div class="cab ${d === hj ? 'hoje' : ''}"><div class="dsem">${DIAS_CURTOS[dd.getDay()]}</div><div class="dnum">${dd.getDate()}</div></div>`;
+  }
+  html += `<div class="horas">`;
+  for (let h = hi; h < hf; h++) html += `<div>${String(h).padStart(2, '0')}:00</div>`;
+  html += `</div>`;
+  for (let i = 0; i < 7; i++) {
+    const d = somaDias(ini, i);
+    const doDia = itens.filter(x => x.data === d);
+    html += `<div class="coluna" data-acao="slot" data-data="${d}" style="height:${(hf - hi) * alturaHora}px">`;
+    for (const ev of distribuir(doDia)) {
+      const m = minutos(ev.hora) ?? hi * 60;
+      const top = Math.max(0, (m - hi * 60) / 60 * alturaHora);
+      const alt = Math.max(24, (Number(ev.duracao) || 60) / 60 * alturaHora - 2);
+      const larg = 100 / ev.faixas;
+      html += `<button class="evento ${ev.classe} ${ev.status === 'cancelada' || ev.status === 'cancelado' ? 'cancelada' : ''} ${ev.status === 'realizada' || ev.status === 'realizado' ? 'realizada' : ''}" data-acao="abrirItem" data-tipo="${ev.tipo}" data-id="${ev.id}"
+        style="top:${top}px;height:${alt}px;left:calc(${ev.faixa * larg}% + 2px);width:calc(${larg}% - 4px);right:auto" title="${esc(ev.titulo)}">
+        <b>${esc(ev.hora || '')} ${esc(ev.titulo)}</b>${esc(ev.sub)}</button>`;
+    }
+    html += `</div>`;
+  }
+  html += `</div>`;
+
+  // Lista por dia (celular)
+  html += `<div class="listaDias">`;
+  for (let i = 0; i < 7; i++) {
+    const d = somaDias(ini, i); const dd = deIso(d);
+    const doDia = itens.filter(x => x.data === d);
+    const nd = DIAS[dd.getDay()];
+    html += `<div class="dia ${d === hj ? 'hoje' : ''}"><h3>${nd[0].toUpperCase() + nd.slice(1)}, ${dd.getDate()} de ${MESES[dd.getMonth()]}</h3>`;
+    if (!doDia.length) html += `<div class="diaVazio">Nada marcado</div>`;
+    for (const ev of doDia) {
+      const cor = { coaching: 'var(--ameixa)', mentoria: '#F0C27F', grupo: 'var(--azul)', reuniao: 'var(--suave)' }[ev.classe];
+      html += `<button class="itemAgenda" data-acao="abrirItem" data-tipo="${ev.tipo}" data-id="${ev.id}" style="${ev.status === 'cancelada' || ev.status === 'cancelado' ? 'opacity:.5' : ''}">
+        <span class="barra" style="background:${cor}"></span><span class="hora">${esc(ev.hora || '--:--')}</span>
+        <span class="info"><b>${esc(ev.titulo)}</b><small>${esc(ev.sub)}${ev.hora ? ' · até ' + horaFim(ev.hora, ev.duracao) : ''}</small></span></button>`;
+    }
+    html += `</div>`;
+  }
+  html += `</div>`;
+  return html;
+}
+function distribuir(evs) {
+  const ord = [...evs].sort((a, b) => (minutos(a.hora) ?? 0) - (minutos(b.hora) ?? 0));
+  const saida = []; let grupo = []; let fimGrupo = -1;
+  const fechar = () => {
+    const faixasFim = [];
+    for (const e of grupo) {
+      const ini = minutos(e.hora) ?? 0; let f = faixasFim.findIndex(x => x <= ini);
+      if (f < 0) { f = faixasFim.length; faixasFim.push(0); }
+      faixasFim[f] = ini + (Number(e.duracao) || 60); e.faixa = f;
+    }
+    grupo.forEach(e => { e.faixas = faixasFim.length; saida.push(e); });
+    grupo = []; fimGrupo = -1;
+  };
+  for (const e of ord) {
+    const ini = minutos(e.hora) ?? 0, fim = ini + (Number(e.duracao) || 60);
+    if (grupo.length && ini >= fimGrupo) fechar();
+    grupo.push({ ...e }); fimGrupo = Math.max(fimGrupo, fim);
+  }
+  if (grupo.length) fechar();
+  return saida;
+}
+
+/* ============================================================
+   Alunos
+   ============================================================ */
+function telaAlunos() {
+  const f = estado.filtroAlunos;
+  const busca = f.busca.trim().toLowerCase();
+  const lista = [...estado.alunos.values()]
+    .filter(a => !f.status || (a.status || 'ativo') === f.status)
+    .filter(a => !f.programa || a.programa === f.programa || a.programa === 'ambos')
+    .filter(a => !busca || [a.nome, a.email, a.empresa, a.telefone].some(x => String(x || '').toLowerCase().includes(busca)))
+    .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+  const todos = [...estado.alunos.values()];
+  let html = `
+  <div class="secao-topo"><h2>Alunos</h2><div class="acoes"><button class="btn" data-acao="novoAluno">Novo aluno</button></div></div>
+  <div class="cards">
+    <div class="card"><div class="rot">Alunos ativos</div><div class="val">${todos.filter(a => (a.status || 'ativo') === 'ativo').length}</div></div>
+    <div class="card ouro"><div class="rot">Em coaching</div><div class="val">${todos.filter(a => (a.status || 'ativo') === 'ativo' && (a.programa === 'coaching' || a.programa === 'ambos')).length}</div></div>
+    <div class="card azul"><div class="rot">Em mentoria</div><div class="val">${todos.filter(a => (a.status || 'ativo') === 'ativo' && (a.programa === 'mentoria' || a.programa === 'ambos')).length}</div></div>
+  </div>
+  <div class="filtros">
+    <input type="text" id="buscaAluno" placeholder="Buscar por nome, e-mail ou empresa" value="${esc(f.busca)}" data-filtro="busca">
+    <select data-filtro="status"><option value="">Todos os status</option>${Object.entries(STATUS_ALUNO).map(([k, v]) => `<option value="${k}" ${f.status === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
+    <select data-filtro="programa"><option value="">Todos os programas</option><option value="coaching" ${f.programa === 'coaching' ? 'selected' : ''}>Coaching</option><option value="mentoria" ${f.programa === 'mentoria' ? 'selected' : ''}>Mentoria</option></select>
+  </div>`;
+  if (!lista.length) return html + `<div class="cartao vazio">${todos.length ? 'Nenhum aluno com esses filtros.' : 'Cadastre o seu primeiro aluno no botão Novo aluno.'}</div>`;
+  html += `<div class="listaAlunos">`;
+  for (const a of lista) {
+    const p = pacotesDoAluno(a.id).find(x => statusPacote(x) === 'ativo') || pacotesDoAluno(a.id)[0];
+    const prox = proximaSessao(a.id);
+    let pac = '<div class="linhaInfo">Sem pacote</div>';
+    if (p) {
+      const u = usoPacote(p);
+      pac = `<div class="linhaInfo">Pacote: ${u.usadas} de ${u.total} sessões ${precisaRenovar(p) ? '<span class="selo ouro">Renovar</span>' : ''}</div>
+        <div class="progresso"><div style="width:${u.total ? Math.min(100, u.usadas / u.total * 100) : 0}%"></div></div>`;
+    }
+    const atraso = [...estado.pagamentos.values()].some(x => x.alunoId === a.id && statusParcela(x) === 'atrasado');
+    html += `<button class="cartaoAluno" data-acao="ficha" data-id="${a.id}">
+      <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><h3>${esc(a.nome)}</h3>
+      <span class="selo ${a.programa === 'mentoria' ? 'ouro' : a.programa === 'ambos' ? 'azul' : 'ameixa'}">${esc(PROGRAMAS[a.programa] || 'Coaching')}</span></div>
+      <div class="linhaInfo">${esc([a.profissao, a.empresa].filter(Boolean).join(' · ') || a.email || '')}</div>
+      <div class="linhaInfo">Próxima sessão: ${prox ? `${dataBr(prox.data)} às ${esc(prox.hora)}` : 'nenhuma marcada'}</div>
+      ${pac}
+      ${atraso ? '<div style="margin-top:6px"><span class="selo verm">Pagamento em atraso</span></div>' : ''}
+    </button>`;
+  }
+  return html + `</div>`;
+}
+
+/* ============================================================
+   Encontros em grupo (lista)
+   ============================================================ */
+function telaEncontros() {
+  const hj = hoje();
+  const todos = [...estado.encontros.values()];
+  const filtro = estado.filtroEncontros;
+  const lista = todos.filter(e => filtro === 'todos' ? true : filtro === 'proximos' ? (e.data || '') >= hj : (e.data || '') < hj)
+    .sort((a, b) => filtro === 'passados' ? chave(b).localeCompare(chave(a)) : chave(a).localeCompare(chave(b)));
+  let html = `
+  <div class="secao-topo"><h2>Encontros em grupo</h2><div class="acoes"><button class="btn" data-acao="novoEncontro">Novo encontro</button></div></div>
+  <p class="ajuda" style="margin:0 0 12px">As sessões individuais de mentoria são marcadas na Agenda, como as de coaching, escolhendo o programa Mentoria.</p>
+  <div class="chips">
+    ${[['proximos', 'Próximos'], ['passados', 'Passados'], ['todos', 'Todos']].map(([k, v]) => `<button class="chip ${filtro === k ? 'ativo' : ''}" data-acao="filtroEnc" data-v="${k}">${v}</button>`).join('')}
+  </div>`;
+  if (!lista.length) return html + `<div class="cartao vazio">Nenhum encontro ${filtro === 'proximos' ? 'marcado para os próximos dias' : 'nesta lista'}.</div>`;
+  html += `<div class="rolagem"><table class="tabela resp"><thead><tr><th>Data</th><th>Encontro</th><th>Participantes</th><th>Presentes</th><th>Status</th></tr></thead><tbody>`;
+  for (const e of lista) {
+    const parts = (e.participantes || []).filter(x => estado.alunos.has(x));
+    const pres = (e.presentes || []).filter(x => estado.alunos.has(x));
+    html += `<tr data-acao="abrirItem" data-tipo="encontro" data-id="${e.id}" style="cursor:pointer">
+      <td data-rot="Data">${dataBr(e.data)} ${esc(e.hora || '')}</td><td data-rot="Encontro"><b>${esc(e.titulo)}</b></td>
+      <td data-rot="Participantes">${parts.length}</td><td data-rot="Presentes">${e.status === 'realizado' ? pres.length : '-'}</td>
+      <td data-rot="Status">${seloEncontro(e.status)}</td></tr>`;
+  }
+  return html + `</tbody></table></div>`;
+}
+function seloEncontro(s) {
+  return s === 'realizado' ? '<span class="selo verde">Realizado</span>' : s === 'cancelado' ? '<span class="selo cinza">Cancelado</span>' : '<span class="selo azul">Marcado</span>';
+}
+function seloSessao(s) {
+  const c = { agendada: 'azul', realizada: 'verde', cancelada: 'cinza', falta: 'verm' }[s] || 'azul';
+  return `<span class="selo ${c}">${STATUS_SESSAO[s] || 'Agendada'}</span>`;
+}
+
+/* ============================================================
+   Financeiro
+   ============================================================ */
+function telaFinanceiro() {
+  const ym = estado.mesFin; const hj = hoje();
+  const parc = [...estado.pagamentos.values()].filter(x => estado.pacotes.has(x.pacoteId));
+  const recebidoMes = parc.filter(x => x.pago && (x.dataPagamento || '').startsWith(ym)).reduce((s, x) => s + (Number(x.valor) || 0), 0);
+  const aReceberMes = parc.filter(x => !x.pago && (x.vencimento || '').startsWith(ym)).reduce((s, x) => s + (Number(x.valor) || 0), 0);
+  const atrasadas = parc.filter(x => statusParcela(x) === 'atrasado');
+  const emAtraso = atrasadas.reduce((s, x) => s + (Number(x.valor) || 0), 0);
+  const pacotes = [...estado.pacotes.values()];
+  const ativos = pacotes.filter(p => statusPacote(p) === 'ativo');
+  const renovar = pacotes.filter(precisaRenovar).sort((a, b) => usoPacote(a).restantes - usoPacote(b).restantes);
+  const vendidosMes = pacotes.filter(p => (p.dataInicio || '').startsWith(ym) && p.status !== 'cancelado');
+
+  let html = `
+  <div class="secao-topo"><h2>Financeiro</h2>
+    <div class="semanaNav">
+      <button class="btn sec pequeno" data-acao="mesFin" data-n="-1" aria-label="Mês anterior">‹</button>
+      <span class="rotulo">${esc(nomeMes(ym))}</span>
+      <button class="btn sec pequeno" data-acao="mesFin" data-n="1" aria-label="Próximo mês">›</button>
+      <button class="btn pequeno" data-acao="novoPacote">Novo pacote</button>
+    </div>
+  </div>
+  <div class="cards">
+    <div class="card verde"><div class="rot">Recebido no mês</div><div class="val">${reais(recebidoMes)}</div><div class="det">${esc(nomeMes(ym))}</div></div>
+    <div class="card"><div class="rot">A receber no mês</div><div class="val">${reais(aReceberMes)}</div><div class="det">parcelas que vencem no mês</div></div>
+    <div class="card verm"><div class="rot">Em atraso</div><div class="val">${reais(emAtraso)}</div><div class="det">${atrasadas.length} parcela${atrasadas.length === 1 ? '' : 's'} vencida${atrasadas.length === 1 ? '' : 's'}</div></div>
+    <div class="card azul"><div class="rot">Pacotes ativos</div><div class="val">${ativos.length}</div><div class="det">${vendidosMes.length} iniciado${vendidosMes.length === 1 ? '' : 's'} no mês</div></div>
+    <div class="card destaque"><div class="rot">Renovações a fazer</div><div class="val">${renovar.length}</div><div class="det">pacotes com 2 sessões ou menos</div></div>
+  </div>`;
+
+  // Renovações
+  html += `<h3 style="font-size:22px;font-weight:400;text-transform:uppercase;letter-spacing:.06em;margin:6px 0 10px">Renovações de pacotes</h3>`;
+  if (!renovar.length) html += `<div class="cartao vazio" style="margin-bottom:18px">Nenhum pacote perto do fim.</div>`;
+  else {
+    html += `<div class="rolagem" style="margin-bottom:18px"><table class="tabela resp"><thead><tr><th>Aluno</th><th>Programa</th><th>Sessões usadas</th><th>Restantes</th><th>Última marcada</th><th></th></tr></thead><tbody>`;
+    for (const p of renovar) {
+      const u = usoPacote(p); const ult = sessoesDoPacote(p.id).slice(-1)[0];
+      html += `<tr><td data-rot="Aluno"><b>${esc(nomeAluno(p.alunoId))}</b></td><td data-rot="Programa">${esc(PROGRAMAS[p.programa] || '')}</td>
+        <td data-rot="Sessões usadas">${u.usadas} de ${u.total}</td><td data-rot="Restantes">${u.restantes}</td>
+        <td data-rot="Última marcada">${ult ? dataBr(ult.data) : '-'}</td>
+        <td data-rot=""><button class="btn ouro pequeno" data-acao="renovar" data-id="${p.id}">Renovar</button></td></tr>`;
+    }
+    html += `</tbody></table></div>`;
+  }
+
+  // Parcelas
+  const fp = estado.filtroParcelas;
+  let lista = parc;
+  if (fp === 'mes') lista = parc.filter(x => (x.vencimento || '').startsWith(ym) || (x.pago && (x.dataPagamento || '').startsWith(ym)));
+  else if (fp === 'atrasadas') lista = atrasadas;
+  else if (fp === 'abertas') lista = parc.filter(x => !x.pago);
+  else if (fp === 'pagas') lista = parc.filter(x => x.pago);
+  lista = [...lista].sort((a, b) => (a.vencimento || '').localeCompare(b.vencimento || ''));
+  html += `<h3 style="font-size:22px;font-weight:400;text-transform:uppercase;letter-spacing:.06em;margin:6px 0 10px">Pagamentos</h3>
+  <div class="chips">${[['mes', 'Do mês'], ['atrasadas', 'Em atraso'], ['abertas', 'Em aberto'], ['pagas', 'Pagos'], ['todas', 'Todos']].map(([k, v]) => `<button class="chip ${fp === k ? 'ativo' : ''}" data-acao="filtroParc" data-v="${k}">${v}</button>`).join('')}</div>`;
+  if (!lista.length) html += `<div class="cartao vazio" style="margin-bottom:18px">Nenhum pagamento nesta lista.</div>`;
+  else {
+    html += `<div class="rolagem" style="margin-bottom:18px"><table class="tabela resp"><thead><tr><th>Aluno</th><th>Parcela</th><th>Vencimento</th><th class="num">Valor</th><th>Situação</th><th></th></tr></thead><tbody>`;
+    for (const x of lista) {
+      const st = statusParcela(x);
+      html += `<tr><td data-rot="Aluno"><b>${esc(nomeAluno(x.alunoId))}</b></td><td data-rot="Parcela">${x.total > 1 ? `${x.numero} de ${x.total}` : 'À vista'}</td>
+        <td data-rot="Vencimento">${dataBr(x.vencimento)}</td><td data-rot="Valor" class="num">${reais(x.valor)}</td>
+        <td data-rot="Situação">${st === 'pago' ? `<span class="selo verde">Pago em ${dataBr(x.dataPagamento)}</span>` : st === 'atrasado' ? '<span class="selo verm">Em atraso</span>' : '<span class="selo azul">A vencer</span>'}</td>
+        <td data-rot="">${x.pago ? `<button class="btn sec pequeno" data-acao="receber" data-id="${x.id}">Editar</button>` : `<button class="btn pequeno" data-acao="receber" data-id="${x.id}">Receber</button>`}</td></tr>`;
+    }
+    html += `</tbody></table></div>`;
+  }
+
+  // Pacotes
+  const listaPac = pacotes.sort((a, b) => (b.dataInicio || '').localeCompare(a.dataInicio || ''));
+  html += `<h3 style="font-size:22px;font-weight:400;text-transform:uppercase;letter-spacing:.06em;margin:6px 0 10px">Pacotes</h3>`;
+  if (!listaPac.length) html += `<div class="cartao vazio">Nenhum pacote cadastrado. O pacote padrão é de ${estado.config.sessoesPadrao} sessões por ${reais(estado.config.valorPadrao)}.</div>`;
+  else {
+    html += `<div class="rolagem"><table class="tabela resp"><thead><tr><th>Aluno</th><th>Início</th><th>Sessões</th><th class="num">Valor</th><th class="num">Pago</th><th>Pagamento</th><th>Status</th></tr></thead><tbody>`;
+    for (const p of listaPac) {
+      const u = usoPacote(p); const pg = pagamentosDoPacote(p.id);
+      const pago = pg.filter(x => x.pago).reduce((s, x) => s + (Number(x.valor) || 0), 0);
+      const st = statusPacote(p);
+      html += `<tr data-acao="editarPacote" data-id="${p.id}" style="cursor:pointer"><td data-rot="Aluno"><b>${esc(nomeAluno(p.alunoId))}</b><br><small style="color:var(--suave)">${esc(PROGRAMAS[p.programa] || '')}</small></td>
+        <td data-rot="Início">${dataBr(p.dataInicio)}</td><td data-rot="Sessões">${u.usadas} de ${u.total}</td>
+        <td data-rot="Valor" class="num">${reais(p.valor)}</td><td data-rot="Pago" class="num">${reais(pago)}</td>
+        <td data-rot="Pagamento">${p.forma === 'parcelado' ? `${p.parcelas}x` : 'À vista'}</td>
+        <td data-rot="Status">${st === 'ativo' ? '<span class="selo ameixa">Ativo</span>' : st === 'concluido' ? '<span class="selo verde">Concluído</span>' : '<span class="selo cinza">Cancelado</span>'}</td></tr>`;
+    }
+    html += `</tbody></table></div>`;
+  }
+  return html;
+}
+
+/* ============================================================
+   Ajustes
+   ============================================================ */
+function telaAjustes() {
+  const c = estado.config;
+  return `
+  <div class="secao-topo"><h2>Ajustes</h2></div>
+  <div class="cartao" style="max-width:720px;margin-bottom:16px">
+    <h3 style="font-size:22px;font-weight:400;text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px">Padrões</h3>
+    <form id="formConfig">
+      <label class="campo"><span>Seu nome (aparece nas fichas)</span><input type="text" name="nome" value="${esc(c.nome)}" maxlength="150"></label>
+      <div class="grade3">
+        <label class="campo"><span>Valor do pacote (R$)</span><input type="number" name="valorPadrao" inputmode="decimal" step="0.01" min="0" value="${esc(c.valorPadrao)}"></label>
+        <label class="campo"><span>Sessões por pacote</span><input type="number" name="sessoesPadrao" inputmode="numeric" min="1" value="${esc(c.sessoesPadrao)}"></label>
+        <label class="campo"><span>Duração da sessão (min)</span><input type="number" name="duracaoPadrao" inputmode="numeric" min="10" step="5" value="${esc(c.duracaoPadrao)}"></label>
+        <label class="campo"><span>Agenda começa às</span><input type="number" name="horaInicio" inputmode="numeric" min="0" max="23" value="${esc(c.horaInicio)}"></label>
+        <label class="campo"><span>Agenda termina às</span><input type="number" name="horaFim" inputmode="numeric" min="1" max="24" value="${esc(c.horaFim)}"></label>
+      </div>
+      <button class="btn" type="submit">Salvar padrões</button>
+    </form>
+  </div>
+  <div class="cartao" style="max-width:720px">
+    <h3 style="font-size:22px;font-weight:400;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">Cópia de segurança</h3>
+    <p class="ajuda" style="margin:0 0 12px">A cópia guarda todos os alunos, as fichas das sessões e os pagamentos. O arquivo tem dados pessoais dos seus alunos: guarde em local com senha e não mande por grupos.</p>
+    <div class="acoes">
+      <button class="btn sec" data-acao="exportar">Baixar cópia</button>
+      <label class="btn sec" style="cursor:pointer">Restaurar cópia<input type="file" id="arquivoCopia" accept=".json,application/json" hidden></label>
+    </div>
+  </div>`;
+}
+
+/* ============================================================
+   Cliques na tela principal
+   ============================================================ */
+$('#conteudo').addEventListener('click', ev => {
+  const el = ev.target.closest('[data-acao]'); if (!el) return;
+  const a = el.dataset.acao;
+  if (a === 'semana') { estado.semana = somaDias(estado.semana, Number(el.dataset.n)); desenhar(); }
+  else if (a === 'semanaHoje') { estado.semana = segundaDa(new Date()); desenhar(); }
+  else if (a === 'novo') abrirMenuNovo();
+  else if (a === 'slot') {
+    if (ev.target.closest('.evento')) return;
+    const r = el.getBoundingClientRect(); const y = ev.clientY - r.top;
+    const hi = Number(estado.config.horaInicio) || 7;
+    const m = hi * 60 + Math.floor(y / 48 * 2) * 30;
+    const hora = `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+    abrirMenuNovo({ data: el.dataset.data, hora });
+  }
+  else if (a === 'abrirItem') {
+    if (el.dataset.tipo === 'sessao') abrirSessao({ id: el.dataset.id });
+    else if (el.dataset.tipo === 'encontro') abrirEncontro({ id: el.dataset.id });
+    else abrirReuniao({ id: el.dataset.id });
+  }
+  else if (a === 'novoAluno') abrirAluno();
+  else if (a === 'ficha') abrirFicha(el.dataset.id);
+  else if (a === 'novoEncontro') abrirEncontro();
+  else if (a === 'filtroEnc') { estado.filtroEncontros = el.dataset.v; desenhar(); }
+  else if (a === 'mesFin') { estado.mesFin = somaMes(estado.mesFin, Number(el.dataset.n)); desenhar(); }
+  else if (a === 'filtroParc') { estado.filtroParcelas = el.dataset.v; desenhar(); }
+  else if (a === 'novoPacote') abrirPacote();
+  else if (a === 'editarPacote') abrirPacote({ id: el.dataset.id });
+  else if (a === 'renovar') renovarPacote(el.dataset.id);
+  else if (a === 'receber') abrirRecebimento(el.dataset.id);
+  else if (a === 'exportar') exportar();
+});
+$('#conteudo').addEventListener('input', ev => {
+  const k = ev.target.dataset.filtro; if (!k) return;
+  estado.filtroAlunos[k] = ev.target.value; desenhar();
+});
+$('#conteudo').addEventListener('change', ev => {
+  if (ev.target.id === 'arquivoCopia') importar(ev.target.files[0]);
+});
+$('#conteudo').addEventListener('submit', async ev => {
+  if (ev.target.id !== 'formConfig') return;
+  ev.preventDefault();
+  const fd = Object.fromEntries(new FormData(ev.target));
+  const dados = { nome: fd.nome, valorPadrao: Number(fd.valorPadrao), sessoesPadrao: Number(fd.sessoesPadrao), duracaoPadrao: Number(fd.duracaoPadrao), horaInicio: Number(fd.horaInicio), horaFim: Number(fd.horaFim), atualizadoEm: Date.now() };
+  if (dados.horaFim <= dados.horaInicio) { aviso('O fim da agenda precisa ser depois do começo.', 'erro'); return; }
+  try { await salvar('config', 'geral', dados); aviso('Padrões salvos.', 'ok'); } catch (e) { }
+});
+
+/* ============================================================
+   Janelas
+   ============================================================ */
+function abrirJanela({ titulo, corpo, rodape = '', largura = 720, aoAbrir, atualizar }) {
+  const fundo = document.createElement('div');
+  fundo.className = 'fundoJanela';
+  fundo.innerHTML = `<div class="janela" role="dialog" aria-modal="true" style="max-width:${largura}px">
+    <div class="jcab"><h2>${esc(titulo)}</h2><button class="fechar" type="button" aria-label="Fechar">×</button></div>
+    <div class="jcorpo">${corpo}</div>${rodape ? `<div class="jrodape">${rodape}</div>` : ''}</div>`;
+  $('#areaJanela').appendChild(fundo);
+  document.body.style.overflow = 'hidden';
+  const j = { fundo, el: $('.janela', fundo), fechar: () => fecharJanela(j), atualizar: null };
+  $('.fechar', fundo).addEventListener('click', () => j.fechar());
+  fundo.addEventListener('mousedown', ev => { if (ev.target === fundo) j.fechar(); });
+  janelasAbertas.push(j);
+  if (aoAbrir) aoAbrir(j);
+  if (atualizar) j.atualizar = () => atualizar(j);
+  return j;
+}
+function fecharJanela(j) {
+  j.fundo.remove();
+  janelasAbertas = janelasAbertas.filter(x => x !== j);
+  if (!janelasAbertas.length) document.body.style.overflow = '';
+}
+function fecharTodasJanelas() { [...janelasAbertas].forEach(fecharJanela); }
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && janelasAbertas.length) janelasAbertas[janelasAbertas.length - 1].fechar(); });
+
+function confirmar(msg, botao = 'Apagar') {
+  return new Promise(res => {
+    let resp = false;
+    const j = abrirJanela({ titulo: 'Confirmar', largura: 440, corpo: `<p style="margin:0">${esc(msg)}</p>`,
+      rodape: `<button class="btn sec" data-r="0">Voltar</button><button class="btn perigo" data-r="1">${esc(botao)}</button>` });
+    j.el.addEventListener('click', ev => { const b = ev.target.closest('[data-r]'); if (!b) return; resp = b.dataset.r === '1'; j.fechar(); });
+    const f = j.fechar; j.fechar = () => { f(); res(resp); };
+  });
+}
+
+function abrirMenuNovo(pre = {}) {
+  const quando = pre.data ? `<p class="ajuda" style="margin:0 0 12px">${DIAS[deIso(pre.data).getDay()]}, ${dataBr(pre.data)} às ${pre.hora}</p>` : '';
+  const j = abrirJanela({ titulo: 'O que você quer marcar?', largura: 460, corpo: `${quando}
+    <div style="display:grid;gap:10px">
+      <button class="btn cheio" data-n="sessao">Sessão individual (coaching ou mentoria)</button>
+      <button class="btn cheio" style="background:linear-gradient(180deg,#3A4682,#1E2340)" data-n="encontro">Encontro em grupo</button>
+      <button class="btn ouro cheio" data-n="reuniao">Reunião</button>
+      <button class="btn sec cheio" data-n="aluno">Novo aluno</button>
+    </div>` });
+  j.el.addEventListener('click', ev => {
+    const b = ev.target.closest('[data-n]'); if (!b) return; j.fechar();
+    if (b.dataset.n === 'sessao') abrirSessao(pre);
+    else if (b.dataset.n === 'encontro') abrirEncontro(pre);
+    else if (b.dataset.n === 'reuniao') abrirReuniao(pre);
+    else abrirAluno();
+  });
+}
+
+function opcoes(obj, sel) { return Object.entries(obj).map(([k, v]) => `<option value="${k}" ${k === sel ? 'selected' : ''}>${esc(v)}</option>`).join(''); }
+
+/* ---------------- Aluno (cadastro) ---------------- */
+function formAluno(a) {
+  return `
+    <label class="campo"><span>Nome completo</span><input type="text" name="nome" required maxlength="150" value="${esc(a.nome)}" autocomplete="off"></label>
+    <div class="grade2">
+      <label class="campo"><span>E-mail</span><input type="email" name="email" inputmode="email" maxlength="150" value="${esc(a.email)}"></label>
+      <label class="campo"><span>Telefone ou WhatsApp</span><input type="tel" name="telefone" inputmode="tel" maxlength="40" value="${esc(a.telefone)}"></label>
+      <label class="campo"><span>Profissão ou cargo</span><input type="text" name="profissao" maxlength="150" value="${esc(a.profissao)}"></label>
+      <label class="campo"><span>Empresa</span><input type="text" name="empresa" maxlength="150" value="${esc(a.empresa)}"></label>
+      <label class="campo"><span>Programa</span><select name="programa">${opcoes(PROGRAMAS, a.programa || 'coaching')}</select></label>
+      <label class="campo"><span>Status</span><select name="status">${opcoes(STATUS_ALUNO, a.status || 'ativo')}</select></label>
+      <label class="campo"><span>Início do trabalho</span><input type="date" name="dataInicio" value="${esc(a.dataInicio || '')}"></label>
+    </div>
+    <label class="campo"><span>Objetivo do processo</span><textarea name="objetivo" maxlength="3000">${esc(a.objetivo)}</textarea></label>
+    <label class="campo"><span>Observações</span><textarea name="obs" maxlength="5000">${esc(a.obs)}</textarea></label>`;
+}
+function abrirAluno(id) {
+  const a = id ? estado.alunos.get(id) : { programa: 'coaching', status: 'ativo', dataInicio: hoje() };
+  const j = abrirJanela({ titulo: id ? 'Editar aluno' : 'Novo aluno', corpo: `<form id="fAluno">${formAluno(a)}</form>`,
+    rodape: `<button class="btn sec" data-a="cancelar">Cancelar</button><button class="btn" data-a="salvar">Salvar</button>` });
+  j.el.addEventListener('click', async ev => {
+    const b = ev.target.closest('[data-a]'); if (!b) return;
+    if (b.dataset.a === 'cancelar') return j.fechar();
+    const nid = await salvarAluno($('#fAluno', j.el), id);
+    if (nid) { j.fechar(); if (!id) abrirFicha(nid); }
+  });
+  setTimeout(() => $('input[name=nome]', j.el)?.focus(), 50);
+}
+async function salvarAluno(form, id) {
+  const fd = Object.fromEntries(new FormData(form));
+  if (!fd.nome.trim()) { aviso('Preencha o nome do aluno.', 'erro'); return null; }
+  const ant = id ? estado.alunos.get(id) : null;
+  const nid = id || novoId();
+  try { await salvar('alunos', nid, { ...fd, nome: fd.nome.trim(), criadoEm: ant?.criadoEm || Date.now() }); aviso('Aluno salvo.', 'ok'); return nid; }
+  catch (e) { return null; }
+}
+
+/* ---------------- Ficha do aluno ---------------- */
+function abrirFicha(id) {
+  let aba = 'sessoes';
+  const j = abrirJanela({ titulo: nomeAluno(id), largura: 860, corpo: '<div id="fichaCorpo"></div>',
+    rodape: `<button class="btn perigo esq" data-a="apagar">Apagar aluno</button><button class="btn sec" data-a="fechar">Fechar</button><button class="btn" data-a="novaSessao">Nova sessão</button>`,
+    atualizar: jj => { if (!estado.alunos.has(id)) { jj.fechar(); return; } if (aba !== 'dados') desenhar_(); $('.jcab h2', jj.el).textContent = nomeAluno(id); } });
+  function desenhar_() {
+    const a = estado.alunos.get(id); if (!a) return;
+    let h = `<div class="abasFicha">${[['sessoes', 'Sessões'], ['pacotes', 'Pacotes e pagamentos'], ['encontros', 'Encontros em grupo'], ['dados', 'Dados do aluno']].map(([k, v]) => `<button data-aba="${k}" class="${aba === k ? 'ativa' : ''}">${v}</button>`).join('')}</div>`;
+    if (aba === 'dados') h += `<form id="fFicha">${formAluno(a)}<button class="btn" type="submit">Salvar dados</button></form>`;
+    else if (aba === 'sessoes') h += fichaSessoes(a);
+    else if (aba === 'pacotes') h += fichaPacotes(a);
+    else h += fichaEncontros(a);
+    $('#fichaCorpo', j.el).innerHTML = h;
+  }
+  desenhar_();
+  j.el.addEventListener('click', async ev => {
+    const t = ev.target;
+    const ab = t.closest('.abasFicha button'); if (ab) { aba = ab.dataset.aba; desenhar_(); return; }
+    const acc = t.closest('.itemHist > button'); if (acc) { const c = acc.nextElementSibling; c.hidden = !c.hidden; return; }
+    const b = t.closest('[data-a]'); if (!b) return;
+    const a = b.dataset.a;
+    if (a === 'fechar') j.fechar();
+    else if (a === 'novaSessao') abrirSessao({ alunoId: id });
+    else if (a === 'editarSessao') abrirSessao({ id: b.dataset.id });
+    else if (a === 'novoPacote') abrirPacote({ alunoId: id });
+    else if (a === 'editarPacote') abrirPacote({ id: b.dataset.id });
+    else if (a === 'renovar') renovarPacote(b.dataset.id);
+    else if (a === 'receber') abrirRecebimento(b.dataset.id);
+    else if (a === 'abrirEncontro') abrirEncontro({ id: b.dataset.id });
+    else if (a === 'apagar') {
+      const ses = [...estado.sessoes.values()].filter(s => s.alunoId === id);
+      const pac = [...estado.pacotes.values()].filter(p => p.alunoId === id);
+      const pag = [...estado.pagamentos.values()].filter(p => p.alunoId === id || pac.some(x => x.id === p.pacoteId));
+      if (!await confirmar(`Apagar ${nomeAluno(id)} apaga também ${ses.length} sessões, ${pac.length} pacotes e ${pag.length} pagamentos. Não dá para desfazer.`)) return;
+      const ops = [...ses.map(s => ({ tipo: 'del', colecao: 'sessoes', id: s.id })), ...pac.map(s => ({ tipo: 'del', colecao: 'pacotes', id: s.id })), ...pag.map(s => ({ tipo: 'del', colecao: 'pagamentos', id: s.id })), { tipo: 'del', colecao: 'alunos', id }];
+      try { await emLote(ops); aviso('Aluno apagado.', 'ok'); j.fechar(); } catch (e) { }
+    }
+  });
+  j.el.addEventListener('submit', async ev => {
+    if (ev.target.id !== 'fFicha') return; ev.preventDefault();
+    if (await salvarAluno(ev.target, id)) { aba = 'sessoes'; desenhar_(); }
+  });
+}
+function fichaSessoes(a) {
+  const lista = [...estado.sessoes.values()].filter(s => s.alunoId === a.id).sort((x, y) => chave(y).localeCompare(chave(x)));
+  let h = `<div class="dadosAluno" style="margin-bottom:14px">
+    <div><span>Programa</span>${esc(PROGRAMAS[a.programa] || '')}</div>
+    <div><span>Status</span>${esc(STATUS_ALUNO[a.status] || 'Ativo')}</div>
+    <div><span>Contato</span>${esc(a.telefone || a.email || '-')}</div>
+    <div><span>Sessões realizadas</span>${lista.filter(s => s.status === 'realizada').length}</div>
+  </div>`;
+  if (a.objetivo) h += `<div class="blocoSessao" style="background:var(--dourado-claro);border-color:#F1D3A3"><h4 style="color:#8A6A35">Objetivo do processo</h4><p style="margin:0;white-space:pre-wrap">${esc(a.objetivo)}</p></div>`;
+  if (!lista.length) return h + `<div class="vazio">Nenhuma sessão registrada. Clique em Nova sessão.</div>`;
+  h += `<div class="historico">`;
+  for (const s of lista) {
+    const n = numeroNoPacote(s); const p = s.pacoteId ? estado.pacotes.get(s.pacoteId) : null;
+    h += `<div class="itemHist"><button type="button"><span><b>${dataBr(s.data)} ${esc(s.hora || '')}</b> · ${esc(PROGRAMAS[s.programa] || 'Coaching')}${n && p ? ` · sessão ${n} de ${p.sessoes}` : ''}</span>${seloSessao(s.status)}</button>
+      <div class="conteudo" hidden>
+        <h5>O que foi feito na sessão anterior</h5><p>${esc(s.anterior || '-')}</p>
+        <h5>O que foi trabalhado nesta sessão</h5><p>${esc(s.trabalhado || '-')}</p>
+        <h5>Tarefas de casa para a próxima sessão</h5><p>${esc(s.tarefas || '-')}</p>
+        ${s.anotacoes ? `<h5>Anotações</h5><p>${esc(s.anotacoes)}</p>` : ''}
+        <div style="margin-top:12px"><button class="btn sec pequeno" data-a="editarSessao" data-id="${s.id}">Abrir ficha da sessão</button></div>
+      </div></div>`;
+  }
+  return h + `</div>`;
+}
+function fichaPacotes(a) {
+  const lista = pacotesDoAluno(a.id);
+  let h = `<div style="margin-bottom:12px"><button class="btn pequeno" data-a="novoPacote">Novo pacote</button></div>`;
+  if (!lista.length) return h + `<div class="vazio">Nenhum pacote para este aluno.</div>`;
+  for (const p of lista) {
+    const u = usoPacote(p); const st = statusPacote(p); const pg = pagamentosDoPacote(p.id);
+    const pago = pg.filter(x => x.pago).reduce((s, x) => s + (Number(x.valor) || 0), 0);
+    h += `<div class="blocoSessao">
+      <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center">
+        <h4 style="margin:0">${esc(PROGRAMAS[p.programa] || '')} · início em ${dataBr(p.dataInicio)}</h4>
+        <span>${st === 'ativo' ? '<span class="selo ameixa">Ativo</span>' : st === 'concluido' ? '<span class="selo verde">Concluído</span>' : '<span class="selo cinza">Cancelado</span>'}</span>
+      </div>
+      <div class="cards" style="margin:12px 0">
+        <div class="card"><div class="rot">Sessões usadas</div><div class="val">${u.usadas} de ${u.total}</div><div class="det">${u.agendadas} agendadas</div></div>
+        <div class="card ouro"><div class="rot">Valor do pacote</div><div class="val">${reais(p.valor)}</div><div class="det">${p.forma === 'parcelado' ? `${p.parcelas} parcelas` : 'à vista'}</div></div>
+        <div class="card verde"><div class="rot">Pago</div><div class="val">${reais(pago)}</div><div class="det">falta ${reais(Math.max(0, (Number(p.valor) || 0) - pago))}</div></div>
+      </div>
+      <div class="rolagem"><table class="tabela resp"><thead><tr><th>Parcela</th><th>Vencimento</th><th class="num">Valor</th><th>Situação</th><th></th></tr></thead><tbody>
+      ${pg.map(x => { const s = statusParcela(x); return `<tr><td data-rot="Parcela">${x.total > 1 ? `${x.numero} de ${x.total}` : 'À vista'}</td><td data-rot="Vencimento">${dataBr(x.vencimento)}</td><td data-rot="Valor" class="num">${reais(x.valor)}</td>
+        <td data-rot="Situação">${s === 'pago' ? `<span class="selo verde">Pago em ${dataBr(x.dataPagamento)}</span>` : s === 'atrasado' ? '<span class="selo verm">Em atraso</span>' : '<span class="selo azul">A vencer</span>'}</td>
+        <td data-rot=""><button class="btn ${x.pago ? 'sec' : ''} pequeno" data-a="receber" data-id="${x.id}">${x.pago ? 'Editar' : 'Receber'}</button></td></tr>`; }).join('')}
+      </tbody></table></div>
+      <div class="acoes" style="margin-top:12px"><button class="btn sec pequeno" data-a="editarPacote" data-id="${p.id}">Editar pacote</button>
+      ${precisaRenovar(p) ? `<button class="btn ouro pequeno" data-a="renovar" data-id="${p.id}">Renovar pacote</button>` : ''}</div>
+    </div>`;
+  }
+  return h;
+}
+function fichaEncontros(a) {
+  const lista = [...estado.encontros.values()].filter(e => (e.participantes || []).includes(a.id)).sort((x, y) => chave(y).localeCompare(chave(x)));
+  if (!lista.length) return `<div class="vazio">Este aluno não está em nenhum encontro em grupo.</div>`;
+  return `<div class="rolagem"><table class="tabela resp"><thead><tr><th>Data</th><th>Encontro</th><th>Presença</th><th></th></tr></thead><tbody>
+    ${lista.map(e => `<tr><td data-rot="Data">${dataBr(e.data)} ${esc(e.hora || '')}</td><td data-rot="Encontro">${esc(e.titulo)}</td>
+      <td data-rot="Presença">${e.status === 'realizado' ? ((e.presentes || []).includes(a.id) ? '<span class="selo verde">Presente</span>' : '<span class="selo verm">Ausente</span>') : seloEncontro(e.status)}</td>
+      <td data-rot=""><button class="btn sec pequeno" data-a="abrirEncontro" data-id="${e.id}">Abrir</button></td></tr>`).join('')}
+  </tbody></table></div>`;
+}
+
+/* ---------------- Sessão individual ---------------- */
+function textoSessaoAnterior(alunoId, data, hora, excluir) {
+  const atual = `${data || '9999-99-99'} ${hora || '99:99'}`;
+  const ant = [...estado.sessoes.values()]
+    .filter(s => s.alunoId === alunoId && s.id !== excluir && s.status !== 'cancelada' && chave(s) < atual && (s.trabalhado || s.tarefas))
+    .sort((a, b) => chave(b).localeCompare(chave(a)))[0];
+  if (!ant) return '';
+  const partes = [`Sessão de ${dataBr(ant.data)}`];
+  if (ant.trabalhado) partes.push(`Trabalhado: ${ant.trabalhado}`);
+  if (ant.tarefas) partes.push(`Tarefas de casa: ${ant.tarefas}`);
+  return partes.join('\n');
+}
+function blocoDadosAluno(aid) {
+  const a = estado.alunos.get(aid);
+  if (!a) return '<p class="ajuda" style="margin:0">Escolha o aluno acima para ver os dados.</p>';
+  const p = pacotePadrao(aid, a.programa); const u = p ? usoPacote(p) : null;
+  return `<div class="dadosAluno">
+    <div><span>Nome</span>${esc(a.nome)}</div>
+    <div><span>Programa</span>${esc(PROGRAMAS[a.programa] || '')}</div>
+    <div><span>Contato</span>${esc(a.telefone || '-')}<br>${esc(a.email || '')}</div>
+    <div><span>Profissão e empresa</span>${esc([a.profissao, a.empresa].filter(Boolean).join(' · ') || '-')}</div>
+    <div><span>Pacote atual</span>${u ? `${u.usadas} de ${u.total} sessões usadas` : 'Sem pacote ativo'}</div>
+    ${a.objetivo ? `<div style="grid-column:1/-1"><span>Objetivo do processo</span>${esc(a.objetivo)}</div>` : ''}
+  </div>`;
+}
+function abrirSessao(pre = {}) {
+  const existente = pre.id ? estado.sessoes.get(pre.id) : null;
+  if (pre.id && !existente) { aviso('Esta sessão não existe mais.', 'erro'); return; }
+  const alunoInicial = existente?.alunoId || pre.alunoId || '';
+  const aInicial = estado.alunos.get(alunoInicial);
+  const s = existente || {
+    alunoId: alunoInicial, programa: aInicial?.programa === 'mentoria' ? 'mentoria' : 'coaching', data: pre.data || hoje(), hora: pre.hora || '09:00',
+    duracao: estado.config.duracaoPadrao || 60, formato: 'online', link: '', status: 'agendada', pacoteId: '', anterior: '', trabalhado: '', tarefas: '', anotacoes: ''
+  };
+  if (!existente && alunoInicial) {
+    s.pacoteId = pacotePadrao(alunoInicial, s.programa)?.id || '';
+    s.anterior = textoSessaoAnterior(alunoInicial, s.data, s.hora, null);
+  }
+  const alunos = [...estado.alunos.values()].filter(a => a.status !== 'encerrado' || a.id === s.alunoId).sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+  const n = existente ? numeroNoPacote(existente) : null; const pacEx = existente?.pacoteId ? estado.pacotes.get(existente.pacoteId) : null;
+  const corpo = `<form id="fSessao">
+    ${n && pacEx ? `<p class="ajuda" style="margin:0 0 12px">Sessão ${n} de ${pacEx.sessoes} do pacote.</p>` : ''}
+    <div class="grade2">
+      <label class="campo"><span>Aluno</span><select name="alunoId" required><option value="">Escolha o aluno</option>${alunos.map(a => `<option value="${a.id}" ${a.id === s.alunoId ? 'selected' : ''}>${esc(a.nome)}</option>`).join('')}</select></label>
+      <label class="campo"><span>Programa</span><select name="programa"><option value="coaching" ${s.programa !== 'mentoria' ? 'selected' : ''}>Coaching</option><option value="mentoria" ${s.programa === 'mentoria' ? 'selected' : ''}>Mentoria individual</option></select></label>
+    </div>
+    <div class="grade3">
+      <label class="campo"><span>Data</span><input type="date" name="data" required value="${esc(s.data)}"></label>
+      <label class="campo"><span>Horário</span><input type="time" name="hora" required value="${esc(s.hora)}"></label>
+      <label class="campo"><span>Duração (min)</span><input type="number" name="duracao" inputmode="numeric" min="10" step="5" value="${esc(s.duracao)}"></label>
+      <label class="campo"><span>Formato</span><select name="formato"><option value="online" ${s.formato !== 'presencial' ? 'selected' : ''}>Online</option><option value="presencial" ${s.formato === 'presencial' ? 'selected' : ''}>Presencial</option></select></label>
+      <label class="campo"><span>Status</span><select name="status">${opcoes(STATUS_SESSAO, s.status)}</select></label>
+      <label class="campo"><span>Pacote</span><select name="pacoteId" id="selPacote"></select></label>
+    </div>
+    <label class="campo"><span>Link da reunião ou local</span><input type="text" name="link" maxlength="500" value="${esc(s.link)}" placeholder="https://meet.google.com/..."></label>
+    <div id="abrirLink"></div>
+    ${!existente ? `<label class="campo"><span>Repetir toda semana</span><select name="repetir">${[1, 2, 3, 4, 6, 8, 10, 12].map(x => `<option value="${x}">${x === 1 ? 'Não repetir' : `${x} semanas seguidas`}</option>`).join('')}</select></label>
+      <p class="ajuda">Ao repetir, as outras sessões são criadas só com data e horário, para você preencher a ficha no dia.</p>` : ''}
+
+    <div class="blocoSessao"><h4><span class="n">1</span>Dados do aluno</h4><div id="dadosAluno">${blocoDadosAluno(s.alunoId)}</div></div>
+    <div class="blocoSessao"><h4><span class="n">2</span>O que foi feito na sessão anterior</h4>
+      <textarea name="anterior" maxlength="10000">${esc(s.anterior)}</textarea>
+      <button type="button" class="btn sec pequeno" style="margin-top:8px" data-a="trazer">Trazer da sessão anterior</button></div>
+    <div class="blocoSessao"><h4><span class="n">3</span>O que vai ser trabalhado nesta sessão</h4><textarea name="trabalhado" maxlength="10000">${esc(s.trabalhado)}</textarea></div>
+    <div class="blocoSessao"><h4><span class="n">4</span>Tarefas de casa para a próxima sessão</h4><textarea name="tarefas" maxlength="10000">${esc(s.tarefas)}</textarea></div>
+    <div class="blocoSessao"><h4>Anotações (opcional)</h4><textarea name="anotacoes" maxlength="10000">${esc(s.anotacoes)}</textarea></div>
+  </form>`;
+  const j = abrirJanela({ titulo: existente ? 'Ficha da sessão' : 'Nova sessão', largura: 780, corpo,
+    rodape: `${existente ? '<button class="btn perigo esq" data-a="apagar">Apagar</button>' : ''}<button class="btn sec" data-a="cancelar">Cancelar</button>${existente ? '<button class="btn ouro" data-a="proxima">Salvar e marcar a próxima</button>' : ''}<button class="btn" data-a="salvar">Salvar</button>` });
+  const form = $('#fSessao', j.el);
+  const preencherPacotes = () => {
+    const aid = form.alunoId.value; const sel = $('#selPacote', j.el); const atual = sel.value || s.pacoteId;
+    const lista = aid ? pacotesDoAluno(aid).filter(p => p.status !== 'cancelado') : [];
+    sel.innerHTML = `<option value="">Sem pacote</option>` + lista.map(p => { const u = usoPacote(p); return `<option value="${p.id}">${esc(PROGRAMAS[p.programa] || '')} de ${dataBr(p.dataInicio)} (${u.usadas} de ${u.total})</option>`; }).join('');
+    sel.value = lista.some(p => p.id === atual) ? atual : '';
+  };
+  const mostrarLink = () => { const l = linkSeguro(form.link.value); $('#abrirLink', j.el).innerHTML = l ? `<p style="margin:-6px 0 12px"><a href="${esc(l)}" target="_blank" rel="noopener noreferrer">Abrir o link da reunião</a></p>` : ''; };
+  preencherPacotes(); mostrarLink();
+  form.link.addEventListener('input', mostrarLink);
+  form.alunoId.addEventListener('change', () => {
+    const aid = form.alunoId.value; const a = estado.alunos.get(aid);
+    if (a && !existente) form.programa.value = a.programa === 'mentoria' ? 'mentoria' : 'coaching';
+    s.pacoteId = aid ? (pacotePadrao(aid, form.programa.value)?.id || '') : '';
+    $('#selPacote', j.el).value = ''; preencherPacotes();
+    $('#dadosAluno', j.el).innerHTML = blocoDadosAluno(aid);
+    if (!form.anterior.value.trim()) form.anterior.value = textoSessaoAnterior(aid, form.data.value, form.hora.value, existente?.id);
+  });
+  j.el.addEventListener('click', async ev => {
+    const b = ev.target.closest('[data-a]'); if (!b) return;
+    const a = b.dataset.a;
+    if (a === 'cancelar') return j.fechar();
+    if (a === 'trazer') {
+      const t = textoSessaoAnterior(form.alunoId.value, form.data.value, form.hora.value, existente?.id);
+      if (!t) { aviso('Não há sessão anterior com registro para este aluno.'); return; }
+      form.anterior.value = form.anterior.value.trim() ? form.anterior.value + '\n\n' + t : t; return;
+    }
+    if (a === 'apagar') {
+      if (!await confirmar('Apagar esta sessão e o que foi registrado nela?')) return;
+      try { await apagar('sessoes', existente.id); aviso('Sessão apagada.', 'ok'); j.fechar(); } catch (e) { } return;
+    }
+    if (a === 'salvar' || a === 'proxima') {
+      const fd = Object.fromEntries(new FormData(form));
+      if (!fd.alunoId) { aviso('Escolha o aluno.', 'erro'); return; }
+      if (!fd.data || !fd.hora) { aviso('Preencha a data e o horário.', 'erro'); return; }
+      const base = { alunoId: fd.alunoId, programa: fd.programa, data: fd.data, hora: fd.hora, duracao: Number(fd.duracao) || 60, formato: fd.formato, link: fd.link.trim(), status: fd.status, pacoteId: fd.pacoteId,
+        anterior: fd.anterior, trabalhado: fd.trabalhado, tarefas: fd.tarefas, anotacoes: fd.anotacoes };
+      b.disabled = true;
+      try {
+        if (existente) await salvar('sessoes', existente.id, { ...base, criadoEm: existente.criadoEm || Date.now() });
+        else {
+          const rep = Number(fd.repetir) || 1; const ops = [];
+          for (let i = 0; i < rep; i++) {
+            const extra = i === 0 ? {} : { anterior: '', trabalhado: '', tarefas: '', anotacoes: '', status: 'agendada' };
+            ops.push({ tipo: 'set', colecao: 'sessoes', id: novoId(), dados: { ...base, ...extra, data: somaDias(fd.data, i * 7), criadoEm: Date.now() + i } });
+          }
+          await emLote(ops);
+        }
+        aviso('Sessão salva.', 'ok'); j.fechar();
+        if (a === 'proxima') abrirSessao({ alunoId: fd.alunoId, data: somaDias(fd.data, 7), hora: fd.hora });
+      } catch (e) { b.disabled = false; }
+    }
+  });
+}
+
+/* ---------------- Encontro em grupo ---------------- */
+function abrirEncontro(pre = {}) {
+  const ex = pre.id ? estado.encontros.get(pre.id) : null;
+  if (pre.id && !ex) { aviso('Este encontro não existe mais.', 'erro'); return; }
+  const e = ex || { titulo: 'Encontro da mentoria', data: pre.data || hoje(), hora: pre.hora || '19:00', duracao: 90, link: '', participantes: [], presentes: [], pauta: '', anotacoes: '', status: 'marcado' };
+  const alunos = [...estado.alunos.values()].filter(a => a.status !== 'encerrado' || (e.participantes || []).includes(a.id))
+    .sort((a, b) => ((b.programa !== 'coaching') - (a.programa !== 'coaching')) || a.nome.localeCompare(b.nome, 'pt-BR'));
+  const corpo = `<form id="fEncontro">
+    <label class="campo"><span>Título</span><input type="text" name="titulo" required maxlength="150" value="${esc(e.titulo)}"></label>
+    <div class="grade3">
+      <label class="campo"><span>Data</span><input type="date" name="data" required value="${esc(e.data)}"></label>
+      <label class="campo"><span>Horário</span><input type="time" name="hora" required value="${esc(e.hora)}"></label>
+      <label class="campo"><span>Duração (min)</span><input type="number" name="duracao" inputmode="numeric" min="10" step="5" value="${esc(e.duracao)}"></label>
+    </div>
+    <div class="grade2">
+      <label class="campo"><span>Status</span><select name="status"><option value="marcado" ${e.status === 'marcado' ? 'selected' : ''}>Marcado</option><option value="realizado" ${e.status === 'realizado' ? 'selected' : ''}>Realizado</option><option value="cancelado" ${e.status === 'cancelado' ? 'selected' : ''}>Cancelado</option></select></label>
+      <label class="campo"><span>Link da reunião</span><input type="text" name="link" maxlength="500" value="${esc(e.link)}" placeholder="https://meet.google.com/..."></label>
+    </div>
+    <div id="abrirLinkEnc"></div>
+    ${!ex ? `<label class="campo"><span>Repetir toda semana</span><select name="repetir">${[1, 2, 3, 4, 6, 8, 12].map(x => `<option value="${x}">${x === 1 ? 'Não repetir' : `${x} semanas seguidas`}</option>`).join('')}</select></label>` : ''}
+    <div class="campo"><span style="display:block;font-size:14px;font-weight:600;color:var(--suave);margin-bottom:5px;text-transform:uppercase;letter-spacing:.04em;font-family:'Barlow Condensed'">Participantes</span>
+      ${alunos.length ? `<div style="margin-bottom:6px"><button type="button" class="btn sec pequeno" data-a="todosMent">Marcar todos da mentoria</button></div>
+      <div class="participantes">${alunos.map(a => `<label><input type="checkbox" name="participantes" value="${a.id}" ${(e.participantes || []).includes(a.id) ? 'checked' : ''}> ${esc(a.nome)}</label>`).join('')}</div>` : '<p class="ajuda" style="margin:0">Cadastre os alunos primeiro.</p>'}
+    </div>
+    <div class="campo" id="blocoPresenca" style="margin-top:14px"></div>
+    <label class="campo"><span>Pauta</span><textarea name="pauta" maxlength="10000">${esc(e.pauta)}</textarea></label>
+    <label class="campo"><span>Anotações do encontro</span><textarea name="anotacoes" maxlength="10000">${esc(e.anotacoes)}</textarea></label>
+  </form>`;
+  const j = abrirJanela({ titulo: ex ? 'Encontro em grupo' : 'Novo encontro em grupo', largura: 760, corpo,
+    rodape: `${ex ? '<button class="btn perigo esq" data-a="apagar">Apagar</button>' : ''}<button class="btn sec" data-a="cancelar">Cancelar</button><button class="btn" data-a="salvar">Salvar</button>` });
+  const form = $('#fEncontro', j.el);
+  const presentes = new Set(e.presentes || []);
+  const desenharPresenca = () => {
+    $$('#blocoPresenca input', j.el).forEach(c => c.checked ? presentes.add(c.value) : presentes.delete(c.value));
+    const sel = $$('input[name=participantes]:checked', form).map(c => c.value);
+    const bloco = $('#blocoPresenca', j.el);
+    if (form.status.value !== 'realizado' || !sel.length) { bloco.innerHTML = ''; return; }
+    bloco.innerHTML = `<span style="display:block;font-size:14px;font-weight:600;color:var(--suave);margin-bottom:5px;text-transform:uppercase;letter-spacing:.04em;font-family:'Barlow Condensed'">Quem esteve presente</span>
+      <div class="participantes">${sel.map(id => `<label><input type="checkbox" class="pres" value="${id}" ${presentes.has(id) ? 'checked' : ''}> ${esc(nomeAluno(id))}</label>`).join('')}</div>`;
+  };
+  const mostrarLink = () => { const l = linkSeguro(form.link.value); $('#abrirLinkEnc', j.el).innerHTML = l ? `<p style="margin:-6px 0 12px"><a href="${esc(l)}" target="_blank" rel="noopener noreferrer">Abrir o link da reunião</a></p>` : ''; };
+  desenharPresenca(); mostrarLink();
+  form.link.addEventListener('input', mostrarLink);
+  form.addEventListener('change', ev => { if (ev.target.name === 'status' || ev.target.name === 'participantes') desenharPresenca(); });
+  j.el.addEventListener('click', async ev => {
+    const b = ev.target.closest('[data-a]'); if (!b) return;
+    const a = b.dataset.a;
+    if (a === 'cancelar') return j.fechar();
+    if (a === 'todosMent') {
+      $$('input[name=participantes]', form).forEach(c => { const al = estado.alunos.get(c.value); if (al && (al.programa === 'mentoria' || al.programa === 'ambos') && al.status !== 'encerrado') c.checked = true; });
+      desenharPresenca(); return;
+    }
+    if (a === 'apagar') {
+      if (!await confirmar('Apagar este encontro?')) return;
+      try { await apagar('encontros', ex.id); aviso('Encontro apagado.', 'ok'); j.fechar(); } catch (e) { } return;
+    }
+    if (a === 'salvar') {
+      const fd = new FormData(form);
+      const parts = fd.getAll('participantes');
+      const pres = $$('#blocoPresenca .pres', j.el).filter(c => c.checked).map(c => c.value);
+      const base = { titulo: String(fd.get('titulo')).trim(), data: fd.get('data'), hora: fd.get('hora'), duracao: Number(fd.get('duracao')) || 60, link: String(fd.get('link')).trim(),
+        status: fd.get('status'), participantes: parts, presentes: pres.filter(x => parts.includes(x)), pauta: fd.get('pauta'), anotacoes: fd.get('anotacoes') };
+      if (!base.titulo) { aviso('Preencha o título.', 'erro'); return; }
+      if (!base.data || !base.hora) { aviso('Preencha a data e o horário.', 'erro'); return; }
+      b.disabled = true;
+      try {
+        if (ex) await salvar('encontros', ex.id, { ...base, criadoEm: ex.criadoEm || Date.now() });
+        else {
+          const rep = Number(fd.get('repetir')) || 1; const ops = [];
+          for (let i = 0; i < rep; i++) ops.push({ tipo: 'set', colecao: 'encontros', id: novoId(), dados: { ...base, ...(i ? { anotacoes: '', presentes: [], status: 'marcado' } : {}), data: somaDias(base.data, i * 7), criadoEm: Date.now() + i } });
+          await emLote(ops);
+        }
+        aviso('Encontro salvo.', 'ok'); j.fechar();
+      } catch (e) { b.disabled = false; }
+    }
+  });
+}
+
+/* ---------------- Reunião ---------------- */
+function abrirReuniao(pre = {}) {
+  const ex = pre.id ? estado.reunioes.get(pre.id) : null;
+  if (pre.id && !ex) { aviso('Esta reunião não existe mais.', 'erro'); return; }
+  const r = ex || { titulo: '', data: pre.data || hoje(), hora: pre.hora || '10:00', duracao: 60, local: '', obs: '' };
+  const j = abrirJanela({ titulo: ex ? 'Reunião' : 'Nova reunião', largura: 620, corpo: `<form id="fReuniao">
+    <label class="campo"><span>Título</span><input type="text" name="titulo" required maxlength="150" value="${esc(r.titulo)}" placeholder="Exemplo: Reunião com parceira"></label>
+    <div class="grade3">
+      <label class="campo"><span>Data</span><input type="date" name="data" required value="${esc(r.data)}"></label>
+      <label class="campo"><span>Horário</span><input type="time" name="hora" required value="${esc(r.hora)}"></label>
+      <label class="campo"><span>Duração (min)</span><input type="number" name="duracao" inputmode="numeric" min="10" step="5" value="${esc(r.duracao)}"></label>
+    </div>
+    <label class="campo"><span>Local ou link</span><input type="text" name="local" maxlength="500" value="${esc(r.local)}"></label>
+    <label class="campo"><span>Observações</span><textarea name="obs" maxlength="5000">${esc(r.obs)}</textarea></label>
+  </form>`, rodape: `${ex ? '<button class="btn perigo esq" data-a="apagar">Apagar</button>' : ''}<button class="btn sec" data-a="cancelar">Cancelar</button><button class="btn" data-a="salvar">Salvar</button>` });
+  j.el.addEventListener('click', async ev => {
+    const b = ev.target.closest('[data-a]'); if (!b) return;
+    if (b.dataset.a === 'cancelar') return j.fechar();
+    if (b.dataset.a === 'apagar') {
+      if (!await confirmar('Apagar esta reunião?')) return;
+      try { await apagar('reunioes', ex.id); aviso('Reunião apagada.', 'ok'); j.fechar(); } catch (e) { } return;
+    }
+    const fd = Object.fromEntries(new FormData($('#fReuniao', j.el)));
+    if (!fd.titulo.trim()) { aviso('Preencha o título.', 'erro'); return; }
+    if (!fd.data || !fd.hora) { aviso('Preencha a data e o horário.', 'erro'); return; }
+    try { await salvar('reunioes', ex?.id || novoId(), { ...fd, titulo: fd.titulo.trim(), duracao: Number(fd.duracao) || 60, criadoEm: ex?.criadoEm || Date.now() }); aviso('Reunião salva.', 'ok'); j.fechar(); } catch (e) { }
+  });
+}
+
+/* ---------------- Pacote ---------------- */
+function gerarParcelas(pid, alunoId, valor, forma, nParc, primeiroVenc) {
+  const n = forma === 'parcelado' ? Math.max(1, Math.min(60, Number(nParc) || 1)) : 1;
+  const centavos = Math.round((Number(valor) || 0) * 100);
+  const base = Math.floor(centavos / n); const resto = centavos - base * n;
+  const ops = [];
+  for (let i = 0; i < n; i++) {
+    ops.push({ tipo: 'set', colecao: 'pagamentos', id: novoId(), dados: {
+      pacoteId: pid, alunoId, numero: i + 1, total: n, valor: (base + (i === n - 1 ? resto : 0)) / 100,
+      vencimento: somaMeses(primeiroVenc, i), pago: false, dataPagamento: '', meio: '', obs: '', criadoEm: Date.now() + i } });
+  }
+  return ops;
+}
+function abrirPacote(pre = {}) {
+  const ex = pre.id ? estado.pacotes.get(pre.id) : null;
+  if (pre.id && !ex) { aviso('Este pacote não existe mais.', 'erro'); return; }
+  const al = estado.alunos.get(pre.alunoId);
+  const p = ex || { alunoId: pre.alunoId || '', programa: pre.programa || (al?.programa === 'mentoria' ? 'mentoria' : 'coaching'), sessoes: pre.sessoes || estado.config.sessoesPadrao, valor: pre.valor ?? estado.config.valorPadrao,
+    dataInicio: hoje(), forma: pre.forma || 'avista', parcelas: pre.parcelas || 1, status: 'ativo', obs: '', renovadoDe: pre.renovadoDe || '' };
+  const pg = ex ? pagamentosDoPacote(ex.id) : [];
+  const temPago = pg.some(x => x.pago);
+  const alunos = [...estado.alunos.values()].sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+  const j = abrirJanela({ titulo: ex ? 'Editar pacote' : p.renovadoDe ? 'Renovar pacote' : 'Novo pacote', largura: 640, corpo: `<form id="fPacote">
+    <div class="grade2">
+      <label class="campo"><span>Aluno</span><select name="alunoId" required ${ex ? 'disabled' : ''}><option value="">Escolha o aluno</option>${alunos.map(a => `<option value="${a.id}" ${a.id === p.alunoId ? 'selected' : ''}>${esc(a.nome)}</option>`).join('')}</select></label>
+      <label class="campo"><span>Programa</span><select name="programa"><option value="coaching" ${p.programa !== 'mentoria' ? 'selected' : ''}>Coaching</option><option value="mentoria" ${p.programa === 'mentoria' ? 'selected' : ''}>Mentoria</option></select></label>
+      <label class="campo"><span>Número de sessões</span><input type="number" name="sessoes" inputmode="numeric" min="1" value="${esc(p.sessoes)}"></label>
+      <label class="campo"><span>Valor total (R$)</span><input type="number" name="valor" inputmode="decimal" min="0" step="0.01" value="${esc(p.valor)}" ${temPago ? 'readonly' : ''}></label>
+      <label class="campo"><span>Data de início</span><input type="date" name="dataInicio" required value="${esc(p.dataInicio)}"></label>
+      <label class="campo"><span>Status</span><select name="status"><option value="ativo" ${p.status === 'ativo' ? 'selected' : ''}>Ativo</option><option value="concluido" ${p.status === 'concluido' ? 'selected' : ''}>Concluído</option><option value="cancelado" ${p.status === 'cancelado' ? 'selected' : ''}>Cancelado</option></select></label>
+      <label class="campo"><span>Forma de pagamento</span><select name="forma" ${temPago ? 'disabled' : ''}><option value="avista" ${p.forma !== 'parcelado' ? 'selected' : ''}>À vista</option><option value="parcelado" ${p.forma === 'parcelado' ? 'selected' : ''}>Parcelado</option></select></label>
+      <label class="campo" id="campoParcelas"><span>Número de parcelas</span><input type="number" name="parcelas" inputmode="numeric" min="1" max="60" value="${esc(p.parcelas)}" ${temPago ? 'readonly' : ''}></label>
+      <label class="campo" id="campoVenc"><span>Primeiro vencimento</span><input type="date" name="primeiroVenc" value="${esc(pg[0]?.vencimento || p.dataInicio)}" ${temPago ? 'readonly' : ''}></label>
+    </div>
+    <div id="resumoParcelas"></div>
+    ${temPago ? '<p class="ajuda">Este pacote já tem pagamento recebido, então o valor, a forma e as parcelas ficam como estão. Para mudar um valor, edite a parcela na lista de pagamentos.</p>' : ex ? '<p class="ajuda">Se mudar o valor, a forma ou as parcelas, as parcelas em aberto são refeitas.</p>' : ''}
+    <label class="campo"><span>Observações</span><textarea name="obs" maxlength="3000">${esc(p.obs)}</textarea></label>
+  </form>`, rodape: `${ex ? '<button class="btn perigo esq" data-a="apagar">Apagar</button>' : ''}<button class="btn sec" data-a="cancelar">Cancelar</button><button class="btn" data-a="salvar">Salvar</button>` });
+  const form = $('#fPacote', j.el);
+  const atualizarParc = () => {
+    const parc = form.forma.value === 'parcelado';
+    $('#campoParcelas', j.el).hidden = !parc;
+    const n = parc ? Math.max(1, Number(form.parcelas.value) || 1) : 1; const v = Number(form.valor.value) || 0;
+    $('#resumoParcelas', j.el).innerHTML = `<table class="tabela" style="margin-bottom:14px"><tbody>
+      <tr><td>Valor total</td><td class="num">${reais(v)}</td></tr>
+      <tr><td>${parc ? 'Parcelas' : 'Pagamento'}</td><td class="num">${parc ? `${n} x ${reais(v / n)}` : 'à vista'}</td></tr>
+      <tr><td>Valor por sessão</td><td class="num">${reais(v / Math.max(1, Number(form.sessoes.value) || 1))}</td></tr></tbody></table>`;
+  };
+  atualizarParc();
+  form.addEventListener('input', atualizarParc); form.addEventListener('change', atualizarParc);
+  j.el.addEventListener('click', async ev => {
+    const b = ev.target.closest('[data-a]'); if (!b) return;
+    if (b.dataset.a === 'cancelar') return j.fechar();
+    if (b.dataset.a === 'apagar') {
+      const ses = sessoesDoPacote(ex.id).length;
+      if (!await confirmar(`Apagar este pacote e as ${pg.length} parcelas dele? As ${ses} sessões ficam na ficha do aluno, sem pacote.`)) return;
+      const ops = [...pg.map(x => ({ tipo: 'del', colecao: 'pagamentos', id: x.id })), { tipo: 'del', colecao: 'pacotes', id: ex.id },
+        ...[...estado.sessoes.values()].filter(s => s.pacoteId === ex.id).map(s => ({ tipo: 'set', colecao: 'sessoes', id: s.id, dados: { ...s, pacoteId: '' } }))];
+      try { await emLote(ops); aviso('Pacote apagado.', 'ok'); j.fechar(); } catch (e) { } return;
+    }
+    const fd = Object.fromEntries(new FormData(form));
+    const alunoId = ex ? ex.alunoId : fd.alunoId;
+    const forma = temPago ? ex.forma : fd.forma;
+    const dados = { alunoId, programa: fd.programa, sessoes: Number(fd.sessoes) || 1, valor: temPago ? ex.valor : Number(fd.valor) || 0, dataInicio: fd.dataInicio,
+      forma, parcelas: forma === 'parcelado' ? (temPago ? ex.parcelas : Math.max(1, Number(fd.parcelas) || 1)) : 1, status: fd.status, obs: fd.obs, renovadoDe: p.renovadoDe || '', criadoEm: ex?.criadoEm || Date.now() };
+    if (!alunoId) { aviso('Escolha o aluno.', 'erro'); return; }
+    if (!dados.dataInicio) { aviso('Preencha a data de início.', 'erro'); return; }
+    const pid = ex?.id || novoId();
+    const ops = [{ tipo: 'set', colecao: 'pacotes', id: pid, dados }];
+    const mudou = !ex || ex.valor !== dados.valor || ex.forma !== dados.forma || ex.parcelas !== dados.parcelas || (pg[0]?.vencimento || '') !== fd.primeiroVenc;
+    if (!temPago && mudou) {
+      pg.forEach(x => ops.push({ tipo: 'del', colecao: 'pagamentos', id: x.id }));
+      ops.push(...gerarParcelas(pid, alunoId, dados.valor, dados.forma, dados.parcelas, fd.primeiroVenc || dados.dataInicio));
+    }
+    if (!ex && p.renovadoDe && estado.pacotes.has(p.renovadoDe)) {
+      const velho = estado.pacotes.get(p.renovadoDe);
+      if (velho.status === 'ativo') ops.push({ tipo: 'set', colecao: 'pacotes', id: velho.id, dados: { ...velho, status: 'concluido' } });
+    }
+    b.disabled = true;
+    try { await emLote(ops); aviso(p.renovadoDe && !ex ? 'Pacote renovado.' : 'Pacote salvo.', 'ok'); j.fechar(); } catch (e) { b.disabled = false; }
+  });
+}
+function renovarPacote(id) {
+  const p = estado.pacotes.get(id); if (!p) return;
+  abrirPacote({ alunoId: p.alunoId, programa: p.programa, sessoes: p.sessoes, valor: p.valor, forma: p.forma, parcelas: p.parcelas, renovadoDe: p.id });
+}
+
+/* ---------------- Recebimento ---------------- */
+function abrirRecebimento(id) {
+  const x = estado.pagamentos.get(id); if (!x) return;
+  const j = abrirJanela({ titulo: x.pago ? 'Pagamento recebido' : 'Registrar pagamento', largura: 480, corpo: `<form id="fReceb">
+    <p style="margin:0 0 12px"><b>${esc(nomeAluno(x.alunoId))}</b><br>${x.total > 1 ? `Parcela ${x.numero} de ${x.total}` : 'Pagamento à vista'} · vencimento em ${dataBr(x.vencimento)}</p>
+    <div class="grade2">
+      <label class="campo"><span>Valor (R$)</span><input type="number" name="valor" inputmode="decimal" min="0" step="0.01" value="${esc(x.valor)}"></label>
+      <label class="campo"><span>Vencimento</span><input type="date" name="vencimento" value="${esc(x.vencimento)}"></label>
+      <label class="campo"><span>Data do pagamento</span><input type="date" name="dataPagamento" value="${esc(x.dataPagamento || hoje())}"></label>
+      <label class="campo"><span>Meio</span><select name="meio">${opcoes(MEIOS, x.meio || 'pix')}</select></label>
+    </div>
+    <label class="campo"><span>Observação</span><input type="text" name="obs" maxlength="1000" value="${esc(x.obs)}"></label>
+  </form>`, rodape: `${x.pago ? '<button class="btn perigo esq" data-a="desfazer">Marcar como não pago</button>' : '<button class="btn sec esq" data-a="soSalvar">Só salvar mudanças</button>'}<button class="btn sec" data-a="cancelar">Cancelar</button><button class="btn" data-a="pagar">${x.pago ? 'Salvar' : 'Confirmar recebimento'}</button>` });
+  j.el.addEventListener('click', async ev => {
+    const b = ev.target.closest('[data-a]'); if (!b) return;
+    if (b.dataset.a === 'cancelar') return j.fechar();
+    const fd = Object.fromEntries(new FormData($('#fReceb', j.el)));
+    let dados = { ...x, valor: Number(fd.valor) || 0, vencimento: fd.vencimento, meio: fd.meio, obs: fd.obs };
+    if (b.dataset.a === 'pagar') dados = { ...dados, pago: true, dataPagamento: fd.dataPagamento || hoje() };
+    else if (b.dataset.a === 'desfazer') dados = { ...dados, pago: false, dataPagamento: '' };
+    delete dados.id;
+    try { await salvar('pagamentos', x.id, dados); aviso('Pagamento atualizado.', 'ok'); j.fechar(); } catch (e) { }
+  });
+}
+
+/* ============================================================
+   Cópia de segurança
+   ============================================================ */
+function exportar() {
+  const dados = { versao: 1, geradoEm: new Date().toISOString(), config: limpar('config', estado.config) };
+  for (const c of COLECOES) dados[c] = [...estado[c].values()];
+  const blob = new Blob([JSON.stringify(dados, null, 1)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = `Cópia sistema de coaching ${hoje()}.json`; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  aviso('Cópia baixada. Guarde o arquivo em local com senha, porque ele tem dados pessoais dos alunos.', 'ok');
+}
+async function importar(arq) {
+  if (!arq) return;
+  let dados;
+  try { dados = JSON.parse(await arq.text()); } catch (e) { aviso('Este arquivo não é uma cópia válida.', 'erro'); return; }
+  if (!dados || typeof dados !== 'object' || !COLECOES.some(c => Array.isArray(dados[c]))) { aviso('Este arquivo não é uma cópia válida.', 'erro'); return; }
+  const total = COLECOES.reduce((s, c) => s + (Array.isArray(dados[c]) ? dados[c].length : 0), 0);
+  if (!await confirmar(`Restaurar ${total} registros desta cópia? Os registros com o mesmo código são substituídos e os outros continuam como estão.`, 'Restaurar')) return;
+  const ops = [];
+  for (const c of COLECOES) for (const item of (Array.isArray(dados[c]) ? dados[c] : [])) {
+    if (!item || typeof item.id !== 'string' || item.id.length > 40 || !/^[A-Za-z0-9_-]+$/.test(item.id)) continue;
+    const { id, ...resto } = item;
+    try { limpar(c, resto); ops.push({ tipo: 'set', colecao: c, id, dados: resto }); } catch (e) { }
+  }
+  if (dados.config) { try { ops.push({ tipo: 'set', colecao: 'config', id: 'geral', dados: dados.config }); } catch (e) { } }
+  try { await emLote(ops); aviso(`${ops.length} registros restaurados.`, 'ok'); } catch (e) { }
+}
+
+</script>
+<script src="/voltar.js" defer></script>
+</body>
+</html>
