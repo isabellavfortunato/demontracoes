@@ -72,6 +72,7 @@ h3{font-size:21px}
 .grid{display:grid;gap:14px}
 .cards{grid-template-columns:repeat(auto-fit,minmax(185px,1fr))}
 .two{grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}
+@media (min-width:641px){.cards.seis{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
 .kpi .label{font-size:14px;color:var(--muted)}
 .kpi .num{font-family:var(--display);font-weight:600;font-size:clamp(27px,2.5vw,35px);overflow-wrap:anywhere;line-height:1.1;margin-top:4px;font-variant-numeric:tabular-nums;color:var(--choc)}
@@ -152,7 +153,10 @@ label{font-size:14px;color:var(--muted);display:block;margin-bottom:4px}
 .atalho:hover{filter:brightness(.98)}
 
 /* venda */
-.pdv{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;align-items:start}
+.pdv{display:grid;grid-template-columns:minmax(0,1fr) 380px;grid-template-areas:"prods pedido" "hoje pedido";grid-template-rows:auto 1fr;gap:16px;align-items:start}
+.pdv-prods{grid-area:prods}
+.pedido{grid-area:pedido}
+.pdv-hoje{grid-area:hoje}
 .prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
 .prod{position:relative;font-family:var(--body);text-align:left;background:var(--c);border:0;border-radius:18px;padding:14px 14px 12px;cursor:pointer;color:var(--ink);min-height:104px;display:flex;flex-direction:column;justify-content:space-between}
 .prod .pn{font-family:var(--display);font-weight:600;font-size:20px;line-height:1.1;color:var(--choc)}
@@ -169,7 +173,7 @@ label{font-size:14px;color:var(--muted);display:block;margin-bottom:4px}
 .tot.big{font-family:var(--display);font-weight:600;font-size:32px;color:var(--choc);border-top:1px solid var(--line);margin-top:6px;padding-top:10px}
 .frow{display:grid;grid-template-columns:minmax(0,1fr) 96px 34px auto;gap:8px;align-items:center;margin-bottom:8px}
 .dia{font-family:var(--display);font-weight:600;font-size:22px;color:var(--choc);margin:18px 0 8px}
-@media (max-width:900px){.pdv{grid-template-columns:1fr}.pedido{position:static}}
+@media (max-width:900px){.pdv{grid-template-columns:1fr;grid-template-areas:"prods" "pedido" "hoje";grid-template-rows:auto}.pedido{position:static}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .acoes{display:flex;justify-content:flex-end;gap:8px;align-items:center}
 .topo-dir{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -239,10 +243,10 @@ label{font-size:14px;color:var(--muted);display:block;margin-bottom:4px}
     <div class="topo-dir">
       <nav class="tabs" id="tabs" hidden>
         <a href="#painel">Painel</a>
-        <a href="#vender">Vender</a>
+        <a href="#vender">Venda na hora</a>
         <a href="#encomendas">Encomendas</a>
         <a href="#producao">Produção</a>
-        <a href="#vendas">Vendas</a>
+        <a href="#vendas">Relatório de vendas</a>
         <a href="#doces">Doces</a>
         <a href="#estoque">Estoque</a>
         <a href="#compras">Compras</a>
@@ -609,7 +613,7 @@ V.painel = () => {
   const lotesAtencao = state.lotes.filter(l => (Number(l.qtd) || 0) > 0 && loteVencendo(l));
   const contas7 = state.contas.filter(c => !c.pago && diasAte(c.vencimento) <= 7);
   const nec = necessidade(7).filter(x => x.falta > 0);
-  const totProntos = soma(docesSo(), d => prontos(d.id));
+  const totProntos = soma(docesSo(), d => prontos(d.id)), tiposProntos = docesSo().filter(d => prontos(d.id) > 0).length;
   const h = new Date().getHours(), saud = h < 12 ? "Bom dia" : h < 18 ? "Boa tarde" : "Boa noite";
   const atalho = (cor, titulo, n, l, ...ir) => `<button class="atalho" style="--c:${cor}" ${on("click", ...ir)}><b>${titulo}</b><div class="n">${n}</div><div class="base"><span>${l}</span><span class="seta" aria-hidden="true">→</span></div></button>`;
   const top = r.saida.slice(0, 6);
@@ -617,16 +621,16 @@ V.painel = () => {
   <div class="hero"><h1>${saud}, <span>${esc(state.config.nome || "doceria")}</span></h1>
     <p>${DIAS[t.getDay()]}, ${fmtLong(ti)}. ${enc7.length ? `Você tem ${enc7.length} ${enc7.length === 1 ? "encomenda" : "encomendas"} para os próximos 7 dias.` : "Nenhuma encomenda para os próximos 7 dias."}</p>
     <div class="row"><button class="btn" ${on("click", "irPara", "vender")}>Registrar uma venda</button><button class="btn ghost" ${on("click", "formProducao")}>Registrar produção</button></div></div>
-  <div class="grid cards">
-    ${kpi("Vendas hoje", brl(fatH), `${vh.length} vendas, ${nUn(soma(saidaDoces(vh), x => x.total))}`, "destaque")}
+  <div class="grid cards seis">
+    ${kpi("Vendido hoje", brl(fatH), `${vh.length} ${vh.length === 1 ? "venda" : "vendas"}, ${nUn(soma(saidaDoces(vh), x => x.total))} de doces`, "destaque")}
     ${kpi(`Faturamento em ${MESES[t.getMonth()]}`, brl(r.fat), `${nUn(r.unidades)} vendidas`)}
     ${kpi(`Lucro de ${MESES[t.getMonth()]}`, brl(r.resultado), `${pct(r.resultado, r.fat)} do faturamento`, r.resultado < 0 ? "alerta" : "")}
-    ${kpi("Doces prontos", numBr(totProntos), `${lotesAtencao.length} ${lotesAtencao.length === 1 ? "lote vencendo" : "lotes vencendo"} ou vencidos`, lotesAtencao.length ? "alerta" : "")}
+    ${kpi("Doces prontos para vender", `${numBr(totProntos)} un`, `de ${tiposProntos} ${tiposProntos === 1 ? "tipo de doce" : "tipos de doce"}${lotesAtencao.length ? `; ${lotesAtencao.length} ${lotesAtencao.length === 1 ? "lote vence" : "lotes vencem"} até amanhã` : ""}`, lotesAtencao.length ? "alerta" : "")}
     ${kpi("Encomendas em 7 dias", enc7.length, `${brl(soma(enc7, e => totalEnc(e) - (e.sinal || 0)))} a receber`)}
     ${kpi("Itens para comprar", baixos.length, "abaixo do estoque mínimo", baixos.length ? "alerta" : "")}
   </div>
   <div class="section atalhos">
-    ${atalho("var(--rose)", "Vender", vh.length, "vendas de hoje", "irPara", "vender")}
+    ${atalho("var(--rose)", "Venda na hora", numBr(totProntos), "doces prontos para vender", "irPara", "vender")}
     ${atalho("var(--peach)", "Produzir", numBr(soma(nec, x => x.falta)), "doces faltando para as encomendas", "irPara", "producao")}
     ${atalho("var(--lilac)", "Encomendas", encAbertas.length, "encomendas em aberto", "irPara", "encomendas")}
     ${atalho("var(--cream)", "Compras", baixos.length, "itens na lista de compras", "irPara", "compras")}
@@ -643,7 +647,7 @@ V.painel = () => {
     <div><h2>Saída dos doces em ${MESES[t.getMonth()]}</h2><div class="card tablewrap" style="margin-top:12px"><table>
       <thead><tr><th>Doce</th><th class="r">Unidades</th><th class="r">Parte</th></tr></thead>
       <tbody>${top.map(x => `<tr><td>${esc(x.nome)}</td><td class="r">${numBr(x.total)}</td><td class="r">${pct(x.total, r.unidades)}</td></tr>`).join("") || vazio(3, "Nenhuma venda neste mês.")}</tbody></table>
-      <p class="note">Os doces vendidos dentro de caixas e kits entram na conta. A tabela completa está em Vendas.</p></div></div>
+      <p class="note">Os doces vendidos dentro de caixas e kits entram na conta. A tabela completa está em Relatório de vendas.</p></div></div>
   </div>`;
 };
 
@@ -652,11 +656,11 @@ V.vender = () => {
   const cats = state.config.categorias || [];
   const ativos = state.doces.filter(p => p.ativo !== false && (state.catPdv === "todos" || p.categoria === state.catPdv));
   const tc = totalPedido();
-  const ultimas = state.vendas.filter(v => v.data === hojeIso()).slice(-6).reverse();
+  const ultimas = state.vendas.filter(v => v.data === hojeIso()).slice().reverse();
   return `
-  <div class="head"><h1>Vender<em>toque nos doces para montar o pedido</em></h1></div>
+  <div class="head"><h1>Venda na hora<em>para doces que já estão prontos; pedido com data futura vai em Encomendas</em></h1></div>
   <div class="pdv">
-    <div>
+    <div class="pdv-prods">
       <div class="chips">${[["todos", "Todos"], ...cats.map(c => [c, c])].map(([k, t]) => `<button class="chip ${state.catPdv === k ? "on" : ""}" ${on("click", "setCatPdv", k)}>${esc(t)}</button>`).join("")}</div>
       <div class="prods">${ativos.map(p => { const q = state.pedido.find(c => c.pid === p.id)?.qtd, disp = disponivel(p); return `<button class="prod" style="--c:${corDoce(p)}" ${on("click", "addItem", p.id)}>${q ? `<span class="qn">${q}</span>` : ""}<span class="pn">${esc(p.nome)}</span><span><span class="pp">${brl(p.preco)}</span><br><span class="pe">${disp > 0 ? `${numBr(disp)} ${p.tipo === "kit" ? "possíveis" : "prontos"}` : "nenhum pronto"}</span></span></button>`; }).join("") || '<p class="muted">Nenhum doce à venda nesta categoria.</p>'}</div>
     </div>
@@ -678,9 +682,9 @@ V.vender = () => {
       <div class="stack" style="margin-top:14px"><button class="btn big" ${on("click", "finalizarVenda")} ${state.pedido.length ? "" : "disabled"}>Registrar venda de ${brl(tc.total)}</button>${state.pedido.length ? `<button class="x" ${on("click", "limparPedido")}>Limpar o pedido</button>` : ""}</div>
       <p class="note">O cliente não precisa ser identificado. A venda desconta os doces prontos, dos lotes que vencem primeiro, e as embalagens de venda.</p>
     </div>
-  </div>
-  <div class="section card tablewrap"><h2>Vendas de hoje</h2><table style="margin-top:8px">
-    <tbody>${ultimas.map(v => `<tr class="click" ${on("click", "abrirVenda", v.id)}><td>${v.hora}</td><td>${itensTxt(v)}${v.obs ? ` <span class="muted">(${esc(v.obs)})</span>` : ""}</td><td>${CANAIS[v.canal || "pronta"]}</td><td class="r">${brl(v.total)}${v.status === "cancelada" ? '<br><span class="pill bad">cancelada</span>' : ""}</td></tr>`).join("") || vazio(4, "Nenhuma venda hoje.")}</tbody></table></div>`;
+    <div class="card tablewrap pdv-hoje"><h2>Vendas de hoje<em>${vendasOk(ultimas).length ? `${vendasOk(ultimas).length} ${vendasOk(ultimas).length === 1 ? "venda" : "vendas"}, ${brl(soma(vendasOk(ultimas), v => v.total))}` : "nenhuma venda registrada hoje"}</em></h2><table style="margin-top:8px">
+    <tbody>${ultimas.map(v => `<tr class="click" ${on("click", "abrirVenda", v.id)}><td style="width:56px">${v.hora}</td><td>${itensTxt(v)}<br><small class="muted">${CANAIS[v.canal || "pronta"]}${v.obs ? `, ${esc(v.obs)}` : ""}</small></td><td class="r">${brl(v.total)}${v.status === "cancelada" ? '<br><span class="pill bad">cancelada</span>' : ""}</td></tr>`).join("") || vazio(3, "Nenhuma venda hoje.")}</tbody></table></div>
+  </div>`;
 };
 
 /* ---------- encomendas ---------- */
@@ -737,7 +741,7 @@ V.vendas = () => {
   const todas = doMes(state.vendas, "data", y, m), canc = todas.filter(v => v.status === "cancelada");
   const rk = ranking(r.vs);
   return `
-  <div class="head"><h1>Vendas<em>${MESES[m]} de ${y}</em></h1>
+  <div class="head"><h1>Relatório de vendas<em>${MESES[m]} de ${y}</em></h1>
     <div class="row"><button class="btn ghost" ${on("click", "mudaMes", -1)}>Mês anterior</button><button class="btn ghost" ${on("click", "mudaMes", 1)}>Próximo mês</button></div></div>
   <div class="grid cards">
     ${kpi("Faturamento", brl(r.fat), "já com os descontos", "destaque")}
@@ -1579,8 +1583,8 @@ async function carregarExemplos() {
       const itens = [], nIt = rnd() < 0.6 ? 1 : 2;
       for (let z = 0; z < nIt; z++) {
         const [k, , ehKit] = sorteia(), qtd = ehKit ? 1 : Math.ceil(rnd() * 6);
-        if (ehKit) { const kk = K.find(x => x[0] === k); itens.push({ pid: kit[k], nome: kk[1], tipo: "kit", qtd, preco: kk[2], custo: r2(Object.entries(kk[3]).reduce((a, [dk, q]) => a + q * custoUn[dk], 0) + embC(kk[4])), comp: Object.entries(kk[3]).map(([dk, q]) => ({ did: doce[dk], nome: D.find(x => x[0] === dk)[1], qtd: q })) }); }
-        else { const dd = D.find(x => x[0] === k); itens.push({ pid: doce[k], nome: dd[1], tipo: "doce", qtd, preco: dd[3], custo: r2(custoUn[k] + embC(dd[7])) }); }
+        if (ehKit) { const kk = K.find(x => x[0] === k), jk = itens.find(x => x.pid === kit[k]); if (jk) { jk.qtd += qtd; continue; } itens.push({ pid: kit[k], nome: kk[1], tipo: "kit", qtd, preco: kk[2], custo: r2(Object.entries(kk[3]).reduce((a, [dk, q]) => a + q * custoUn[dk], 0) + embC(kk[4])), comp: Object.entries(kk[3]).map(([dk, q]) => ({ did: doce[dk], nome: D.find(x => x[0] === dk)[1], qtd: q })) }); }
+        else { const dd = D.find(x => x[0] === k), ja = itens.find(x => x.pid === doce[k]); if (ja) { ja.qtd += qtd; continue; } itens.push({ pid: doce[k], nome: dd[1], tipo: "doce", qtd, preco: dd[3], custo: r2(custoUn[k] + embC(dd[7])) }); }
       }
       const subtotal = soma(itens, x => x.qtd * x.preco), hora = `${pad(9 + Math.floor(rnd() * 10))}:${pad(Math.floor(rnd() * 60))}`;
       put("vendas", { data: d(n), hora, canal: canalSorteio(), itens, subtotal, desconto: 0, total: subtotal, pagamento: pagSorteio(), status: rnd() < 0.015 ? "cancelada" : "ok", baixa: {}, emb: {}, eid: "", obs: "" });
