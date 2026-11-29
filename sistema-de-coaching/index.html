@@ -274,7 +274,7 @@ function __semente() {
   const db = {}; const put = (c, id, v) => { db[`usuarios/demo/${c}/${id}`] = v; };
   let n = 0; const id = p => `${p}${String(++n).padStart(4, '0')}`; const t0 = Date.now() - 90 * 864e5;
 
-  put('config', 'geral', { nome: 'Isabella Fortunato', valorPadrao: 2500, sessoesPadrao: 12, duracaoPadrao: 60, horaInicio: 7, horaFim: 22, atualizadoEm: t0 });
+  put('config', 'geral', { nome: 'Ana Ribeiro', valorPadrao: 2500, sessoesPadrao: 12, duracaoPadrao: 60, horaInicio: 7, horaFim: 22, atualizadoEm: t0 });
 
   const coaching = [
     ['Levantamento da rotina atual: onde o tempo vai durante a semana e o que gera mais cansaço.', 'Anotar por 5 dias, de hora em hora, o que fez e o nível de energia de 1 a 5.'],
