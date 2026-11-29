@@ -81,7 +81,15 @@
   .conta.pulada{ background:var(--cinza); border-left-color:var(--cinzaTx); }
   .conta.paga{ opacity:.55; }
   .linhaTopo{ display:flex; align-items:flex-start; gap:6px; }
-  .alca{ touch-action:none; cursor:grab; padding:2px 1px; flex-shrink:0; display:flex; align-items:center; }
+  .alca{ touch-action:none; cursor:grab; padding:2px 3px; flex-shrink:0; display:flex; align-items:center; }
+  .alca:active{ cursor:grabbing; }
+  .conta.sel{ box-shadow:0 0 0 2px var(--vermelho); }
+  .conta.arrastando{ opacity:.35; }
+  .dropLine{ height:0; border-top:2px solid var(--vermelho); margin:3px 2px; border-radius:2px; }
+  .coluna.alvoDrop .corpo{ background:rgba(16,96,122,.07); }
+  .ghostDrag{ position:fixed; z-index:9999; pointer-events:none; background:var(--vermelho); color:#fff; font-size:12px; font-weight:700; padding:6px 10px; border-radius:8px; box-shadow:0 6px 16px rgba(0,0,0,.28); transform:translate(-50%,-150%); white-space:nowrap; }
+  .barraSel{ position:fixed; left:50%; bottom:16px; transform:translateX(-50%); z-index:9000; background:var(--vinho); color:#f2f7fb; border-radius:22px; padding:8px 10px 8px 16px; font-size:13px; display:flex; gap:10px; align-items:center; box-shadow:0 6px 18px rgba(0,0,0,.28); }
+  .barraSel button{ background:rgba(255,255,255,.2); color:#fff; border:none; border-radius:14px; padding:5px 12px; font-size:12px; font-weight:600; cursor:pointer; }
   .marca{ flex-shrink:0; width:16px; height:16px; margin-top:1px; border-radius:50%; border:2px solid var(--fg); background:transparent; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0; }
   .marca.on{ background:var(--fg); }
   .conta.pulada .marca{ border-color:var(--cinzaTx); }
@@ -499,12 +507,20 @@
     var cor = c.tipo === "empresa" ? "#10607a" : "#c2693f";
     var st = statusDe(c, dataCol);
     var wrap = document.createElement("div");
-    wrap.className = "conta " + c.tipo + (st==="paga" ? " paga" : "") + (st==="pulada" ? " pulada" : "");
+    wrap.className = "conta " + c.tipo + (st==="paga" ? " paga" : "") + (st==="pulada" ? " pulada" : "") + (estaSel(c, dataCol) ? " sel" : "");
     wrap.style.setProperty("--fg", "#2a333c");
     wrap.style.setProperty("--ctrl", "rgba(42,51,60,.14)");
+    wrap.dataset.occ = occKey(c, dataCol);
+    wrap.__conta = c; wrap.__data = dataCol;
 
     var topo = document.createElement("div");
     topo.className = "linhaTopo";
+
+    var alca = document.createElement("div");
+    alca.className = "alca"; alca.title = "Arraste para mover. Toque para selecionar vários.";
+    alca.appendChild(pontinhos(cor));
+    alca.addEventListener("pointerdown", function(e){ alcaDown(e, c, dataCol, wrap); });
+    topo.appendChild(alca);
 
     var mover = document.createElement("div");
     mover.className = "moverDia";
@@ -690,6 +706,122 @@
     var tmp = contas[gi]; contas[gi] = contas[gj]; contas[gj] = tmp;
     salvar(); render();
   }
+  // ----- Seleção e arrastar cards (toque e mouse) -----
+  var selecao = {};
+  function occKey(conta, data){ return conta.id + "|" + chaveDia(data); }
+  function estaSel(conta, data){ return !!selecao[occKey(conta, data)]; }
+  function nSel(){ return Object.keys(selecao).length; }
+  function toggleSel(conta, data){ var k = occKey(conta, data); if(selecao[k]) delete selecao[k]; else selecao[k] = { conta:conta, data:data }; atualizarBarraSel(); render(); }
+  function limparSel(){ selecao = {}; atualizarBarraSel(); render(); }
+  function atualizarBarraSel(){
+    var b = document.getElementById("barraSel");
+    if(nSel() > 0){
+      if(!b){ b = document.createElement("div"); b.id = "barraSel"; b.className = "barraSel"; document.body.appendChild(b); }
+      b.innerHTML = "";
+      var sp = document.createElement("span");
+      sp.textContent = nSel() + (nSel() > 1 ? " selecionadas, arraste um deles" : " selecionada, arraste pela alça");
+      var lim = document.createElement("button"); lim.textContent = "Limpar"; lim.addEventListener("click", limparSel);
+      b.appendChild(sp); b.appendChild(lim);
+    } else if(b){ b.remove(); }
+  }
+
+  var drag = null;
+  function alcaDown(e, conta, data, wrap){
+    if(e.button != null && e.button !== 0) return;
+    e.preventDefault();
+    var alca = e.currentTarget;
+    try{ alca.setPointerCapture(e.pointerId); }catch(_){}
+    drag = { pid:e.pointerId, x0:e.clientX, y0:e.clientY, conta:conta, data:data, wrap:wrap, moving:false, ghost:null, line:null, alvoDia:null, alvoIdx:0, alca:alca };
+    alca.addEventListener("pointermove", alcaMove);
+    alca.addEventListener("pointerup", alcaUp);
+    alca.addEventListener("pointercancel", alcaUp);
+  }
+  function alcaMove(e){
+    if(!drag || e.pointerId !== drag.pid) return;
+    if(!drag.moving){
+      if(Math.abs(e.clientX - drag.x0) + Math.abs(e.clientY - drag.y0) < 6) return;
+      iniciarArrasto(e);
+    }
+    e.preventDefault();
+    if(drag.ghost){ drag.ghost.style.left = e.clientX + "px"; drag.ghost.style.top = e.clientY + "px"; }
+    posicionarAlvo(e.clientX, e.clientY);
+  }
+  function iniciarArrasto(e){
+    drag.moving = true;
+    var k = occKey(drag.conta, drag.data);
+    if(selecao[k]){ drag.itens = Object.keys(selecao).map(function(kk){ return selecao[kk]; }); }
+    else { selecao = {}; drag.itens = [{ conta:drag.conta, data:drag.data }]; }
+    drag.itens.sort(function(a,b){ return contas.indexOf(a.conta) - contas.indexOf(b.conta); });
+    var g = document.createElement("div"); g.className = "ghostDrag";
+    g.textContent = drag.itens.length > 1 ? (drag.itens.length + " despesas") : drag.conta.nome;
+    g.style.left = e.clientX + "px"; g.style.top = e.clientY + "px";
+    document.body.appendChild(g); drag.ghost = g;
+    marcarArrastados();
+    atualizarBarraSel();
+  }
+  function marcarArrastados(){
+    var chaves = {}; drag.itens.forEach(function(it){ chaves[occKey(it.conta, it.data)] = 1; });
+    [].slice.call(document.querySelectorAll(".conta")).forEach(function(w){
+      if(chaves[w.dataset.occ]) w.classList.add("arrastando");
+    });
+  }
+  function limparIndicadores(){
+    if(drag && drag.line){ drag.line.remove(); drag.line = null; }
+    var a = document.querySelector(".coluna.alvoDrop"); if(a) a.classList.remove("alvoDrop");
+  }
+  function posicionarAlvo(x, y){
+    limparIndicadores();
+    var el = document.elementFromPoint(x, y); if(!el) { drag.alvoDia = null; return; }
+    var col = el.closest(".coluna"); if(!col){ drag.alvoDia = null; return; }
+    var di = parseInt(col.getAttribute("data-dia"), 10);
+    drag.alvoDia = refDias[di];
+    col.classList.add("alvoDrop");
+    var corpo = col.querySelector(".corpo");
+    var cards = [].slice.call(corpo.querySelectorAll(".conta")).filter(function(w){ return !w.classList.contains("arrastando"); });
+    var idx = cards.length;
+    for(var i=0;i<cards.length;i++){ var r = cards[i].getBoundingClientRect(); if(y < r.top + r.height/2){ idx = i; break; } }
+    drag.alvoIdx = idx;
+    var line = document.createElement("div"); line.className = "dropLine";
+    if(idx >= cards.length){ corpo.appendChild(line); } else { corpo.insertBefore(line, cards[idx]); }
+    drag.line = line;
+  }
+  function alcaUp(e){
+    if(!drag || e.pointerId !== drag.pid) return;
+    var alca = drag.alca;
+    try{ alca.releasePointerCapture(e.pointerId); }catch(_){}
+    alca.removeEventListener("pointermove", alcaMove);
+    alca.removeEventListener("pointerup", alcaUp);
+    alca.removeEventListener("pointercancel", alcaUp);
+    if(!drag.moving){ var d = drag; drag = null; toggleSel(d.conta, d.data); return; }
+    var itens = drag.itens, destino = drag.alvoDia, idx = drag.alvoIdx;
+    if(drag.ghost) drag.ghost.remove();
+    limparIndicadores();
+    drag = null;
+    if(destino){ moverConjunto(itens, destino, idx); }
+    selecao = {}; atualizarBarraSel(); render();
+  }
+  function resolverDestino(conta, dataOrigem, destino){
+    if(mesmoDia(dataOrigem, destino)) return conta;
+    if(conta.repete === false){ conta.data = chaveDia(destino); return conta; }
+    var ym = chaveMes(dataOrigem.getFullYear(), dataOrigem.getMonth());
+    conta.removidos = conta.removidos || [];
+    if(conta.removidos.indexOf(ym) === -1) conta.removidos.push(ym);
+    var novo = { id:"c" + Date.now() + "x" + Math.floor(Math.random()*100000), nome:conta.nome, tipo:conta.tipo, valor:valorDe(conta, dataOrigem), status:statusDe(conta, dataOrigem), repete:false, data:chaveDia(destino) };
+    contas.push(novo);
+    return novo;
+  }
+  function moverConjunto(itens, destino, idx){
+    var objs = itens.map(function(it){ return resolverDestino(it.conta, it.data, destino); });
+    contas = contas.filter(function(x){ return objs.indexOf(x) === -1; });
+    var destList = contasDoDia(destino);
+    var gIndex;
+    if(destList.length === 0){ gIndex = contas.length; }
+    else if(idx >= destList.length){ gIndex = contas.indexOf(destList[destList.length-1]) + 1; }
+    else { gIndex = contas.indexOf(destList[idx]); }
+    objs.forEach(function(o, k){ contas.splice(gIndex + k, 0, o); });
+    salvar();
+  }
+
   function nudge(conta, dataCol, delta){
     var destino = addDias(dataCol, delta);
     moverOcorrencia(conta, dataCol, destino);
