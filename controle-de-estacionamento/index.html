@@ -13,6 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
 <style>
 [hidden]{display:none !important}
+.btn-restaurar{margin-left:10px;border:1px solid currentColor;background:transparent;color:inherit;border-radius:8px;min-height:30px;padding:0 10px;font:inherit;font-weight:600;cursor:pointer}
 .faixa-demo{background:#0e1120;color:#fff;text-align:center;font:500 15px/1.4 "Barlow Semi Condensed",sans-serif;padding:8px 16px}
 :root{--bg:#8e9aa1;--frame:#dde1e3;--panel:#eceff0;--card:#fff;--ink:#15181c;--mute:#5d666d;--line:#d9dee1;--acc:#e9bd3a;--acc-ink:#1d1a10;--alert:#ee7a45;--dark:#0e1120;--ok:#2f8f5b}
 *{box-sizing:border-box;min-width:0}
@@ -132,7 +133,7 @@ dialog h3{font:600 26px/1.1 "Barlow Condensed",sans-serif;margin:0 0 14px}
  </symbol>
 </svg>
 
-<div class="faixa-demo">Demonstração com dados fictícios. Nada é salvo: ao recarregar a página, tudo volta ao início.</div>
+<div class="faixa-demo">Demonstração com dados fictícios. Nada é salvo: ao recarregar a página, tudo volta ao início.<button type="button" class="btn-restaurar" onclick="if(confirm('Restaurar o exemplo? Tudo o que você mudou nesta demonstração será desfeito.'))location.reload()">Restaurar exemplo</button></div>
 <div class="frame">
  <!-- Tela de login -->
  <section id="telaLogin" class="login" hidden>

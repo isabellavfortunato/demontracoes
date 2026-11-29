@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Consultório odontológico (demonstração)</title>
+<meta name="theme-color" content="#0f2740">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Consultório">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Barlow+Semi+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+[hidden]{display:none !important}
+:root{color-scheme:light;
+--bg:#eef2f6;--card:#ffffff;--ink:#0f2236;--mut:#5a6b7d;--line:#dbe3eb;--mist:#e3ebf2;--navy:#0f2740;--cream:#ecdfcc;
+--alerta:#b42318;--alertabg:#fdeceb;--aviso:#8a4b0f;--avisobg:#fbf1e4;--link:#1b4f7a;
+--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Barlow Semi Condensed",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+a,button,select,label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.tabs svg{display:none}
+h1,h2,h3,h4{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px,calc(var(--sl) + 12px))}
+.fundo{background:radial-gradient(120% 140% at 85% 0%,#3d6d93 0%,#1b4264 38%,#0f2740 75%);color:#f4f7fa}
+
+/* entrada */
+#inicio{min-height:100vh;display:grid;place-items:center;font-size:18px}
+#login{min-height:100vh;display:grid;place-items:center;padding:calc(24px + var(--st)) 16px calc(24px + var(--sb))}
+.entrar{width:min(420px,100%)}
+.entrar h1{font-size:clamp(42px,9vw,56px);font-weight:500;margin-bottom:22px}
+.entrar h1 em{display:block;color:#cfdbe7}
+.entrar form{background:var(--card);color:var(--ink);border-radius:22px;padding:22px;box-shadow:0 24px 60px -30px rgba(0,0,0,.6)}
+.entrar label{display:block;font-size:15px;color:var(--mut);margin-bottom:12px}
+.entrar label>input{margin-top:4px;color:var(--ink)}
+.entrar .pill{width:100%;justify-content:space-between;margin-top:4px}
+.entrar .msg{min-height:1.5em;margin:10px 0 0;font-size:15px}
+.entrar .msg.erro{color:var(--alerta)}
+.entrar .trocas{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;margin-top:10px}
+.entrar .nota{color:#cfdbe7;font-size:14px;margin-top:16px}
+
+/* topo */
+header{padding:var(--st) var(--sr) 64px var(--sl)}
+.barra{display:flex;gap:12px;align-items:center;justify-content:space-between;padding-top:18px}
+.marca{display:flex;gap:10px;align-items:center;background:none;border:0;color:inherit;cursor:pointer;padding:6px 0;font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:600;min-height:44px;text-align:left}
+.tabs{display:inline-flex;margin-top:14px;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);overflow-x:auto;max-width:100%;scrollbar-width:none}
+.tabs a{flex:none;color:#e6edf4;text-decoration:none;padding:9px 16px;border-radius:999px;display:flex;gap:6px;align-items:center;min-height:44px}
+.tabs a.on{background:#f4f7fa;color:var(--navy);font-weight:600}
+.tabs b{background:#e0675a;color:#fff;border-radius:999px;font-size:13px;padding:1px 7px}
+.sair{background:none;border:1px solid rgba(255,255,255,.35);color:#f4f7fa;border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
+.hero{padding-top:clamp(28px,5vw,56px)}
+.hero h1{font-size:clamp(40px,6vw,60px);font-weight:500;text-wrap:balance}
+.hero h1 em{display:block;font-style:italic;color:#cfdbe7}
+.banner{margin-top:18px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:10px 14px;max-width:640px;font-size:15px}
+main{margin-top:-40px;padding-bottom:calc(64px + var(--sb))}
+
+/* peças */
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 10px 30px -18px rgba(15,39,64,.35)}
+.pill{display:inline-flex;align-items:center;gap:12px;background:var(--cream);color:var(--navy);border:0;border-radius:999px;padding:7px 7px 7px 20px;min-height:44px;font-weight:600;cursor:pointer;text-decoration:none}
+.pill i{width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-style:normal;font-size:18px;flex:none}
+.pill.sm{padding-left:14px}.pill.sm i{width:26px;height:26px}
+.pill:disabled{opacity:.6;cursor:wait}
+.ghost{display:inline-flex;align-items:center;background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer;text-decoration:none;color:var(--ink)}
+.ghost.sm{padding:6px 14px;font-size:15px}
+.link{background:none;border:0;color:var(--link);cursor:pointer;padding:8px 0;min-height:44px;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.perigo{color:var(--alerta)}
+:focus-visible{outline:2px solid #4d8fc4;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
+.mut{color:var(--mut)}.sm{font-size:15px}.pad{padding:12px}
+.sec{font-size:30px;margin:30px 0 14px}
+.cab-sec{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:16px}
+input,select,textarea{width:100%;font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#f8fafc;min-height:44px}
+textarea{resize:vertical}
+
+/* pacientes */
+.pac{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:20px;align-items:start}
+.lp{padding:12px;position:sticky;top:12px}
+.lp-top{display:flex;gap:8px;margin-bottom:8px;align-items:center}
+.lp-top input{flex:1 1 0;width:auto}.lp-top .pill{flex:none}
+.lista{list-style:none;margin:0;padding:0;max-height:62vh;overflow-y:auto}
+.lista button{width:100%;text-align:left;background:none;border:0;border-radius:12px;padding:10px 12px;cursor:pointer;display:grid;min-height:44px}
+@media(hover:hover){.lista button:hover{background:var(--mist)}}.lista button.on{background:var(--navy);color:#fff}
+.lista small{color:inherit;opacity:.7}
+.voltar{display:none}
+.ficha h2{font-size:38px}
+.ficha-cab{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:flex-start}
+.obs{background:var(--mist);border-radius:12px;padding:10px 14px;margin:14px 0 0;white-space:pre-line}
+.obs span{display:block;font-size:14px;color:var(--mut)}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.nums>div{background:var(--mist);border-radius:14px;padding:12px 14px}
+.nums.nums3>div{background:var(--card)}
+.nums span{display:block;font-size:14px;color:var(--mut)}
+.nums b{font-family:"Cormorant Garamond",serif;font-size:clamp(24px,3vw,34px);font-weight:600;white-space:nowrap}
+.ficha .nums b{font-size:clamp(21px,2.3vw,30px)}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.tl li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px}
+.tl-data,.fu-data{text-align:center;border-right:1px solid var(--line);padding-right:12px}
+.tl-data b,.fu-data b{display:block;font-family:"Cormorant Garamond",serif;font-size:28px;line-height:1}
+.tl-data small,.fu-data small{color:var(--mut);font-size:14px}
+.tl-cab{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tl-txt p{margin:6px 0;white-space:pre-line}
+.val{white-space:nowrap;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{background:var(--mist);border-radius:999px;padding:2px 10px;font-size:14px}
+
+/* procedimentos */
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.proc h3{font-size:28px}.proc p{margin:6px 0}
+.preco{font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:600}
+
+/* estoque */
+.alerta{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-between;align-items:center;background:var(--alertabg);border:1px solid #f1b9b3;border-radius:18px;padding:16px 18px;margin-bottom:16px}
+.alerta strong{color:var(--alerta)}.alerta p{margin:4px 0 0}
+.seg{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;flex-wrap:wrap}
+.seg button{border:0;background:none;border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px}
+.seg button.on{background:var(--navy);color:#fff}
+.tab{padding:6px 14px;overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-weight:500;color:var(--mut);font-size:14px;padding:10px 8px;border-bottom:1px solid var(--line)}
+td{padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.n{text-align:right;white-space:nowrap}
+.acts{white-space:nowrap;text-align:right}.acts .link{margin-left:12px}
+.st{display:inline-block;border-radius:999px;padding:2px 10px;font-size:14px;white-space:nowrap}
+.st.ok{background:var(--mist)}.st.ped{background:var(--avisobg);color:var(--aviso)}.st.esg{background:var(--alerta);color:#fff}
+.sug ul,.itens{list-style:none;margin:8px 0;padding:0}
+.sug li,.itens li{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.itens li>span{flex:1 1 160px}
+.q{display:flex;align-items:center;gap:6px;white-space:nowrap}.q input{width:90px}
+.grupo{margin-bottom:12px}.grupo h4{font-size:24px}
+.sug{margin-bottom:12px;background:var(--avisobg)}
+
+/* follow up */
+.fu{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px}
+.fu.atr .fu-data b{color:var(--alerta)}
+.nomep{background:none;border:0;padding:0;cursor:pointer;font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:600;text-align:left;min-height:36px}
+.fu-txt p{margin:4px 0}
+.vazio{text-align:center;padding:40px 18px}.vazio h2{font-size:32px;margin-bottom:8px}
+.vazio .row{justify-content:center;margin-top:16px}
+
+/* janelas */
+#modal{position:fixed;inset:0;background:rgba(8,19,31,.55);display:grid;place-items:center;padding:16px;z-index:20}
+.sheet{background:var(--card);border-radius:20px;padding:22px 22px 0;width:min(640px,100%);max-height:calc(100vh - 32px);overflow-y:auto;display:flex;flex-direction:column}
+.sheet>form{display:flex;flex-direction:column;flex:1}
+.sheet h2{font-size:32px;margin-bottom:14px}
+.sheet label{display:block;margin-bottom:12px;font-size:15px;color:var(--mut)}
+.sheet label>input,.sheet label>select,.sheet label>textarea{margin-top:4px;color:var(--ink)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+fieldset{border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 12px}
+legend{padding:0 6px;color:var(--mut);font-size:15px}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) 90px auto;gap:8px;align-items:center;margin-bottom:8px}
+.check{display:flex !important;gap:8px;align-items:center;color:var(--ink) !important}
+.check input{width:20px;min-height:20px}
+.acoes{position:sticky;bottom:0;background:var(--card);display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:auto;padding:12px 0 calc(18px + var(--sb));border-top:1px solid var(--line)}
+#toast{position:fixed;left:50%;bottom:calc(20px + var(--sb));transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:999px;z-index:30;max-width:90vw;text-align:center}
+
+
+/* iPad e tablets */
+@media(min-width:761px) and (max-width:1199px){
+ .wrap{padding:0 max(28px,calc(var(--sl) + 16px))}
+ .pac{grid-template-columns:minmax(0,300px) minmax(0,1fr)}
+ .lista{max-height:calc(100vh - 260px)}
+ .grade{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+ .tabs a{padding:10px 18px}
+}
+@media(min-width:761px) and (max-width:1024px) and (orientation:portrait){
+ .hero h1{font-size:48px}
+}
+@media(max-width:760px){
+ .pac{grid-template-columns:minmax(0,1fr)}.lp{position:static}
+ .pac.com-sel .lp{display:none}.pac:not(.com-sel) .pront{display:none}
+ .voltar{display:inline-flex;margin-bottom:12px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer;align-items:center}
+}
+@media(max-width:600px){
+ .tabs{position:fixed;left:0;right:0;bottom:0;z-index:15;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;border-radius:0;border:0;border-top:1px solid rgba(255,255,255,.14);background:rgba(15,39,64,.97);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:6px calc(6px + var(--sr)) calc(6px + var(--sb)) calc(6px + var(--sl));gap:2px}
+ .tabs a{flex-direction:column;justify-content:center;gap:2px;padding:6px 0;min-height:54px;border-radius:12px;font-size:12px;letter-spacing:-.1px;position:relative;color:#b9c7d6}
+ .tabs a.on{background:rgba(255,255,255,.12);color:#fff;font-weight:600}
+ .tabs svg{display:block}
+ .tabs span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+ .tabs b{position:absolute;top:2px;left:calc(50% + 6px);font-size:11px;padding:0 6px}
+ header{padding-bottom:56px}
+ .hero{padding-top:18px}.hero h1{font-size:38px}
+ main{padding-bottom:calc(96px + var(--sb))}
+ #toast{z-index:30}
+ .seg{border-radius:20px}.seg button{border-radius:16px}
+ .marca{font-size:21px}
+ .nums{grid-template-columns:minmax(0,1fr)}
+ .nums>div{display:flex;justify-content:space-between;align-items:baseline}
+ .duo{grid-template-columns:minmax(0,1fr)}
+ #modal{padding:0;place-items:stretch}
+ .sheet{width:100%;max-height:none;height:100%;border-radius:0;padding-top:calc(18px + var(--st))}
+ #toast{top:calc(12px + var(--st));bottom:auto}
+ table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+ .stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}
+ .stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--mut);font-size:14px}
+ .stack td:empty{display:none}.acts .link:first-child{margin-left:0}
+}
+.demo{background:var(--cream);color:var(--navy);font-size:15px;padding:8px max(16px,calc(var(--sl) + 12px));padding-top:calc(8px + var(--st));display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;justify-content:center;text-align:center}
+.demo button{background:var(--navy);color:#fff;border:0;border-radius:999px;padding:6px 14px;min-height:36px;cursor:pointer}
+#sistema header{padding-top:0}
+</style>
+</head>
+<body>
+<div id="inicio" class="fundo">Carregando o consultório.</div>
+
+<section id="login" class="fundo" hidden>
+ <div class="entrar">
+  <h1>Consultório <em>odontológico.</em></h1>
+  <form id="form-login" novalidate>
+   <h2 id="login-titulo" style="font-size:30px;margin-bottom:14px">Entrar</h2>
+   <label>E-mail<input type="email" id="login-email" autocomplete="off" inputmode="email" required value="dentista@demonstracao.com"></label>
+   <label id="campo-senha">Senha<input type="password" id="login-senha" autocomplete="off" required value="demonstracao"></label>
+   <label class="check" id="campo-manter"><input type="checkbox" id="login-manter" checked> Manter conectado neste aparelho</label>
+   <button class="pill" id="login-botao"><span id="login-botao-txt">Entrar</span><i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button>
+   <p class="msg" id="login-msg" role="status"></p>
+   <div class="trocas">
+    <button type="button" class="link" id="ir-criar">Criar conta</button>
+    <button type="button" class="link" id="ir-esqueci">Esqueci a senha</button>
+    <button type="button" class="link" id="ir-entrar" hidden>Voltar para entrar</button>
+   </div>
+  </form>
+  <p class="nota">Versão de demonstração: o e-mail e a senha já estão preenchidos, é só clicar em Entrar. No sistema de verdade, os dados de cada conta ficam separados e só quem entra com o e-mail e a senha consegue ver.</p>
+ </div>
+</section>
+
+<div id="sistema" hidden>
+ <div class="demo"><span>Demonstração com dados fictícios. Nada do que for feito aqui fica salvo.</span><button type="button" id="demo-reset">Restaurar exemplo</button></div>
+ <header class="fundo"><div class="wrap" id="topo"></div></header>
+ <main><div class="wrap" id="app"></div></main>
+</div>
+
+<div id="modal" hidden></div>
+<div id="toast" hidden role="status"></div>
+<script type="module">
+// Consultório odontológico, versão de demonstração com dados fictícios.
+
+/* ===== Versão de demonstração: login e banco de dados simulados em memória ===== */
+const initializeApp = () => ({});
+const firebaseConfig = {};
+let __user = { uid: 'demonstracao' }; const __ouvintes = []; /* demonstração: entra sozinho */
+const getAuth = () => ({});
+const browserLocalPersistence = 'L', browserSessionPersistence = 'S';
+async function setPersistence() { }
+const __avisa = () => __ouvintes.forEach(f => f(__user));
+function onAuthStateChanged(a, f) { __ouvintes.push(f); setTimeout(() => f(__user), 30); return () => { }; }
+async function signInWithEmailAndPassword(a, e, s) { await new Promise(r => setTimeout(r, 350)); __user = { uid: 'demonstracao' }; __avisa(); }
+async function createUserWithEmailAndPassword(a, e, s) { return signInWithEmailAndPassword(a, e, s); }
+async function sendPasswordResetEmail() { await new Promise(r => setTimeout(r, 350)); }
+async function signOut() { __user = null; __avisa(); }
+const __store = new Map(); const __subs = new Set();
+const getFirestore = () => ({});
+const collection = (db, ...s) => ({ path: s.join('/') });
+const doc = (db, ...s) => ({ path: s.join('/'), id: s[s.length - 1] });
+const __notifica = () => __subs.forEach(s => s.dispara());
+async function setDoc(ref, b) { __store.set(ref.path, JSON.parse(JSON.stringify(b))); __notifica(); }
+async function deleteDoc(ref) { __store.delete(ref.path); __notifica(); }
+function writeBatch() { const ops = []; return { set(r, b) { ops.push([r, b]); }, async commit() { ops.forEach(([r, b]) => __store.set(r.path, JSON.parse(JSON.stringify(b)))); __notifica(); } }; }
+function onSnapshot(col, cb) {
+  const s = { dispara() { const docs = []; for (const [k, v] of __store) { const p = k.split('/'); if (p.slice(0, -1).join('/') === col.path) docs.push({ id: p[p.length - 1], data: () => v }); } cb({ forEach: f => docs.forEach(f) }); } };
+  __subs.add(s); setTimeout(() => s.dispara(), 0); return () => __subs.delete(s);
+}
+/* ===== fim da simulação ===== */
+
+const fb = initializeApp(firebaseConfig);
+const auth = getAuth(fb);
+const db = getFirestore(fb);
+
+/* utilidades */
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const brl = n => (Number(n) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const num = n => (Number(n) || 0).toLocaleString('pt-BR', { maximumFractionDigits: 2 });
+const pnum = s => { s = String(s ?? '').trim(); if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.'); return Number(s) || 0; };
+const hoje = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
+const somaDias = (s, n) => { const d = new Date(s + 'T12:00:00'); d.setDate(d.getDate() + Number(n || 0)); return d.toISOString().slice(0, 10); };
+const fd = s => s ? String(s).split('-').reverse().join('/') : '';
+const diasAte = s => Math.round((new Date(s + 'T12:00:00') - new Date(hoje() + 'T12:00:00')) / 864e5);
+const nid = p => p + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const SETA = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const DENTE = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M7 3C4.5 3 3 5 3 7.5c0 3 1.5 4.5 2 7.5.4 2.6 1 6 2.6 6 1.6 0 1.6-4.5 2.4-6 .3-.6.7-.8 2-.8s1.7.2 2 .8c.8 1.5.8 6 2.4 6 1.6 0 2.2-3.4 2.6-6 .5-3 2-4.5 2-7.5C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3z"/></svg>';
+
+/* rótulos das tabelas no celular */
+new MutationObserver(() => { for (const c of document.querySelectorAll('.stack td:not([data-l])')) { let i = 0, p = c; while ((p = p.previousElementSibling)) i += p.colSpan; c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || ''; } }).observe(document.body, { childList: true, subtree: true });
+
+/* estado */
+let D = {}, uid = null, unsubs = [], carregadas = new Set(), estado = 'carregando';
+let view = 'pacientes', pacSel = null, busca = '', filtroEst = 'todos', filtroFol = 'agora', tmp = null, aoConfirmar = null, lote = null;
+const de = t => Object.values(D).filter(o => o && o.tipo === t);
+const porNome = (a, b) => String(a.nome || '').localeCompare(String(b.nome || ''), 'pt-BR');
+const cfg = () => D.cfg || { id: 'cfg', tipo: 'cfg', nome: 'Meu consultório' };
+const nomeDe = id => D[id] ? D[id].nome : 'Item removido';
+
+/* coleções e lista branca de campos (igual às regras do Firestore) */
+const COLECOES = [['pac', 'pacientes'], ['proc', 'procedimentos'], ['mat', 'materiais'], ['atd', 'atendimentos'], ['mov', 'movimentos'], ['config', 'config']];
+const COL_DE = { pac: 'pacientes', proc: 'procedimentos', mat: 'materiais', atd: 'atendimentos', mov: 'movimentos', cfg: 'config', lista: 'config' };
+const ESQ = {
+  pacientes: { nome: ['t', 150], telefone: ['t', 30], nascimento: ['d'], email: ['t', 150], obs: ['t', 3000], criadoEm: ['n', 0, 1e14] },
+  procedimentos: { nome: ['t', 150], preco: ['n', 0, 1e7], retornoDias: ['n', 0, 3650], descricao: ['t', 2000], materiais: ['l'] },
+  materiais: { nome: ['t', 150], unidade: ['t', 30], quantidade: ['n', -1e7, 1e7], minimo: ['n', 0, 1e7], ideal: ['n', 0, 1e7], fornecedor: ['t', 150], telFornecedor: ['t', 30] },
+  atendimentos: { pacienteId: ['t', 40], procedimentoId: ['t', 40], data: ['d'], valor: ['n', 0, 1e7], obs: ['t', 3000], materiais: ['l'], baixa: ['b'], retorno: ['d'], retornoStatus: ['t', 20], contatoEm: ['d'] },
+  movimentos: { materialId: ['t', 40], delta: ['n', -1e7, 1e7], motivo: ['t', 300], ref: ['t', 40], data: ['d'], quando: ['n', 0, 1e14] },
+  config: { nome: ['t', 150], itens: ['m'] }
+};
+function limpar(colec, o) {
+  const r = {};
+  for (const [k, [t, a, b]] of Object.entries(ESQ[colec])) {
+    if (!(k in o) || o[k] == null) continue;
+    let v = o[k];
+    if (t === 't') v = String(v).slice(0, a);
+    else if (t === 'd') { v = String(v); if (v && !/^\d{4}-\d{2}-\d{2}$/.test(v)) continue; }
+    else if (t === 'n') { v = Number(v); if (!isFinite(v)) continue; v = Math.min(b, Math.max(a, v)); }
+    else if (t === 'b') v = !!v;
+    else if (t === 'l') v = (Array.isArray(v) ? v : []).slice(0, 50).map(x => ({ materialId: String(x.materialId || '').slice(0, 40), qtd: Math.min(1e6, Math.max(0, Number(x.qtd) || 0)) }));
+    else if (t === 'm') { const m = {}; Object.entries(v || {}).slice(0, 500).forEach(([kk, vv]) => { if (kk.length <= 40) m[kk] = Math.min(1e7, Math.max(0, Number(vv) || 0)); }); v = m; }
+    r[k] = v;
+  }
+  return r;
+}
+
+/* gravação: uma por vez, ou em lote */
+let fila = Promise.resolve();
+function erro() { toast('Não foi possível salvar agora. Confira a internet e tente de novo.'); }
+function gravar(o) {
+  const colec = COL_DE[o.tipo];
+  D[o.id] = { ...o, _c: colec };
+  if (!uid) return;
+  const ref = doc(db, 'usuarios', uid, colec, o.id), body = limpar(colec, o);
+  if (lote) { lote.push([ref, body]); return; }
+  fila = fila.then(() => setDoc(ref, body)).catch(erro);
+}
+function remover(id) {
+  const o = D[id]; if (!o) return;
+  delete D[id];
+  if (!uid) return;
+  const ref = doc(db, 'usuarios', uid, o._c || COL_DE[o.tipo], id);
+  fila = fila.then(() => deleteDoc(ref)).catch(erro);
+}
+async function gravarLote(fn) {
+  lote = [];
+  try { fn(); } finally {
+    const itens = lote; lote = null;
+    for (let i = 0; i < itens.length; i += 400) {
+      const b = writeBatch(db);
+      itens.slice(i, i + 400).forEach(([ref, body]) => b.set(ref, body));
+      try { await b.commit(); } catch (e) { erro(); break; }
+    }
+  }
+}
+
+/* estoque */
+function mexerEstoque(matId, delta, motivo, ref) {
+  const m = D[matId]; if (!m || !delta) return;
+  gravar({ ...m, quantidade: +((Number(m.quantidade) || 0) + delta).toFixed(3) });
+  gravar({ id: nid('mov'), tipo: 'mov', materialId: matId, delta, motivo, ref: ref || '', data: hoje(), quando: Date.now() });
+}
+const baixo = m => { const q = Number(m.quantidade) || 0, min = Number(m.minimo) || 0; return q <= 0 || (min > 0 && q <= min); };
+const sugestao = m => { const q = Number(m.quantidade) || 0, ideal = Number(m.ideal) || 0, min = Number(m.minimo) || 0; return Math.max(1, Math.ceil((ideal > q ? ideal : min * 2) - q)); };
+function situacao(m) { if ((Number(m.quantidade) || 0) <= 0) return ['esg', 'Esgotado']; if (baixo(m)) return ['ped', 'Pedir ao fornecedor']; return ['ok', 'Em dia']; }
+function salvarAtd(novo, antigo) {
+  const ef = a => { const r = {}; if (a && a.baixa) (a.materiais || []).forEach(x => { r[x.materialId] = (r[x.materialId] || 0) + (Number(x.qtd) || 0); }); return r; };
+  const ant = ef(antigo), nov = ef(novo), proc = nomeDe(novo.procedimentoId), pac = nomeDe(novo.pacienteId);
+  new Set([...Object.keys(ant), ...Object.keys(nov)]).forEach(id => { const d = (ant[id] || 0) - (nov[id] || 0); if (d) mexerEstoque(id, d, (antigo ? 'Ajuste de atendimento' : 'Atendimento') + ' de ' + pac + ' (' + proc + ')', novo.id); });
+  gravar(novo);
+}
+
+/* lista de compras */
+const listaDoc = () => D.lista || { id: 'lista', tipo: 'lista', itens: {} };
+const itensLista = () => { const it = listaDoc().itens || {}; return Object.keys(it).filter(k => D[k]).map(k => ({ m: D[k], qtd: it[k] })).sort((a, b) => porNome(a.m, b.m)); };
+const setLista = itens => gravar({ ...listaDoc(), itens });
+function gruposLista() { const g = {}; itensLista().forEach(x => { const f = x.m.fornecedor || 'Sem fornecedor'; (g[f] = g[f] || []).push(x); }); return g; }
+const textoPedido = (f, xs) => `Pedido de materiais de ${cfg().nome} em ${fd(hoje())}\nFornecedor: ${f}\n\n` + xs.map(x => `${x.m.nome}: ${num(x.qtd)} ${x.m.unidade || ''}`.trim()).join('\n');
+
+/* follow up */
+function followups() { const atds = de('atd'); return atds.filter(a => a.retorno && a.retornoStatus !== 'feito' && D[a.pacienteId] && !atds.some(b => b !== a && b.pacienteId === a.pacienteId && b.procedimentoId === a.procedimentoId && b.data > a.data)).sort((a, b) => a.retorno.localeCompare(b.retorno)); }
+function linkWa(tel, msg) { let d = String(tel || '').replace(/\D/g, ''); if (d.length < 10) return ''; if (d.length <= 11) d = '55' + d; return 'https://wa.me/' + d + (msg ? '?text=' + encodeURIComponent(msg) : ''); }
+function idade(n) { const h = new Date(), d = new Date(n + 'T12:00:00'); let i = h.getFullYear() - d.getFullYear(); if (h.getMonth() < d.getMonth() || (h.getMonth() === d.getMonth() && h.getDate() < d.getDate())) i--; return i; }
+const quando = d => d < 0 ? (d === -1 ? 'há 1 dia' : 'há ' + (-d) + ' dias') : d === 0 ? 'hoje' : (d === 1 ? 'em 1 dia' : 'em ' + d + ' dias');
+
+const ICONE = d => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICONES = {
+  pacientes: ICONE('<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/>'),
+  procedimentos: ICONE('<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>'),
+  'follow-up': ICONE('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M12 13v3l2 1"/>'),
+  estoque: ICONE('<path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/>')
+};
+/* topo */
+const titulos = { pacientes: ['Pacientes', 'e o prontuário de cada um.'], procedimentos: ['Procedimentos', 'com preço e descrição.'], estoque: ['Estoque', 'de materiais.'], 'follow-up': ['Follow up', 'dos retornos.'] };
+function banner() { const m = { erro: 'Não foi possível acessar os dados agora. Confira a internet e recarregue a página.' }[estado]; return m ? `<p class="banner">${m}</p>` : ''; }
+function topo() {
+  const nb = de('mat').filter(baixo).length, nf = followups().filter(a => diasAte(a.retorno) <= 0 && a.retornoStatus !== 'contatado').length;
+  const tabs = [['pacientes', 'Pacientes', 0], ['procedimentos', 'Procedimentos', 0], ['follow-up', 'Follow up', nf], ['estoque', 'Estoque', nb]]; const [t, s] = titulos[view];
+  return `<div class="barra"><button class="marca" data-act="nome-clinica" title="Alterar o nome do consultório">${DENTE}<span>${esc(cfg().nome)}</span></button><button class="sair" data-act="sair">Sair</button></div><nav class="tabs">${tabs.map(([k, l, n]) => `<a href="#${k}" class="${k === view ? 'on' : ''}"${k === view ? ' aria-current="page"' : ''}>${ICONES[k]}<span>${l}</span>${n ? `<b>${n}</b>` : ''}</a>`).join('')}</nav><div class="hero"><h1>${t} <em>${s}</em></h1>${banner()}</div>`;
+}
+const vazio = (t, p, b) => `<div class="card vazio"><h2>${t}</h2><p class="mut">${p}</p><div class="row">${b}</div></div>`;
+const chipsMat = ms => (ms || []).length ? `<p class="chips">${ms.map(m => `<span>${esc(nomeDe(m.materialId))} ${num(m.qtd)}</span>`).join('')}</p>` : '';
+
+/* pacientes */
+function ultimo(pid) { return de('atd').filter(x => x.pacienteId === pid).sort((x, y) => y.data.localeCompare(x.data))[0]; }
+function listaPac() {
+  const q = busca.trim().toLowerCase(); const ps = de('pac').filter(p => !q || String(p.nome).toLowerCase().includes(q) || String(p.telefone || '').includes(q)).sort(porNome);
+  if (!ps.length) return '<p class="mut pad">Nenhum paciente encontrado.</p>';
+  return '<ul class="lista">' + ps.map(p => { const u = ultimo(p.id); return `<li><button data-act="pac-abrir" data-id="${esc(p.id)}" class="${p.id === pacSel ? 'on' : ''}"><strong>${esc(p.nome)}</strong><small>${u ? 'Última visita em ' + fd(u.data) : 'Sem atendimentos'}</small></button></li>`; }).join('') + '</ul>';
+}
+function vPac() {
+  if (!de('pac').length) return vazio('Nenhum paciente cadastrado ainda.', 'Cadastre o primeiro paciente ou carregue dados de exemplo para conhecer o sistema.', `<button class="pill" data-act="pac-novo">Novo paciente<i>+</i></button>${de('proc').length || de('mat').length ? '' : '<button class="ghost" data-act="exemplos">Carregar dados de exemplo</button>'}`);
+  const sel = pacSel && D[pacSel] ? D[pacSel] : null;
+  return `<div class="pac ${sel ? 'com-sel' : ''}"><aside class="card lp"><div class="lp-top"><input id="busca" type="search" placeholder="Buscar por nome ou telefone" value="${esc(busca)}" aria-label="Buscar paciente"><button class="pill sm" data-act="pac-novo" aria-label="Novo paciente">Novo<i>+</i></button></div><div id="lp">${listaPac()}</div></aside><section class="pront">${sel ? pront(sel) : '<div class="card"><p class="mut">Escolha um paciente na lista para abrir o prontuário.</p></div>'}</section></div>`;
+}
+function pront(p) {
+  const atds = de('atd').filter(a => a.pacienteId === p.id).sort((a, b) => b.data.localeCompare(a.data));
+  const total = atds.reduce((s, a) => s + (Number(a.valor) || 0), 0), prox = followups().find(a => a.pacienteId === p.id), wa = linkWa(p.telefone);
+  const info = [p.telefone && esc(p.telefone), p.nascimento && (fd(p.nascimento) + ' (' + idade(p.nascimento) + ' anos)'), p.email && esc(p.email)].filter(Boolean).join(' · ');
+  return `<button class="voltar" data-act="pac-voltar">Voltar para a lista</button>
+ <div class="card ficha"><div class="ficha-cab"><div><h2>${esc(p.nome)}</h2><p class="mut">${info || 'Sem dados de contato'}</p></div><div class="row"><button class="ghost sm" data-act="pac-editar" data-id="${esc(p.id)}">Editar dados</button>${wa ? `<a class="ghost sm" href="${wa}" target="_blank" rel="noopener">WhatsApp</a>` : ''}</div></div>
+ ${p.obs ? `<p class="obs"><span>Observações clínicas</span>${esc(p.obs)}</p>` : ''}
+ <div class="nums"><div><span>Atendimentos</span><b>${atds.length}</b></div><div><span>Total investido</span><b>${brl(total)}</b></div><div><span>Próximo retorno</span><b>${prox ? fd(prox.retorno) : 'Nenhum'}</b></div></div>
+ <button class="pill" data-act="atd-novo" data-id="${esc(p.id)}">Registrar atendimento<i>${SETA}</i></button></div>
+ <h3 class="sec">Histórico de atendimentos</h3>
+ ${atds.length ? '<ol class="tl">' + atds.map(a => `<li class="card"><div class="tl-data"><b>${fd(a.data).slice(0, 5)}</b><small>${esc(a.data.slice(0, 4))}</small></div><div class="tl-txt"><div class="tl-cab"><strong>${esc(nomeDe(a.procedimentoId))}</strong><span class="val">${brl(a.valor)}</span></div>${a.obs ? `<p>${esc(a.obs)}</p>` : ''}${chipsMat(a.materiais)}<p class="mut sm">${a.retorno ? 'Retorno previsto para ' + fd(a.retorno) : 'Sem retorno previsto'}${a.baixa ? '' : ' · sem baixa no estoque'}</p><div class="row"><button class="link" data-act="atd-editar" data-id="${esc(a.id)}">Editar</button><button class="link perigo" data-act="atd-excluir" data-id="${esc(a.id)}">Excluir</button></div></div></li>`).join('') + '</ol>' : '<p class="mut">Nenhum atendimento registrado ainda.</p>'}
+ <p><button class="link perigo" data-act="pac-excluir" data-id="${esc(p.id)}">Excluir paciente</button></p>`;
+}
+
+/* procedimentos */
+function vProc() {
+  const ps = de('proc').sort(porNome);
+  return `<div class="cab-sec card"><p class="mut" style="margin:0">${ps.length === 1 ? '1 procedimento cadastrado' : ps.length + ' procedimentos cadastrados'}</p><button class="pill" data-act="proc-novo">Novo procedimento<i>+</i></button></div>
+ ${ps.length ? '<div class="grade">' + ps.map(p => `<article class="card proc"><h3>${esc(p.nome)}</h3><p class="preco">${brl(p.preco)}</p>${p.descricao ? `<p>${esc(p.descricao)}</p>` : ''}<p class="mut sm">${Number(p.retornoDias) > 0 ? 'Retorno sugerido em ' + num(p.retornoDias) + ' dias' : 'Sem retorno automático'}</p>${chipsMat(p.materiais)}<div class="row"><button class="link" data-act="proc-editar" data-id="${esc(p.id)}">Editar</button><button class="link perigo" data-act="proc-excluir" data-id="${esc(p.id)}">Excluir</button></div></article>`).join('') + '</div>' : vazio('Nenhum procedimento cadastrado.', 'Cadastre cada procedimento com preço, descrição, materiais usados e prazo de retorno.', '')}`;
+}
+
+/* estoque */
+function vEst() {
+  const ms = de('mat').sort(porNome), bx = ms.filter(baixo), esg = ms.filter(m => (Number(m.quantidade) || 0) <= 0), vis = filtroEst === 'pedir' ? bx : ms;
+  const nomes = bx.map(m => esc(m.nome)); const lst = nomes.length > 1 ? nomes.slice(0, -1).join(', ') + ' e ' + nomes[nomes.length - 1] : nomes[0];
+  return `${bx.length ? `<div class="alerta"><div><strong>${bx.length === 1 ? '1 material chegou' : bx.length + ' materiais chegaram'} ao ponto de pedido.</strong><p>Entre em contato com o fornecedor para repor ${lst}.</p></div><button class="pill" data-act="sugerir-todos">Montar lista de compras<i>${SETA}</i></button></div>` : ''}
+ <div class="nums nums3"><div class="card"><span>Materiais</span><b>${ms.length}</b></div><div class="card"><span>Para pedir</span><b>${bx.length}</b></div><div class="card"><span>Esgotados</span><b>${esg.length}</b></div></div>
+ <div class="cab-sec"><div class="seg"><button class="${filtroEst === 'todos' ? 'on' : ''}" data-act="fe" data-v="todos">Todos</button><button class="${filtroEst === 'pedir' ? 'on' : ''}" data-act="fe" data-v="pedir">Para pedir</button></div><button class="pill" data-act="mat-novo">Novo material<i>+</i></button></div>
+ ${vis.length ? `<div class="card tab"><table class="stack"><thead><tr><th>Material</th><th class="n">Em estoque</th><th class="n">Ponto de pedido</th><th>Fornecedor</th><th>Situação</th><th></th></tr></thead><tbody>${vis.map(m => { const [c, l] = situacao(m), u = esc(m.unidade || ''); return `<tr><td><strong>${esc(m.nome)}</strong></td><td class="n">${num(m.quantidade)} ${u}</td><td class="n">${Number(m.minimo) > 0 ? num(m.minimo) + ' ' + u : 'Não definido'}</td><td>${esc(m.fornecedor || 'Não informado')}</td><td><span class="st ${c}">${l}</span></td><td class="acts"><button class="link" data-act="mat-ajustar" data-id="${esc(m.id)}">Ajustar</button><button class="link" data-act="mat-editar" data-id="${esc(m.id)}">Editar</button></td></tr>`; }).join('')}</tbody></table></div>` : `<p class="mut">${filtroEst === 'pedir' ? 'Nenhum material abaixo do ponto de pedido.' : 'Nenhum material cadastrado ainda.'}</p>`}
+ ${vCompras(bx)}${vMov()}`;
+}
+function vCompras(bx) {
+  const it = listaDoc().itens || {}, fora = bx.filter(m => !(m.id in it)), g = gruposLista(), tem = Object.keys(g).length;
+  return `<section id="compras"><h3 class="sec">Lista de compras</h3>
+ ${fora.length ? `<div class="card sug"><strong>Acabando e ainda fora da lista</strong><ul>${fora.map(m => `<li><span>${esc(m.nome)} <small class="mut">restam ${num(m.quantidade)} ${esc(m.unidade || '')}</small></span><button class="link" data-act="lista-add" data-id="${esc(m.id)}">Adicionar ${num(sugestao(m))}</button></li>`).join('')}</ul>${fora.length > 1 ? '<button class="ghost sm" data-act="sugerir-todos">Adicionar todos</button>' : ''}</div>` : ''}
+ ${tem ? Object.entries(g).map(([f, xs]) => { const tel = (xs.find(x => x.m.telFornecedor) || { m: {} }).m.telFornecedor, wa = linkWa(tel, textoPedido(f, xs)); return `<div class="card grupo"><div class="ficha-cab"><h4>${esc(f)}</h4><div class="row">${wa ? `<a class="ghost sm" href="${wa}" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>` : ''}<button class="ghost sm" data-act="copiar" data-f="${esc(f)}">Copiar pedido</button><button class="ghost sm" data-act="recebido" data-f="${esc(f)}">Recebi este pedido</button></div></div><ul class="itens">${xs.map(x => `<li><span>${esc(x.m.nome)} <small class="mut">tem ${num(x.m.quantidade)}</small></span><label class="q"><input type="number" inputmode="decimal" min="0" step="any" value="${esc(x.qtd)}" data-lq="${esc(x.m.id)}" aria-label="Quantidade a pedir de ${esc(x.m.nome)}">${esc(x.m.unidade || '')}</label><button class="link perigo" data-act="lista-rem" data-id="${esc(x.m.id)}">Tirar</button></li>`).join('')}</ul></div>`; }).join('') + '<div class="row"><button class="link" data-act="lista-outro">Adicionar outro material</button><button class="link perigo" data-act="lista-limpar">Limpar lista</button></div>'
+      : `<p class="mut">A lista está vazia.${bx.length ? '' : ' Quando um material chegar ao ponto de pedido, ele aparece aqui como sugestão.'}</p>${de('mat').length ? '<button class="link" data-act="lista-outro">Adicionar material à lista</button>' : ''}`}</section>`;
+}
+function vMov() {
+  const mv = de('mov').sort((a, b) => (b.quando || 0) - (a.quando || 0)).slice(0, 15); if (!mv.length) return '';
+  return `<h3 class="sec">Últimas movimentações</h3><div class="card tab"><table class="stack"><thead><tr><th>Data</th><th>Material</th><th class="n">Quantidade</th><th>Motivo</th></tr></thead><tbody>${mv.map(m => `<tr><td>${fd(m.data)}</td><td>${esc(nomeDe(m.materialId))}</td><td class="n">${m.delta > 0 ? '+' : ''}${num(m.delta)}</td><td>${esc(m.motivo || '')}</td></tr>`).join('')}</tbody></table></div>`;
+}
+
+/* follow up */
+function vFol() {
+  const fs = followups(), agora = fs.filter(a => diasAte(a.retorno) <= 0), sem = fs.filter(a => { const d = diasAte(a.retorno); return d > 0 && d <= 7; }), mes = fs.filter(a => { const d = diasAte(a.retorno); return d > 0 && d <= 30; });
+  const vis = filtroFol === 'agora' ? agora : filtroFol === 'mes' ? mes : fs;
+  return `<div class="nums nums3"><div class="card"><span>Para contatar agora</span><b>${agora.length}</b></div><div class="card"><span>Próximos 7 dias</span><b>${sem.length}</b></div><div class="card"><span>Próximos 30 dias</span><b>${mes.length}</b></div></div>
+ <div class="cab-sec"><div class="seg"><button class="${filtroFol === 'agora' ? 'on' : ''}" data-act="ff" data-v="agora">Para contatar agora</button><button class="${filtroFol === 'mes' ? 'on' : ''}" data-act="ff" data-v="mes">Próximos 30 dias</button><button class="${filtroFol === 'todos' ? 'on' : ''}" data-act="ff" data-v="todos">Todos</button></div></div>
+ ${vis.length ? '<ul class="tl">' + vis.map(a => {
+    const p = D[a.pacienteId], d = diasAte(a.retorno), proc = nomeDe(a.procedimentoId), pn = String(p.nome).split(' ')[0];
+    const wa = linkWa(p.telefone, `Olá, ${pn}! Aqui é do ${cfg().nome}. Já está na hora do retorno de ${proc.toLowerCase()}. Vamos agendar um horário?`);
+    return `<li class="card fu ${d < 0 ? 'atr' : ''}"><div class="fu-data"><b>${fd(a.retorno).slice(0, 5)}</b><small>${quando(d)}</small></div><div class="fu-txt"><button class="nomep" data-act="pac-ir" data-id="${esc(p.id)}">${esc(p.nome)}</button><p>${esc(proc)} · último atendimento em ${fd(a.data)}</p>${a.retornoStatus === 'contatado' ? `<p><span class="st ok">Contato feito em ${fd(a.contatoEm)}</span></p>` : ''}<div class="row">${wa ? `<a class="ghost sm" href="${wa}" target="_blank" rel="noopener">Chamar no WhatsApp</a>` : '<span class="mut sm">Sem telefone cadastrado</span>'}<button class="link" data-act="fu-contato" data-id="${esc(a.id)}">Contato feito</button><button class="link" data-act="fu-adiar" data-id="${esc(a.id)}">Adiar 30 dias</button><button class="link perigo" data-act="fu-encerrar" data-id="${esc(a.id)}">Encerrar</button></div></div></li>`;
+  }).join('') + '</ul>'
+      : `<div class="card"><p class="mut">${filtroFol === 'agora' ? 'Nenhum paciente para contatar hoje.' : 'Nenhum retorno neste período.'} Os retornos aparecem aqui conforme a data definida em cada atendimento.</p></div>`}`;
+}
+
+/* desenho */
+function render() {
+  if (!uid) { $('#topo').innerHTML = ''; $('#app').innerHTML = ''; return; }
+  const a = document.activeElement, aid = a && a.id, ss = a && a.selectionStart;
+  $('#topo').innerHTML = topo();
+  $('#app').innerHTML = estado === 'carregando' ? '<p class="card">Carregando os dados do consultório.</p>' : ({ pacientes: vPac, procedimentos: vProc, estoque: vEst, 'follow-up': vFol })[view]();
+  if (aid && !$('#modal').contains(a)) { const e = document.getElementById(aid); if (e && e !== a) { e.focus(); try { e.setSelectionRange(ss, ss); } catch (_) { } } }
+}
+function rota() { const h = location.hash.slice(1); if (titulos[h] && h !== view) { view = h; scrollTo(0, 0); } render(); }
+let tt; function toast(t) { const e = $('#toast'); e.textContent = t; e.hidden = false; clearTimeout(tt); tt = setTimeout(() => { e.hidden = true; }, 3200); }
+function abrir(html) { const m = $('#modal'); m.innerHTML = `<div class="sheet" role="dialog" aria-modal="true">${html}</div>`; m.hidden = false; const f = m.querySelector('input:not([type=checkbox]),select,textarea'); if (f && innerWidth > 600) f.focus(); }
+function fechar() { $('#modal').hidden = true; $('#modal').innerHTML = ''; tmp = null; }
+function confirmar(msg, fn) { aoConfirmar = fn; abrir(`<h2>Confirmar</h2><p>${esc(msg)}</p><div class="acoes"><button class="ghost" data-act="fechar">Cancelar</button><button class="pill" data-act="sim">Confirmar<i>${SETA}</i></button></div>`); }
+const botoes = t => `<div class="acoes"><button type="button" class="ghost" data-act="fechar">Cancelar</button><button class="pill">${t || 'Salvar'}<i>${SETA}</i></button></div>`;
+const opMats = sel => de('mat').sort(porNome).map(m => `<option value="${esc(m.id)}" ${m.id === sel ? 'selected' : ''}>${esc(m.nome)}${m.unidade ? ' (' + esc(m.unidade) + ')' : ''}</option>`).join('');
+function desenhaMats() {
+  const c = $('#mats'); if (!c) return;
+  c.innerHTML = tmp.materiais.length ? tmp.materiais.map((x, i) => `<div class="mrow"><select data-mi="${i}" data-mf="materialId" aria-label="Material">${opMats(x.materialId)}</select><input type="number" inputmode="decimal" step="any" min="0" value="${esc(x.qtd)}" data-mi="${i}" data-mf="qtd" aria-label="Quantidade"><button type="button" class="link perigo" data-act="mat-rem" data-i="${i}">Tirar</button></div>`).join('') : '<p class="mut sm">Nenhum material nesta lista.</p>';
+}
+
+/* janelas de cadastro */
+function modalPac(id) {
+  const p = id ? D[id] : {};
+  abrir(`<form data-form="pac" data-id="${esc(id || '')}"><h2>${id ? 'Editar paciente' : 'Novo paciente'}</h2><label>Nome completo<input name="nome" required maxlength="150" autocomplete="off" value="${esc(p.nome)}"></label><div class="duo"><label>Telefone com DDD<input name="telefone" inputmode="tel" maxlength="30" value="${esc(p.telefone)}"></label><label>Data de nascimento<input type="date" name="nascimento" value="${esc(p.nascimento)}"></label></div><label>E-mail<input type="email" name="email" inputmode="email" maxlength="150" value="${esc(p.email)}"></label><label>Observações clínicas (alergias, medicamentos, cuidados)<textarea name="obs" rows="3" maxlength="3000">${esc(p.obs)}</textarea></label>${botoes()}</form>`);
+}
+function modalAtd(pacId, atdId) {
+  const a = atdId ? D[atdId] : null, procs = de('proc').sort(porNome);
+  if (!procs.length) { abrir(`<h2>Cadastre um procedimento</h2><p>Para registrar um atendimento, cadastre antes os procedimentos na aba Procedimentos.</p><div class="acoes"><button class="ghost" data-act="fechar">Fechar</button><a class="pill" href="#procedimentos" data-act="fechar">Ir para procedimentos<i>${SETA}</i></a></div>`); return; }
+  const p0 = a ? D[a.procedimentoId] || procs[0] : procs[0];
+  tmp = { materiais: (a ? a.materiais || [] : p0.materiais || []).map(x => ({ ...x })) };
+  abrir(`<form data-form="atd" data-pac="${esc(pacId)}" data-id="${esc(atdId || '')}"><h2>${a ? 'Editar atendimento' : 'Registrar atendimento'}</h2><p class="mut">${esc(nomeDe(pacId))}</p>
+ <div class="duo"><label>Data<input type="date" name="data" required value="${esc(a ? a.data : hoje())}"></label><label>Procedimento<select name="procedimentoId" required data-ch="proc-atd">${procs.map(p => `<option value="${esc(p.id)}" ${p.id === p0.id ? 'selected' : ''}>${esc(p.nome)}</option>`).join('')}</select></label></div>
+ <div class="duo"><label>Valor cobrado (R$)<input name="valor" inputmode="decimal" value="${esc(a ? num(a.valor) : num(p0.preco))}"></label><label>Data do retorno (follow up)<input type="date" name="retorno" value="${esc(a ? a.retorno || '' : (Number(p0.retornoDias) > 0 ? somaDias(hoje(), p0.retornoDias) : ''))}"></label></div>
+ <label>Anotações do atendimento<textarea name="obs" rows="3" maxlength="3000">${esc(a ? a.obs : '')}</textarea></label>
+ <fieldset><legend>Materiais usados (pode alterar)</legend><div id="mats"></div>${de('mat').length ? '<button type="button" class="link" data-act="mat-add">Adicionar material</button>' : '<p class="mut sm">Cadastre materiais na aba Estoque para controlar o uso.</p>'}<label class="check"><input type="checkbox" name="baixa" ${!a || a.baixa ? 'checked' : ''}> Dar baixa destes materiais no estoque</label></fieldset>${botoes()}</form>`);
+  desenhaMats();
+}
+function modalProc(id) {
+  const p = id ? D[id] : {}; tmp = { materiais: (p.materiais || []).map(x => ({ ...x })) };
+  abrir(`<form data-form="proc" data-id="${esc(id || '')}"><h2>${id ? 'Editar procedimento' : 'Novo procedimento'}</h2><label>Nome<input name="nome" required maxlength="150" value="${esc(p.nome)}"></label><div class="duo"><label>Preço (R$)<input name="preco" inputmode="decimal" value="${esc(id ? num(p.preco) : '')}"></label><label>Retorno sugerido em dias<input type="number" inputmode="numeric" min="0" max="3650" name="retornoDias" value="${esc(p.retornoDias)}" placeholder="Exemplo: 180"></label></div><label>Descrição<textarea name="descricao" rows="3" maxlength="2000">${esc(p.descricao)}</textarea></label><fieldset><legend>Materiais usados em cada procedimento</legend><div id="mats"></div>${de('mat').length ? '<button type="button" class="link" data-act="mat-add">Adicionar material</button>' : '<p class="mut sm">Cadastre materiais na aba Estoque para ligar aos procedimentos.</p>'}</fieldset>${botoes()}</form>`);
+  desenhaMats();
+}
+function modalMat(id) {
+  const m = id ? D[id] : {};
+  abrir(`<form data-form="mat" data-id="${esc(id || '')}"><h2>${id ? 'Editar material' : 'Novo material'}</h2><label>Nome do material<input name="nome" required maxlength="150" value="${esc(m.nome)}"></label><div class="duo"><label>Unidade (caixa, tubete, unidade)<input name="unidade" maxlength="30" value="${esc(m.unidade)}"></label><label>Quantidade em estoque<input type="number" inputmode="decimal" step="any" name="quantidade" value="${esc(m.quantidade ?? '')}"></label></div><div class="duo"><label>Ponto de pedido (avisar com)<input type="number" inputmode="decimal" step="any" min="0" name="minimo" value="${esc(m.minimo ?? '')}"></label><label>Estoque ideal depois da compra<input type="number" inputmode="decimal" step="any" min="0" name="ideal" value="${esc(m.ideal ?? '')}"></label></div><div class="duo"><label>Fornecedor<input name="fornecedor" maxlength="150" value="${esc(m.fornecedor)}" list="forns"></label><label>WhatsApp do fornecedor<input name="telFornecedor" inputmode="tel" maxlength="30" value="${esc(m.telFornecedor)}"></label></div><datalist id="forns">${[...new Set(de('mat').map(x => x.fornecedor).filter(Boolean))].map(f => `<option value="${esc(f)}">`).join('')}</datalist>${id ? `<p><button type="button" class="link perigo" data-act="mat-excluir" data-id="${esc(id)}">Excluir material</button></p>` : ''}${botoes()}</form>`);
+}
+function modalAjuste(id) {
+  const m = D[id];
+  abrir(`<form data-form="ajuste" data-id="${esc(id)}"><h2>Ajustar estoque</h2><p class="mut">${esc(m.nome)}: ${num(m.quantidade)} ${esc(m.unidade || '')} hoje</p><label>Tipo de ajuste<select name="tipo"><option value="entrada">Entrada (chegou material)</option><option value="saida">Saída (uso, perda ou vencimento)</option><option value="definir">Corrigir para a quantidade contada</option></select></label><label>Quantidade<input type="number" inputmode="decimal" step="any" min="0" name="qtd" required></label><label>Motivo<input name="motivo" maxlength="300" placeholder="Exemplo: compra, contagem, material vencido"></label>${botoes()}</form>`);
+}
+
+/* exemplos */
+async function exemplos() {
+  await gravarLote(() => {
+    const M = (n, u, q, mi, id, f) => { const o = { id: nid('mat'), tipo: 'mat', nome: n, unidade: u, quantidade: q, minimo: mi, ideal: id, fornecedor: f, telFornecedor: f === fa ? '(21) 90000-1001' : '(21) 90000-1002' }; gravar(o); return o.id; };
+    const fa = 'Dental Rio Distribuidora', fb2 = 'Odonto Suprimentos';
+    const luva = M('Luva de procedimento', 'par', 180, 100, 400, fa), masc = M('Máscara descartável', 'unidade', 90, 50, 200, fa), anest = M('Anestésico lidocaína', 'tubete', 18, 20, 60, fb2), resina = M('Resina composta A2', 'seringa', 3, 2, 6, fb2), pasta = M('Pasta profilática', 'pote', 1, 1, 3, fb2), fluor = M('Flúor gel', 'frasco', 2, 1, 4, fb2), sug = M('Sugador descartável', 'unidade', 120, 50, 300, fa), fio = M('Fio de sutura', 'unidade', 0, 5, 20, fb2);
+    const P = (n, pr, d, r, ms) => { const o = { id: nid('proc'), tipo: 'proc', nome: n, preco: pr, descricao: d, retornoDias: r, materiais: ms.map(([materialId, qtd]) => ({ materialId, qtd })) }; gravar(o); return o.id; };
+    const limp = P('Limpeza e profilaxia', 250, 'Remoção de placa e tártaro, polimento e orientação de higiene.', 180, [[luva, 1], [masc, 1], [sug, 2], [pasta, 0.05]]);
+    const rest = P('Restauração em resina', 350, 'Restauração estética de um dente com resina composta.', 365, [[luva, 1], [masc, 1], [anest, 1], [resina, 0.2], [sug, 1]]);
+    const clar = P('Clareamento em consultório', 1200, 'Clareamento dental em 2 sessões com gel de alta concentração.', 365, [[luva, 2], [masc, 2]]);
+    const flu = P('Aplicação de flúor', 120, 'Aplicação tópica de flúor para prevenção de cáries.', 180, [[fluor, 0.05], [luva, 1]]);
+    P('Extração simples', 400, 'Extração de dente sem necessidade de cirurgia complexa.', 7, [[anest, 2], [fio, 1], [luva, 2]]);
+    let __tel = 0; const Pa = (n, b, o) => { const x = { id: nid('pac'), tipo: 'pac', nome: n, telefone: '(21) 90000-000' + (++__tel), nascimento: b, email: '', obs: o, criadoEm: Date.now() }; gravar(x); return x.id; };
+    const ma = Pa('Mariana Alves', '1988-04-12', 'Paciente de exemplo. Alergia a dipirona.'), ri = Pa('Ricardo Souza', '1975-09-30', 'Paciente de exemplo.'), he = Pa('Helena Duarte', '1995-01-22', 'Paciente de exemplo. Sensibilidade nos incisivos.');
+    const A = (p, pr, dias, v, o) => { const d = somaDias(hoje(), -dias), proc = D[pr]; gravar({ id: nid('atd'), tipo: 'atd', pacienteId: p, procedimentoId: pr, data: d, valor: v, obs: o, materiais: proc.materiais, baixa: false, retorno: somaDias(d, proc.retornoDias), retornoStatus: 'pendente' }); };
+    A(ma, limp, 190, 250, 'Tártaro na região inferior.'); A(ri, limp, 175, 250, ''); A(ri, rest, 20, 350, 'Restauração no dente 36.'); A(he, clar, 40, 1200, '2 sessões concluídas.'); A(he, flu, 40, 120, '');
+    const lu = Pa('Lucas Fernandes', '2001-07-03', 'Paciente de exemplo. Usa aparelho ortodôntico.'), ca = Pa('Camila Rocha', '1983-11-15', 'Paciente de exemplo. Hipertensa, confirmar medicação antes de anestesia.');
+    A(lu, limp, 182, 250, 'Placa ao redor dos braquetes.'); A(lu, flu, 182, 120, ''); A(ca, rest, 5, 350, 'Restauração no dente 14.'); A(ca, limp, 160, 250, '');
+
+    gravar({ ...cfg(), nome: 'Consultório Sorriso' });
+  });
+  toast('Dados de exemplo carregados.'); render();
+}
+
+/* ações */
+const A = {
+  'nome-clinica'() { abrir(`<form data-form="nome"><h2>Nome do consultório</h2><label>Nome que aparece no topo e nas mensagens<input name="nome" required maxlength="150" value="${esc(cfg().nome)}"></label>${botoes()}</form>`); },
+  fechar() { fechar(); },
+  sim() { const f = aoConfirmar; aoConfirmar = null; fechar(); if (f) f(); render(); },
+  sair() { sair(); },
+  exemplos() { exemplos(); },
+  'pac-novo'() { modalPac(); }, 'pac-editar'(b, id) { modalPac(id); },
+  'pac-abrir'(b, id) { pacSel = id; render(); if (innerWidth < 760) scrollTo(0, 0); },
+  'pac-voltar'() { pacSel = null; render(); },
+  'pac-ir'(b, id) { pacSel = id; if (location.hash === '#pacientes') rota(); else location.hash = 'pacientes'; scrollTo(0, 0); },
+  'pac-excluir'(b, id) { confirmar(`Excluir ${nomeDe(id)} e todo o histórico de atendimentos?`, () => { de('atd').filter(a => a.pacienteId === id).forEach(a => remover(a.id)); remover(id); pacSel = null; }); },
+  'atd-novo'(b, id) { modalAtd(id); }, 'atd-editar'(b, id) { modalAtd(D[id].pacienteId, id); },
+  'atd-excluir'(b, id) { confirmar('Excluir este atendimento? Os materiais que tiveram baixa voltam para o estoque.', () => { const a = D[id]; if (a.baixa) (a.materiais || []).forEach(m => mexerEstoque(m.materialId, Number(m.qtd) || 0, 'Atendimento excluído de ' + nomeDe(a.pacienteId), id)); remover(id); }); },
+  'proc-novo'() { modalProc(); }, 'proc-editar'(b, id) { modalProc(id); },
+  'proc-excluir'(b, id) { confirmar(`Excluir o procedimento ${nomeDe(id)}? Os atendimentos já registrados continuam no histórico.`, () => remover(id)); },
+  'mat-novo'() { modalMat(); }, 'mat-editar'(b, id) { modalMat(id); }, 'mat-ajustar'(b, id) { modalAjuste(id); },
+  'mat-excluir'(b, id) { confirmar(`Excluir o material ${nomeDe(id)} do estoque?`, () => { const it = { ...listaDoc().itens }; if (id in it) { delete it[id]; setLista(it); } remover(id); }); },
+  'mat-add'() { const m = de('mat').sort(porNome)[0]; if (m) { tmp.materiais.push({ materialId: m.id, qtd: 1 }); desenhaMats(); } },
+  'mat-rem'(b) { tmp.materiais.splice(+b.dataset.i, 1); desenhaMats(); },
+  fe(b) { filtroEst = b.dataset.v; render(); }, ff(b) { filtroFol = b.dataset.v; render(); },
+  'lista-add'(b, id) { setLista({ ...listaDoc().itens, [id]: sugestao(D[id]) }); render(); },
+  'sugerir-todos'() { const it = { ...listaDoc().itens }; de('mat').filter(baixo).forEach(m => { if (!(m.id in it)) it[m.id] = sugestao(m); }); setLista(it); render(); const c = $('#compras'); if (c) c.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); },
+  'lista-rem'(b, id) { const it = { ...listaDoc().itens }; delete it[id]; setLista(it); render(); },
+  'lista-limpar'() { confirmar('Limpar toda a lista de compras?', () => setLista({})); },
+  'lista-outro'() { abrir(`<form data-form="outro"><h2>Adicionar à lista</h2><label>Material<select name="mat">${opMats()}</select></label><label>Quantidade a pedir<input type="number" inputmode="decimal" step="any" min="0" name="qtd" required value="1"></label>${botoes('Adicionar')}</form>`); },
+  copiar(b) {
+    const f = b.dataset.f, t = textoPedido(f, gruposLista()[f] || []);
+    const ver = () => abrir(`<h2>Pedido para ${esc(f)}</h2><p class="mut">Selecione o texto e copie.</p><textarea rows="10" readonly>${esc(t)}</textarea><div class="acoes"><button class="ghost" data-act="fechar">Fechar</button></div>`);
+    try { navigator.clipboard.writeText(t).then(() => toast('Pedido copiado.'), ver); } catch (_) { ver(); }
+  },
+  recebido(b) { const f = b.dataset.f, xs = gruposLista()[f] || []; confirmar(`Somar ao estoque os ${xs.length} itens do pedido de ${f}?`, () => { const it = { ...listaDoc().itens }; xs.forEach(x => { mexerEstoque(x.m.id, Number(x.qtd) || 0, 'Pedido recebido de ' + f); delete it[x.m.id]; }); setLista(it); toast('Estoque atualizado.'); }); },
+  'fu-contato'(b, id) { gravar({ ...D[id], retornoStatus: 'contatado', contatoEm: hoje() }); render(); },
+  'fu-adiar'(b, id) { gravar({ ...D[id], retorno: somaDias(D[id].retorno, 30), retornoStatus: 'pendente' }); render(); },
+  'fu-encerrar'(b, id) { confirmar('Encerrar este follow up? Ele sai da lista de retornos.', () => gravar({ ...D[id], retornoStatus: 'feito' })); }
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b || !A[b.dataset.act]) return;
+  if (b.tagName === 'A' && b.dataset.act === 'fechar') { fechar(); return; }
+  e.preventDefault(); A[b.dataset.act](b, b.dataset.id, e);
+});
+$('#modal').addEventListener('mousedown', e => { if (e.target.id === 'modal') fechar(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#modal').hidden) fechar(); });
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.id === 'busca') { busca = t.value; $('#lp').innerHTML = listaPac(); }
+  if (t.dataset.mi !== undefined && tmp) tmp.materiais[+t.dataset.mi][t.dataset.mf] = t.dataset.mf === 'qtd' ? pnum(t.value) : t.value;
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.ch === 'proc-atd' && tmp) { const p = D[t.value], f = t.form; if (!p) return; f.valor.value = num(p.preco); f.retorno.value = Number(p.retornoDias) > 0 ? somaDias(f.data.value || hoje(), p.retornoDias) : ''; tmp.materiais = (p.materiais || []).map(x => ({ ...x })); desenhaMats(); }
+  if (t.dataset.lq) { setLista({ ...listaDoc().itens, [t.dataset.lq]: pnum(t.value) }); render(); }
+});
+$('#modal').addEventListener('submit', e => {
+  const f = e.target, k = f.dataset.form; if (!k) return; e.preventDefault();
+  const v = Object.fromEntries(new FormData(f)); const id = f.dataset.id;
+  if (k === 'nome') gravar({ ...cfg(), nome: v.nome.trim() });
+  if (k === 'pac') { const o = { ...(id ? D[id] : { criadoEm: Date.now() }), id: id || nid('pac'), tipo: 'pac', nome: v.nome.trim(), telefone: v.telefone.trim(), nascimento: v.nascimento, email: v.email.trim(), obs: v.obs.trim() }; gravar(o); pacSel = o.id; if (!id) busca = ''; }
+  if (k === 'atd') {
+    const ant = id ? D[id] : null, mats = tmp.materiais.filter(x => D[x.materialId] && Number(x.qtd) > 0), mudouRet = !ant || ant.retorno !== v.retorno;
+    salvarAtd({ ...(ant || {}), id: id || nid('atd'), tipo: 'atd', pacienteId: f.dataset.pac, procedimentoId: v.procedimentoId, data: v.data, valor: pnum(v.valor), obs: v.obs.trim(), materiais: mats, baixa: !!v.baixa, retorno: v.retorno || '', retornoStatus: mudouRet ? 'pendente' : (ant.retornoStatus || 'pendente') }, ant);
+    toast('Atendimento salvo.');
+  }
+  if (k === 'proc') gravar({ ...(id ? D[id] : {}), id: id || nid('proc'), tipo: 'proc', nome: v.nome.trim(), preco: pnum(v.preco), retornoDias: Number(v.retornoDias) || 0, descricao: v.descricao.trim(), materiais: tmp.materiais.filter(x => D[x.materialId] && Number(x.qtd) > 0) });
+  if (k === 'mat') {
+    const ant = id ? D[id] : null, q = pnum(v.quantidade);
+    const o = { ...(ant || {}), id: id || nid('mat'), tipo: 'mat', nome: v.nome.trim(), unidade: v.unidade.trim(), quantidade: ant ? Number(ant.quantidade) || 0 : q, minimo: pnum(v.minimo), ideal: pnum(v.ideal), fornecedor: v.fornecedor.trim(), telFornecedor: v.telFornecedor.trim() };
+    gravar(o);
+    if (ant && q !== (Number(ant.quantidade) || 0)) mexerEstoque(o.id, q - (Number(ant.quantidade) || 0), 'Correção no cadastro');
+    else if (!ant && q) gravar({ id: nid('mov'), tipo: 'mov', materialId: o.id, delta: q, motivo: 'Estoque inicial', ref: '', data: hoje(), quando: Date.now() });
+  }
+  if (k === 'ajuste') { const m = D[id], q = pnum(v.qtd), atual = Number(m.quantidade) || 0, d = v.tipo === 'entrada' ? q : v.tipo === 'saida' ? -q : q - atual; mexerEstoque(id, d, v.motivo.trim() || ({ entrada: 'Entrada manual', saida: 'Saída manual', definir: 'Correção por contagem' })[v.tipo]); toast('Estoque ajustado.'); }
+  if (k === 'outro') setLista({ ...listaDoc().itens, [v.mat]: pnum(v.qtd) });
+  fechar(); render();
+});
+addEventListener('hashchange', rota);
+
+/* dados da conta */
+function iniciarDados() {
+  estado = 'carregando'; carregadas = new Set(); D = {};
+  for (const [tipo, colec] of COLECOES) {
+    unsubs.push(onSnapshot(collection(db, 'usuarios', uid, colec), s => {
+      for (const k of Object.keys(D)) if (D[k]._c === colec) delete D[k];
+      s.forEach(d => { const o = { ...d.data(), id: d.id, _c: colec }; o.tipo = colec === 'config' ? (d.id === 'lista' ? 'lista' : 'cfg') : tipo; D[d.id] = o; });
+      carregadas.add(colec); if (carregadas.size === COLECOES.length && estado === 'carregando') estado = 'ok';
+      render();
+    }, () => { estado = 'erro'; render(); }));
+  }
+}
+function limparTudo() {
+  unsubs.forEach(f => { try { f(); } catch (_) { } }); unsubs = [];
+  D = {}; uid = null; pacSel = null; busca = ''; tmp = null; aoConfirmar = null; fila = Promise.resolve(); estado = 'carregando';
+  fechar(); render();
+}
+async function sair() { limparTudo(); try { await signOut(auth); } catch (_) { } }
+
+/* login */
+let modo = 'entrar';
+function modoLogin(m) {
+  modo = m;
+  $('#login-titulo').textContent = { entrar: 'Entrar', criar: 'Criar conta', esqueci: 'Esqueci a senha' }[m];
+  $('#login-botao-txt').textContent = { entrar: 'Entrar', criar: 'Criar conta', esqueci: 'Enviar link' }[m];
+  $('#campo-senha').hidden = m === 'esqueci'; $('#campo-manter').hidden = m === 'esqueci';
+  $('#login-senha').autocomplete = m === 'criar' ? 'new-password' : 'current-password';
+  $('#ir-criar').hidden = m !== 'entrar'; $('#ir-esqueci').hidden = m !== 'entrar'; $('#ir-entrar').hidden = m === 'entrar';
+  msg('');
+}
+function msg(t, ruim) { const e = $('#login-msg'); e.textContent = t; e.className = 'msg' + (ruim ? ' erro' : ''); }
+$('#ir-criar').addEventListener('click', () => modoLogin('criar'));
+$('#ir-esqueci').addEventListener('click', () => modoLogin('esqueci'));
+$('#ir-entrar').addEventListener('click', () => modoLogin('entrar'));
+$('#form-login').addEventListener('submit', async e => {
+  e.preventDefault();
+  const email = $('#login-email').value.trim(), senha = $('#login-senha').value, bt = $('#login-botao');
+  if (!email) { msg('Escreva o seu e-mail.', true); return; }
+  if (modo !== 'esqueci' && !senha) { msg('Escreva a senha.', true); return; }
+  if (modo === 'criar' && senha.length < 8) { msg('A senha precisa ter pelo menos 8 caracteres.', true); return; }
+  bt.disabled = true; msg('Aguarde.');
+  try {
+    if (modo === 'esqueci') {
+      try { await sendPasswordResetEmail(auth, email); } catch (_) { }
+      msg('Se este e-mail tiver conta, você vai receber um link para criar uma nova senha.');
+    } else {
+      await setPersistence(auth, $('#login-manter').checked ? browserLocalPersistence : browserSessionPersistence);
+      if (modo === 'criar') await createUserWithEmailAndPassword(auth, email, senha);
+      else await signInWithEmailAndPassword(auth, email, senha);
+      $('#login-senha').value = ''; msg('');
+    }
+  } catch (err) {
+    msg(modo === 'criar' ? 'Não foi possível criar a conta. Confira os dados ou tente entrar.' : 'E-mail ou senha incorretos.', true);
+  } finally { bt.disabled = false; }
+});
+
+onAuthStateChanged(auth, u => {
+  $('#inicio').hidden = true;
+  if (u) {
+    if (uid === u.uid) return;
+    limparTudo(); uid = u.uid;
+    $('#login').hidden = true; $('#sistema').hidden = false;
+    const h = location.hash.slice(1); if (titulos[h]) view = h;
+    iniciarDados(); render(); setTimeout(() => { if (!de('pac').length) exemplos(); }, 20);
+  } else {
+    limparTudo();
+    $('#sistema').hidden = true; $('#login').hidden = false; modoLogin('entrar');
+  }
+});
+
+/* ===== recursos só da demonstração ===== */
+document.getElementById('demo-reset').addEventListener('click', async () => { if (!confirm('Restaurar o exemplo? Tudo o que você mudou nesta demonstração será desfeito.')) return; __store.clear(); __notifica(); D = {}; pacSel = null; busca = ''; await exemplos(); location.hash = 'pacientes'; rota(); toast('Demonstração recomeçada.'); });
+// O WhatsApp não abre de verdade: mostra a mensagem que seria enviada.
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="https://wa.me/"]'); if (!a) return;
+  e.preventDefault(); e.stopPropagation();
+  const u = new URL(a.href), texto = u.searchParams.get('text') || '';
+  abrir(`<h2>WhatsApp</h2><p class="mut">No sistema de verdade, este botão abre o WhatsApp para o número ${esc(u.pathname.slice(1))} com a mensagem abaixo já escrita.</p>${texto ? `<p class="obs">${esc(texto)}</p>` : '<p class="obs">Conversa aberta sem mensagem pronta.</p>'}<div class="acoes"><button class="pill" data-act="fechar">Entendi<i>${SETA}</i></button></div>`);
+}, true);
+
+</script>
+</body>
+</html>
