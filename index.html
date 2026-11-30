@@ -58,9 +58,9 @@ footer .usuario{color:var(--cinza)}
 footer .site{color:var(--azul);font-weight:600}
 @media (prefers-reduced-motion:reduce){.botao{transition:none}}
 /* Seção de sistemas: título menor com o mesmo traço mostarda, abaixo da grade das demonstrações */
-.secao-sistemas{margin-top:26px;display:flex;flex-direction:column;gap:18px}
-.secao-sistemas .titulo-secao{font-family:var(--titulo);font-weight:800;font-stretch:72%;font-size:clamp(36px,6vw,50px);line-height:1;margin:0;color:var(--navy)}
-.secao-sistemas .intro{margin:10px 0 0}
+.secao{margin-top:26px;display:flex;flex-direction:column;gap:18px}
+.secao .titulo-secao{font-family:var(--titulo);font-weight:800;font-stretch:72%;font-size:clamp(36px,6vw,50px);line-height:1;margin:0;color:var(--navy)}
+.secao .intro{margin:10px 0 0}
 /* Cartões pequenos e quadrados de aplicativos e sistemas: o cartão inteiro abre a demonstração */
 .grade-cartoes{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 .demo.cartao{aspect-ratio:1/1;padding:16px;gap:6px;justify-content:space-between;text-decoration:none;color:inherit;transition:border-color .15s ease,box-shadow .15s ease,transform .15s ease}
@@ -71,6 +71,14 @@ footer .site{color:var(--azul);font-weight:600}
 .demo.cartao:focus-visible{outline:3px solid var(--mostarda-clara);outline-offset:2px}
 @media (max-width:380px){.demo.cartao{padding:13px}}
 @media (prefers-reduced-motion:reduce){.demo.cartao{transition:none}.demo.cartao:hover{transform:none}}
+/* Cartões tracejados de conversa no mesmo tamanho dos quadrados; o de RH cresce quando os tópicos abrem */
+.grade-cartoes{align-items:start}
+.demo.cartao.lembrete:hover{transform:none;box-shadow:none;border-color:var(--mostarda)}
+.demo.cartao .nota{font-size:10.5px;letter-spacing:.14em;padding:5px 10px}
+.demo.cartao .abrir{font-size:14px;padding:8px 12px}
+.demo.cartao.lembrete:has(details[open]){aspect-ratio:auto;grid-column:span 2}
+.demo.cartao .topicos{margin-top:10px;gap:6px}
+.demo.cartao .topico{font-size:14px;padding:8px 12px}
 </style>
 </head>
 <body>
@@ -84,39 +92,62 @@ footer .site{color:var(--azul);font-weight:600}
       <h1>Demonstrações</h1>
       <p class="intro">Versões de demonstração dos aplicativos que eu criei com o Claude, com dados fictícios. Tudo o que você mexer fica só na sua tela e volta ao exemplo quando a página é recarregada.</p>
     </div>
-    <div class="grade">
-      <article class="demo lembrete">
-        <span class="etiqueta">Mercado</span>
-        <h2>Pesquisa de mercado</h2>
-        <p>Pesquisa de mercado feita com o Claude.</p>
-        <span class="espaco"></span>
-        <span class="nota">Falar na aula</span>
-      </article>
-      <article class="demo lembrete">
-        <span class="etiqueta">Recursos humanos</span>
-        <h2>RH</h2>
-        <p>Rotinas de departamento pessoal e de recrutamento que eu resolvo com o Claude.</p>
-        <span class="espaco"></span>
-        <details>
-          <summary class="abrir">Ver tópicos</summary>
-          <ul class="topicos">
-            <li class="topico">Verificar erros de contador</li>
-            <li class="topico">Prever salários antes do 5º dia útil</li>
-            <li class="topico">Cálculo de VA e VT</li>
-            <li class="topico">Análise de currículos</li>
-            <li class="topico">Fazer manual da empresa</li>
-          </ul>
-        </details>
-      </article>
-      <article class="demo lembrete">
-        <span class="etiqueta">Integração</span>
-        <h2>Planilha de controle</h2>
-        <p>Integração entre a planilha de controle e o Discord.</p>
-        <span class="espaco"></span>
-        <span class="nota">Falar na aula</span>
-      </article>
-    </div>
-    <div class="grade grade-cartoes">
+    <section class="secao" aria-labelledby="titulo-sistemas">
+      <div>
+        <span class="traco" aria-hidden="true"></span>
+        <h2 class="titulo-secao" id="titulo-sistemas">Sistemas</h2>
+        <p class="intro">Sistemas completos feitos sob medida para um tipo de negócio, com login e dados guardados na nuvem. Nas demonstrações, a entrada é automática e todos os dados são fictícios.</p>
+      </div>
+      <div class="grade grade-cartoes">
+      <a class="demo cartao" href="sistema-de-psicologia/">
+        <span class="etiqueta">Psicologia</span>
+        <h2>Sistema de psicologia</h2>
+      </a>
+      <a class="demo cartao" href="sistema-de-nutricao/">
+        <span class="etiqueta">Nutrição</span>
+        <h2>Sistema de nutrição</h2>
+      </a>
+      <a class="demo cartao" href="controle-de-encomendas/">
+        <span class="etiqueta">Comércio local</span>
+        <h2>Controle de encomendas</h2>
+      </a>
+      <a class="demo cartao" href="controle-de-estacionamento/">
+        <span class="etiqueta">Comércio local</span>
+        <h2>Controle do estacionamento</h2>
+      </a>
+      <a class="demo cartao" href="crm-de-orcamentos/">
+        <span class="etiqueta">Prestação de serviços</span>
+        <h2>CRM de Orçamentos</h2>
+      </a>
+      <a class="demo cartao" href="sistema-do-cafe/">
+        <span class="etiqueta">Alimentação</span>
+        <h2>Sistema do café</h2>
+      </a>
+      <a class="demo cartao" href="sistema-de-coaching/">
+        <span class="etiqueta">Coaching e mentoria</span>
+        <h2>Sistema de coaching e mentoria</h2>
+      </a>
+      <a class="demo cartao" href="consultorio-odontologico/">
+        <span class="etiqueta">Odontologia</span>
+        <h2>Consultório odontológico</h2>
+      </a>
+      <a class="demo cartao" href="sistema-de-doces/">
+        <span class="etiqueta">Confeitaria</span>
+        <h2>Sistema de doces</h2>
+      </a>
+      <a class="demo cartao" href="sistema-de-viagens/">
+        <span class="etiqueta">Turismo</span>
+        <h2>Sistema de viagens</h2>
+      </a>
+      </div>
+    </section>
+    <section class="secao" aria-labelledby="titulo-aplicativos">
+      <div>
+        <span class="traco" aria-hidden="true"></span>
+        <h2 class="titulo-secao" id="titulo-aplicativos">Aplicativos</h2>
+        <p class="intro">Aplicativos menores, cada um para resolver uma tarefa do dia a dia.</p>
+      </div>
+      <div class="grade grade-cartoes">
       <a class="demo cartao" href="painel-da-vida/">
         <span class="etiqueta">Vida pessoal</span>
         <h2>Painel da vida</h2>
@@ -173,54 +204,39 @@ footer .site{color:var(--azul);font-weight:600}
         <span class="etiqueta">Rotina de casa</span>
         <h2>Passeios do dia</h2>
       </a>
-    </div>
-    <section class="secao-sistemas" aria-labelledby="titulo-sistemas">
+      </div>
+    </section>
+    <section class="secao" aria-labelledby="titulo-conversas">
       <div>
         <span class="traco" aria-hidden="true"></span>
-        <h2 class="titulo-secao" id="titulo-sistemas">Sistemas</h2>
-        <p class="intro">Sistemas completos feitos sob medida para um tipo de negócio, com login e dados guardados na nuvem. Nas demonstrações, a entrada é automática e todos os dados são fictícios.</p>
+        <h2 class="titulo-secao" id="titulo-conversas">Conversas</h2>
+        <p class="intro">Assuntos para falar na aula, sem demonstração para abrir.</p>
       </div>
       <div class="grade grade-cartoes">
-      <a class="demo cartao" href="sistema-de-psicologia/">
-        <span class="etiqueta">Psicologia</span>
-        <h2>Sistema de psicologia</h2>
-      </a>
-      <a class="demo cartao" href="sistema-de-nutricao/">
-        <span class="etiqueta">Nutrição</span>
-        <h2>Sistema de nutrição</h2>
-      </a>
-      <a class="demo cartao" href="controle-de-encomendas/">
-        <span class="etiqueta">Comércio local</span>
-        <h2>Controle de encomendas</h2>
-      </a>
-      <a class="demo cartao" href="controle-de-estacionamento/">
-        <span class="etiqueta">Comércio local</span>
-        <h2>Controle do estacionamento</h2>
-      </a>
-      <a class="demo cartao" href="crm-de-orcamentos/">
-        <span class="etiqueta">Prestação de serviços</span>
-        <h2>CRM de Orçamentos</h2>
-      </a>
-      <a class="demo cartao" href="sistema-do-cafe/">
-        <span class="etiqueta">Alimentação</span>
-        <h2>Sistema do café</h2>
-      </a>
-      <a class="demo cartao" href="sistema-de-coaching/">
-        <span class="etiqueta">Coaching e mentoria</span>
-        <h2>Sistema de coaching e mentoria</h2>
-      </a>
-      <a class="demo cartao" href="consultorio-odontologico/">
-        <span class="etiqueta">Odontologia</span>
-        <h2>Consultório odontológico</h2>
-      </a>
-      <a class="demo cartao" href="sistema-de-doces/">
-        <span class="etiqueta">Confeitaria</span>
-        <h2>Sistema de doces</h2>
-      </a>
-      <a class="demo cartao" href="sistema-de-viagens/">
-        <span class="etiqueta">Turismo</span>
-        <h2>Sistema de viagens</h2>
-      </a>
+      <article class="demo cartao lembrete">
+        <span class="etiqueta">Mercado</span>
+        <h2>Pesquisa de mercado</h2>
+        <span class="nota">Falar na aula</span>
+      </article>
+      <article class="demo cartao lembrete">
+        <span class="etiqueta">Recursos humanos</span>
+        <h2>RH</h2>
+        <details>
+          <summary class="abrir">Ver tópicos</summary>
+          <ul class="topicos">
+            <li class="topico">Verificar erros de contador</li>
+            <li class="topico">Prever salários antes do 5º dia útil</li>
+            <li class="topico">Cálculo de VA e VT</li>
+            <li class="topico">Análise de currículos</li>
+            <li class="topico">Fazer manual da empresa</li>
+          </ul>
+        </details>
+      </article>
+      <article class="demo cartao lembrete">
+        <span class="etiqueta">Integração</span>
+        <h2>Planilha de controle</h2>
+        <span class="nota">Falar na aula</span>
+      </article>
       </div>
     </section>
   </div>
