@@ -61,6 +61,16 @@ footer .site{color:var(--azul);font-weight:600}
 .secao-sistemas{margin-top:26px;display:flex;flex-direction:column;gap:18px}
 .secao-sistemas .titulo-secao{font-family:var(--titulo);font-weight:800;font-stretch:72%;font-size:clamp(36px,6vw,50px);line-height:1;margin:0;color:var(--navy)}
 .secao-sistemas .intro{margin:10px 0 0}
+/* Cartões pequenos e quadrados de aplicativos e sistemas: o cartão inteiro abre a demonstração */
+.grade-cartoes{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.demo.cartao{aspect-ratio:1/1;padding:16px;gap:6px;justify-content:space-between;text-decoration:none;color:inherit;transition:border-color .15s ease,box-shadow .15s ease,transform .15s ease}
+.demo.cartao .etiqueta{font-size:10.5px;letter-spacing:.14em;line-height:1.3}
+.demo.cartao h2{font-size:clamp(19px,5.4vw,24px);line-height:1.05;overflow-wrap:break-word}
+.demo.cartao:hover{border-color:var(--azul);box-shadow:0 6px 16px rgba(20,33,61,.12);transform:translateY(-2px)}
+.demo.cartao.pessoal:hover{border-color:var(--mostarda-escura)}
+.demo.cartao:focus-visible{outline:3px solid var(--mostarda-clara);outline-offset:2px}
+@media (max-width:380px){.demo.cartao{padding:13px}}
+@media (prefers-reduced-motion:reduce){.demo.cartao{transition:none}.demo.cartao:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -105,104 +115,64 @@ footer .site{color:var(--azul);font-weight:600}
         <span class="espaco"></span>
         <span class="nota">Falar na aula</span>
       </article>
-      <article class="demo">
+    </div>
+    <div class="grade grade-cartoes">
+      <a class="demo cartao" href="painel-da-vida/">
         <span class="etiqueta">Vida pessoal</span>
         <h2>Painel da vida</h2>
-        <p>Visão da vida que você quer ter, 101 coisas para fazer em 101 dias, roda das áreas da vida, moodboard, diário de gratidão e desafios.</p>
-        <span class="espaco"></span>
-        <a class="botao" href="painel-da-vida/">Abrir demonstração</a>
-      </article>
-      <article class="demo">
+      </a>
+      <a class="demo cartao" href="controle-de-ponto/">
         <span class="etiqueta">Gestão de equipe</span>
         <h2>Controle de ponto</h2>
-        <p>Registro das 4 marcações do dia, equipe ao vivo, ajustes e atestados para aprovar, folgas e feriados por cidade e fechamento do espelho de ponto.</p>
-        <span class="espaco"></span>
-        <a class="botao" href="controle-de-ponto/">Abrir demonstração</a>
-      </article>
-      <article class="demo">
+      </a>
+      <a class="demo cartao" href="despesas-da-semana/">
         <span class="etiqueta">Finanças</span>
         <h2>Despesas da semana</h2>
-        <p>Calendário semanal das contas da empresa e pessoais, com valor por dia, marcar como pago, parcelas, calculadora de pagamento e relatório do mês.</p>
-        <span class="espaco"></span>
-        <a class="botao" href="despesas-da-semana/">Abrir demonstração</a>
-      </article>
-      <article class="demo">
+      </a>
+      <a class="demo cartao" href="tempo-dos-projetos/">
         <span class="etiqueta">Produtividade</span>
         <h2>Tempo dos projetos</h2>
-        <p>Cronômetro ou timer para cada projeto, com o tempo somado ao longo dos dias e o percurso de todas as paradas.</p>
-        <span class="espaco"></span>
-        <a class="botao" href="tempo-dos-projetos/">Abrir demonstração</a>
-      </article>
-      <article class="demo">
+      </a>
+      <a class="demo cartao" href="crm-da-tradutora/">
         <span class="etiqueta">Empresa</span>
         <h2>CRM da tradutora</h2>
-        <p>Quadro de orçamentos em seis etapas, ficha de clientes, tabela de serviços, conferência do que vai para a planilha e faturamento de parceiros.</p>
-        <span class="espaco"></span>
-        <a class="botao" href="crm-da-tradutora/">Abrir demonstração</a>
-      </article>
-      <article class="demo">
+      </a>
+      <a class="demo cartao" href="crm-beleza/">
         <span class="etiqueta">Beleza</span>
         <h2>CRM beleza</h2>
-        <p>Base de clientes, agenda, registro de atendimentos com parcelas, funil de etapas do atendimento, lembretes de retorno e aniversário e o financeiro do mês.</p>
-        <span class="espaco"></span>
-        <a class="botao" href="crm-beleza/">Abrir demonstração</a>
-      </article>
-      <article class="demo">
+      </a>
+      <a class="demo cartao" href="despesas/">
         <span class="etiqueta">Finanças pessoais</span>
         <h2>Minhas despesas</h2>
-        <p>Despesas do mês organizadas por categoria, com Pix e cartão separados, gráfico de pizza e totais por categoria.</p>
-        <span class="espaco"></span>
-        <a class="botao" href="despesas/">Abrir demonstração</a>
-      </article>
-      <article class="demo">
+      </a>
+      <a class="demo cartao" href="financeiro/">
         <span class="etiqueta">Finanças da empresa</span>
         <h2>Financeiro</h2>
-        <p>Extrato do banco e planilha de vendas lidos mês a mês, despesas por categoria, conciliação entre o que foi vendido e o que entrou e relatório em PDF.</p>
-        <span class="espaco"></span>
-        <a class="botao" href="financeiro/">Abrir demonstração</a>
-      </article>
-      <article class="demo">
+      </a>
+      <a class="demo cartao" href="caderno-de-roteiros/">
         <span class="etiqueta">Conteúdo</span>
         <h2>Caderno de roteiros</h2>
-        <p>Ideias, roteiros de Instagram, TikTok, carrossel e YouTube com contagem de palavras, calendário de publicação e as métricas de cada post.</p>
-        <span class="espaco"></span>
-        <a class="botao" href="caderno-de-roteiros/">Abrir demonstração</a>
-      </article>
-      <article class="demo">
+      </a>
+      <a class="demo cartao" href="estudos-de-contabilidade/">
         <span class="etiqueta">Estudos</span>
         <h2>Estudos de contabilidade</h2>
-        <p>Quadro de 12 semanas em 4 colunas, com as tarefas de cada semana, o curso do Sebrae ligado a ela e um caderno pautado para escrever os exercícios.</p>
-        <span class="espaco"></span>
-        <a class="botao" href="estudos-de-contabilidade/">Abrir demonstração</a>
-      </article>
-      <article class="demo">
+      </a>
+      <a class="demo cartao" href="organizador/">
         <span class="etiqueta">Produtividade</span>
         <h2>Organizador</h2>
-        <p>Tarefas em listas com subtarefas, compromissos na agenda da semana e do mês e hábitos com dias, horário e registro de cada dia, tudo no mesmo lugar.</p>
-        <span class="espaco"></span>
-        <a class="botao" href="organizador/">Abrir demonstração</a>
-      </article>
-      <article class="demo">
+      </a>
+      <a class="demo cartao" href="rotina/">
         <span class="etiqueta">Saúde</span>
         <h2>Rotina</h2>
-        <p>Checklist dos remédios e vitaminas do dia por horário, calendário do mês com o que foi feito e estoque de cada remédio, com aviso para pedir a receita antes de acabar.</p>
-        <span class="espaco"></span>
-        <a class="botao" href="rotina/">Abrir demonstração</a>
-      </article>
-      <article class="demo pessoal">
+      </a>
+      <a class="demo cartao pessoal" href="daimoku/">
         <span class="etiqueta">Prática budista</span>
         <h2>Contador de daimoku</h2>
-        <p>Contagem de daimokus em folhas de 7.500 círculos, timer com mantra em loop e gongo no final, dias com prática e dias seguidos, relatório mensal com calendário.</p>
-        <span class="espaco"></span>
-        <a class="botao" href="daimoku/">Abrir demonstração</a>
-      </article>
-      <article class="demo pessoal">
+      </a>
+      <a class="demo cartao pessoal" href="passeios/">
         <span class="etiqueta">Rotina de casa</span>
         <h2>Passeios do dia</h2>
-        <p>Rodízio de passeios dos sete cães da casa, com quatro passeios por dia, panorama de quem já saiu, relatório do mês e registro de dias sem passeio.</p>
-        <span class="espaco"></span>
-        <a class="botao" href="passeios/">Abrir demonstração</a>
-      </article>
+      </a>
     </div>
     <section class="secao-sistemas" aria-labelledby="titulo-sistemas">
       <div>
@@ -210,77 +180,47 @@ footer .site{color:var(--azul);font-weight:600}
         <h2 class="titulo-secao" id="titulo-sistemas">Sistemas</h2>
         <p class="intro">Sistemas completos feitos sob medida para um tipo de negócio, com login e dados guardados na nuvem. Nas demonstrações, a entrada é automática e todos os dados são fictícios.</p>
       </div>
-      <div class="grade">
-      <article class="demo">
+      <div class="grade grade-cartoes">
+      <a class="demo cartao" href="sistema-de-psicologia/">
         <span class="etiqueta">Psicologia</span>
         <h2>Sistema de psicologia</h2>
-        <p>Agenda montada pelo horário fixo de cada paciente, ficha com a evolução das sessões, financeiro com recibos, documentos, sala da clínica e carreira.</p>
-        <span class="espaco"></span>
-        <a class="botao" href="sistema-de-psicologia/">Abrir demonstração</a>
-      </article>
-      <article class="demo">
+      </a>
+      <a class="demo cartao" href="sistema-de-nutricao/">
         <span class="etiqueta">Nutrição</span>
         <h2>Sistema de nutrição</h2>
-        <p>Consultas por pacote, mensagens semanais de acompanhamento e quem ainda não respondeu, aniversários e, na mentoria, o quadro das etapas até a matrícula com as cobranças.</p>
-        <span class="espaco"></span>
-        <a class="botao" href="sistema-de-nutricao/">Abrir demonstração</a>
-      </article>
-      <article class="demo">
+      </a>
+      <a class="demo cartao" href="controle-de-encomendas/">
         <span class="etiqueta">Comércio local</span>
         <h2>Controle de encomendas</h2>
-        <p>Registro das encomendas que chegam para cada cliente, busca pelo rastreio ou pelo nome, entregas e pagamentos, filtros por data e bairro, painel e financeiro do mês.</p>
-        <span class="espaco"></span>
-        <a class="botao" href="controle-de-encomendas/">Abrir demonstração</a>
-      </article>
-      <article class="demo">
+      </a>
+      <a class="demo cartao" href="controle-de-estacionamento/">
         <span class="etiqueta">Comércio local</span>
         <h2>Controle do estacionamento</h2>
-        <p>Mapa das vagas por setor, entrada e saída de veículos com cálculo do valor e troco, mensalistas com vencimento, caixa por forma de pagamento e tabela de preços.</p>
-        <span class="espaco"></span>
-        <a class="botao" href="controle-de-estacionamento/">Abrir demonstração</a>
-      </article>
-      <article class="demo">
+      </a>
+      <a class="demo cartao" href="crm-de-orcamentos/">
         <span class="etiqueta">Prestação de serviços</span>
         <h2>CRM de Orçamentos</h2>
-        <p>Cadastro de serviços e clientes, montagem do orçamento com PDF para enviar, planilha do mês preenchida pelos orçamentos e follow-up dos que ainda não foram aprovados.</p>
-        <span class="espaco"></span>
-        <a class="botao" href="crm-de-orcamentos/">Abrir demonstração</a>
-      </article>
-      <article class="demo">
+      </a>
+      <a class="demo cartao" href="sistema-do-cafe/">
         <span class="etiqueta">Alimentação</span>
         <h2>Sistema do café</h2>
-        <p>Caixa e vendas do dia, produtos com ficha técnica, estoque dos insumos, compras e financeiro, com cópia dos dados e planilhas para baixar.</p>
-        <span class="espaco"></span>
-        <a class="botao" href="sistema-do-cafe/">Abrir demonstração</a>
-      </article>
-      <article class="demo">
+      </a>
+      <a class="demo cartao" href="sistema-de-coaching/">
         <span class="etiqueta">Coaching e mentoria</span>
         <h2>Sistema de coaching e mentoria</h2>
-        <p>Agenda da semana com sessões, encontros em grupo e reuniões, ficha de cada aluno com o registro de todas as sessões e financeiro com pacotes, parcelas e renovações.</p>
-        <span class="espaco"></span>
-        <a class="botao" href="sistema-de-coaching/">Abrir demonstração</a>
-      </article>
-      <article class="demo">
+      </a>
+      <a class="demo cartao" href="consultorio-odontologico/">
         <span class="etiqueta">Odontologia</span>
         <h2>Consultório odontológico</h2>
-        <p>Pacientes com prontuário, procedimentos com os materiais usados, estoque com lista de compras e follow-up pelo WhatsApp.</p>
-        <span class="espaco"></span>
-        <a class="botao" href="consultorio-odontologico/">Abrir demonstração</a>
-      </article>
-      <article class="demo">
+      </a>
+      <a class="demo cartao" href="sistema-de-doces/">
         <span class="etiqueta">Confeitaria</span>
         <h2>Sistema de doces</h2>
-        <p>Ingredientes em estoque, produção, doces prontos, encomendas e vendas por canal, para quem faz doces para vender.</p>
-        <span class="espaco"></span>
-        <a class="botao" href="sistema-de-doces/">Abrir demonstração</a>
-      </article>
-      <article class="demo">
+      </a>
+      <a class="demo cartao" href="sistema-de-viagens/">
         <span class="etiqueta">Turismo</span>
         <h2>Sistema de viagens</h2>
-        <p>Viagens do orçamento ao pós-viagem, com itens por fornecedor, margem, parcelas, documentos, avisos de prazos e mensagens prontas para o WhatsApp.</p>
-        <span class="espaco"></span>
-        <a class="botao" href="sistema-de-viagens/">Abrir demonstração</a>
-      </article>
+      </a>
       </div>
     </section>
   </div>
