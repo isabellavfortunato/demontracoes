@@ -62,6 +62,17 @@ h1{margin:0;font-size:clamp(32px,6vw,46px);line-height:1.05;font-weight:600}
 .rform .grande{font-size:19px;min-height:52px}
 .rcli{border-radius:10px;padding:10px 12px;background:var(--okbg);font-size:15px}.rcli.novo{background:var(--kraftbg)}
 .rcli b{font-size:17px}
+.rcli.cobrar{background:var(--alertbg)}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 4px;max-width:360px}.bar i{display:block;height:100%;background:#d79a5c;border-radius:99px}
+.rcli.cobrar .bar i{background:var(--alert)}
+.tag.tp{background:var(--okbg)}
+.pgl .pr{padding:6px 2px;border-bottom:1px solid var(--line);font-size:15px}.pgl .pr:last-child{border-bottom:0}
+.btn.rec{min-height:40px;font-size:17px;padding:0 14px;background:#d79a5c;color:#1f2a33}
+.pgl{display:grid;gap:6px;max-height:46vh;overflow-y:auto;border:1px solid var(--line);border-radius:10px;padding:8px}
+.pgl label{display:flex;gap:10px;align-items:center;font-weight:500;font-size:15px;padding:4px 2px;border-bottom:1px solid var(--line)}
+.pgl label:last-child{border-bottom:0}.pgl input{width:22px;min-height:22px;height:22px;flex:none}.pgl label>span:not(.v){flex:1 1 auto;min-width:0}.pgl .v{flex:none;white-space:nowrap;font-weight:600}
+.ab{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--alert);border-radius:12px;padding:12px 14px}
 .seg.min button{min-height:44px;font-size:18px}
 .sug{display:grid;gap:6px}.sug button{text-align:left;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:48px;cursor:pointer;font:500 15px "Barlow Semi Condensed",sans-serif}
 .sug button b{font-size:17px;font-weight:600}.sug button span{color:var(--mute)}
@@ -233,6 +244,7 @@ td.ex{color:var(--mute);font-size:14px;overflow-wrap:anywhere}
    <label>Nome<input id="cNomeR" class="grande" required></label>
    <label>Endereço de entrega (rua, número e complemento)<input id="cEndR"></label>
    <div class="row2"><label>Bairro<input id="cBaiR" list="bairros"></label><label>Telefone (opcional)<input id="cTelR" type="tel" inputmode="tel"></label></div>
+   <label>Forma de cobrança<select id="cRPag" data-cob="cR"><option value="avulso">Paga a cada encomenda</option><option value="acumulado">Plano (paga depois, com valor fechado)</option></select></label><div class="row3" id="cRPlano" hidden><label>Encomendas no plano<input id="cRLim" type="number" inputmode="numeric" min="0" step="1" placeholder="Ex.: 20"></label><label>Valor do plano (R$)<input id="cRVP" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Ex.: 180"></label><label>Dia do pagamento<input id="cRDia" type="number" inputmode="numeric" min="1" max="31" step="1" placeholder="Ex.: 24"></label></div>
    <label>Observação (opcional)<input id="cObsR"></label>
    <div class="warn" id="cErrR"></div>
    <button class="btn main full" type="submit">Registrar cliente</button>
@@ -263,6 +275,9 @@ td.ex{color:var(--mute);font-size:14px;overflow-wrap:anywhere}
  </section>
  <section id="vFin" hidden>
   <div class="cards claro" id="money"></div>
+  <h2 class="sub" id="abTit">Contas em aberto</h2>
+  <p class="note" style="margin:-4px 0 10px">Toque em Receber para dar baixa de uma vez em todas as encomendas não pagas do cliente.</p>
+  <div class="list" id="abertas"></div>
   <h2 class="sub">Recebido por mês</h2>
   <div class="cards claro" id="meses"></div>
   <p class="note">Os valores recebidos contam pela data do pagamento.</p>
@@ -273,6 +288,7 @@ td.ex{color:var(--mute);font-size:14px;overflow-wrap:anywhere}
    <label>Nome<input id="kNome" class="grande" autocomplete="off" required></label>
    <label>Endereço de entrega (rua, número e complemento)<input id="kEnd"></label>
    <div class="row2"><label>Bairro<input id="kBai" list="bairros"></label><label>Telefone (opcional)<input id="kTel" type="tel" inputmode="tel"></label></div>
+   <label>Forma de cobrança<select id="kPag" data-cob="k"><option value="avulso">Paga a cada encomenda</option><option value="acumulado">Plano (paga depois, com valor fechado)</option></select></label><div class="row3" id="kPlano" hidden><label>Encomendas no plano<input id="kLim" type="number" inputmode="numeric" min="0" step="1" placeholder="Ex.: 20"></label><label>Valor do plano (R$)<input id="kVP" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Ex.: 180"></label><label>Dia do pagamento<input id="kDia" type="number" inputmode="numeric" min="1" max="31" step="1" placeholder="Ex.: 24"></label></div>
    <label>Observação (opcional)<input id="kObs"></label>
    <div class="warn" id="kErr"></div>
    <button class="btn main full" type="submit">Cadastrar cliente</button>

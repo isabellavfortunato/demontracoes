@@ -5,7 +5,7 @@ const fbApp=initializeApp(firebaseConfig),auth=getAuth(fbApp),fdb=getFirestore(f
 const $=id=>document.getElementById(id);
 const TRANSP=['Mercado Livre','TikTok Shop','Shopee','Amazon','Shein','Magalu','Correios','Jadlog','Loggi','Total Express','Outra'];
 const LS='controle-encomendas-v1';
-let itens=[],clientes=[],valorPadrao=10,modo='nuvem',UID=null,subs=[],filtro='todas',editId=null,carregado=false,aba='bus',tela='reg',rTipo='enc',rOrdem='cli';
+let itens=[],clientes=[],pags=[],valorPadrao=10,modo='nuvem',UID=null,subs=[],filtro='todas',editId=null,carregado=false,aba='bus',tela='reg',rTipo='enc',rOrdem='cli';
 let F={chPre:'tudo',chDe:'',chAte:'',enPre:'tudo',enDe:'',enAte:'',bairro:''};
 
 const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
@@ -26,14 +26,17 @@ function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');cle
 /* ---------- armazenamento (Firebase) ---------- */
 function gravarLocal(){}
 function gravarFiltros(){try{localStorage.setItem(LS+'-filtros',JSON.stringify(F))}catch(e){}}
-const CAMPOS_DB={encomendas:{rastreio:'t80',transportadora:'t60',chegada:'d',destinatario:'t150',endereco:'t300',bairro:'t100',telefone:'t40',valor:'n',entregue:'b',entregueEm:'d',pago:'b',pagoEm:'d',forma:'t30',obs:'t1000',criadoEm:'n'},
- clientes:{nome:'t150',endereco:'t300',bairro:'t100',telefone:'t40',obs:'t1000',criadoEm:'n'}};
+const CAMPOS_DB={encomendas:{rastreio:'t80',transportadora:'t60',chegada:'d',destinatario:'t150',endereco:'t300',bairro:'t100',telefone:'t40',valor:'n',entregue:'b',entregueEm:'d',pago:'b',pagoEm:'d',forma:'t30',obs:'t1000',criadoEm:'n',plano:'b'},
+ clientes:{nome:'t150',endereco:'t300',bairro:'t100',telefone:'t40',obs:'t1000',criadoEm:'n',pagamento:'t20',limite:'n',valorPlano:'n',diaPagamento:'n',inicioCiclo:'d'},
+ pagamentos:{cliente:'t150',valor:'n',data:'d',forma:'t30',qtd:'n',inicio:'d',criadoEm:'n'}};
 function limpo(c,o){const S=CAMPOS_DB[c],r={};
  for(const[k,tp]of Object.entries(S)){let v=o[k];if(v===undefined||v===null)continue;
   if(tp[0]==='t')r[k]=String(v).trim().slice(0,+tp.slice(1));
   else if(tp==='d'){v=String(v);r[k]=/^\d{4}-\d{2}-\d{2}$/.test(v)?v:''}
   else if(tp==='b')r[k]=!!v;
-  else{const n=+v;r[k]=isFinite(n)?Math.min(Math.max(n,0),k==='valor'?100000:99999999999999):0}}
+  else{const n=+v;r[k]=isFinite(n)?Math.min(Math.max(n,0),k==='diaPagamento'?31:k==='valor'||k==='limite'||k==='valorPlano'?100000:99999999999999):0}}
+ if(c==='clientes'){if(r.pagamento!=='acumulado'){for(const k of['pagamento','limite','valorPlano','diaPagamento','inicioCiclo'])delete r[k]}for(const k of['limite','valorPlano','diaPagamento','inicioCiclo'])if(!r[k])delete r[k]}
+ if(c==='encomendas'&&!r.plano)delete r.plano;
  return r}
 const ref=(c,id)=>doc(fdb,'usuarios',UID,c,String(id).replace(/\//g,'-').slice(0,40));
 async function gravar(c,o,lote){
@@ -86,7 +89,7 @@ function descFiltro(){const p=[];
 /* ---------- cálculos ---------- */
 function numeros(L){
  const h=hoje(),ini=somaDias(h,-((parse(h).getDay()+6)%7)),fim=somaDias(ini,6),mes=h.slice(0,7);
- const pagos=L.filter(x=>x.pago&&x.pagoEm),ent=L.filter(x=>x.entregue),naoPg=L.filter(x=>!x.pago);
+ const pagos=L.filter(x=>x.pago&&x.pagoEm),ent=L.filter(x=>x.entregue),naoPg=L.filter(x=>!x.pago&&!x.plano);
  return{total:L.length,aEnt:L.filter(x=>!x.entregue).length,ent:ent.length,pg:L.filter(x=>x.pago).length,naoPg:naoPg.length,aberto:soma(naoPg),recebido:soma(L.filter(x=>x.pago)),
   entHoje:ent.filter(x=>x.entregueEm===h).length,dia:soma(pagos.filter(x=>x.pagoEm===h)),sem:soma(pagos.filter(x=>x.pagoEm>=ini&&x.pagoEm<=fim)),
   mes:soma(pagos.filter(x=>x.pagoEm.slice(0,7)===mes)),ini,fim,mesNome:MESES[+mes.slice(5)-1]};
@@ -99,10 +102,18 @@ function render(){
  aplicarPresets();
  const n=numeros(itens);
  $('cards').innerHTML=card('k','A entregar',n.aEnt,'encomendas aguardando')+card('','Entregues',n.ent,n.entHoje+' hoje')+card('','Pagas',n.pg,'encomendas')+card('a','Não pagas',n.naoPg,brl(n.aberto)+' a receber');
- $('money').innerHTML=card('k','Recebido hoje',brl(n.dia),br(hoje()))+card('','Recebido na semana',brl(n.sem),br(n.ini).slice(0,5)+' a '+br(n.fim).slice(0,5))+card('','Recebido no mês',brl(n.mes),n.mesNome)+card('a','A receber',brl(n.aberto),pl(n.naoPg)+(n.naoPg===1?' não paga':' não pagas'));
- {const M={};for(const x of itens)if(x.pago&&x.pagoEm){const k=x.pagoEm.slice(0,7);(M[k]=M[k]||{q:0,v:0}).q++;M[k].v+=+x.valor||0}
+ const sp=f=>pags.filter(f).reduce((t,p)=>t+(+p.valor||0),0),hj=hoje(),PC=clientes.filter(ehPlano).map(c=>({c,e:estadoPlano(c)}));
+ const pd=sp(p=>p.data===hj),psem=sp(p=>p.data>=n.ini&&p.data<=n.fim),pmes=sp(p=>(p.data||'').slice(0,7)===hj.slice(0,7)),and=PC.filter(x=>x.e.n>0),ren=PC.filter(x=>x.e.nivel===2);
+ $('money').innerHTML=card('k','Recebido hoje',brl(n.dia+pd),br(hj))+card('','Recebido na semana',brl(n.sem+psem),br(n.ini).slice(0,5)+' a '+br(n.fim).slice(0,5))+card('','Recebido no mês',brl(n.mes+pmes),n.mesNome+(pmes?', '+brl(pmes)+' de planos':''))+card('a','A receber',brl(n.aberto),pl(n.naoPg)+(n.naoPg===1?' não paga':' não pagas')+' (sem plano)')
+  +card('','Planos em andamento',brl(and.reduce((t,x)=>t+x.e.valor,0)),and.length+(and.length===1?' plano com encomendas':' planos com encomendas'))+card(ren.length?'a':'','Planos para renovar',ren.length,ren.length===1?'cliente':'clientes');
+ {const G=new Map();for(const x of itens)if(!x.pago&&!ehPlano(acharCliente(x.destinatario))){const k=norm(x.destinatario);const g=G.get(k)||{nome:x.destinatario,L:[]};g.L.push(x);G.set(k,g)}
+  const A=[...G.values()].sort((a,b)=>soma(b.L)-soma(a.L)),PL=PC.filter(x=>x.e.n>0||x.e.nivel).sort((a,b)=>b.e.nivel-a.e.nivel||b.e.n/(b.e.lim||1e9)-a.e.n/(a.e.lim||1e9));$('abTit').textContent=(A.length+PL.length)?'Contas em aberto: '+(A.length+PL.length):'Contas em aberto';
+  const planosH=PL.map(({c,e})=>`<div class="ab" style="border-left-color:${e.nivel===2?'var(--alert)':'#d79a5c'}"><div style="flex:1 1 200px"><b style="font-size:18px">${esc(c.nome)}</b><div class="meta" style="margin:2px 0 0"><span class="tag tp">plano: ${e.cont}</span>${e.v?`<span>pagamento em ${br(e.v)}</span>`:''}</div>${barra(e.n,e.lim)}${e.st?`<div class="meta" style="margin:0;color:${e.nivel===2?'var(--alert)':'inherit'};font-weight:600">${e.st}</div>`:''}</div><button class="btn rec" data-rec="${esc(c.nome)}">Fechar plano${e.valor?' '+brl(e.valor):''}</button></div>`).join('');
+  $('abertas').innerHTML=(A.length||PL.length)?planosH+A.map(g=>{const c=acharCliente(g.nome),lim=c&&c.pagamento==='acumulado'?(+c.limite||0):0;return`<div class="ab"><div><b style="font-size:18px">${esc(g.nome)}</b><div class="meta" style="margin:2px 0 0">${c&&c.pagamento==='acumulado'?'<span class="tag">paga acumulado</span>':''}<span>${pl(g.L.length)}${lim?' de '+lim:''}</span>${lim&&g.L.length>=lim?'<span style="color:var(--alert);font-weight:600">hora de cobrar</span>':''}</div></div><button class="btn rec" data-rec="${esc(g.nome)}">Receber ${brl(soma(g.L))}</button></div>`}).join(''):'<div class="empty">Nenhuma conta em aberto.</div>'}
+ {const M={};for(const x of itens)if(x.pago&&x.pagoEm&&!x.plano){const k=x.pagoEm.slice(0,7);(M[k]=M[k]||{q:0,v:0,p:0}).q++;M[k].v+=+x.valor||0}
+  for(const p of pags)if(p.data){const k=p.data.slice(0,7);(M[k]=M[k]||{q:0,v:0,p:0}).p++;M[k].v+=+p.valor||0}
   const K=Object.keys(M).sort().reverse().slice(0,12);
-  $('meses').innerHTML=K.length?K.map(k=>card('',MESES[+k.slice(5)-1]+' de '+k.slice(0,4),brl(M[k].v),M[k].q+' encomenda'+(M[k].q>1?'s':'')+' paga'+(M[k].q>1?'s':''))).join(''):'<div class="empty" style="grid-column:1/-1">Nenhum pagamento registrado ainda.</div>'}
+  $('meses').innerHTML=K.length?K.map(k=>card('',MESES[+k.slice(5)-1]+' de '+k.slice(0,4),brl(M[k].v),[M[k].q?M[k].q+' encomenda'+(M[k].q>1?'s':'')+' paga'+(M[k].q>1?'s':''):'',M[k].p?M[k].p+(M[k].p>1?' planos':' plano'):''].filter(Boolean).join(' e '))).join(''):'<div class="empty" style="grid-column:1/-1">Nenhum pagamento registrado ainda.</div>'}
  $('mReg').setAttribute('aria-pressed',tela==='reg');$('mCon').setAttribute('aria-pressed',tela==='con');$('hdCon').hidden=tela!=='con';$('hdPad').hidden=tela==='con';$('vReg').hidden=tela!=='reg';$('vCon').hidden=tela!=='con';renderReg();
  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.aba===aba));for(const[k,id]of[['bus','vBus'],['fil','vFil'],['pai','vPai'],['fin','vFin'],['cli','vCli']])$(id).hidden=aba!==k;
  for(const k of['ch','en']){$(k+'Pre').value=F[k+'Pre'];$(k+'De').value=F[k+'De'];$(k+'Ate').value=F[k+'Ate']}
@@ -130,10 +141,10 @@ function render(){
 const itemHTML=x=>`<article class="it ${x.entregue?(x.pago?'done':'owe'):''}">
   <div><div class="who">${esc(x.destinatario)}</div>
    <div class="addr">${esc(x.endereco)}${x.bairro?`<span class="bt">${esc(x.bairro)}</span>`:''}${x.telefone?' · '+esc(x.telefone):''}</div>
-   <div class="meta"><span class="tag">${esc(x.transportadora)}</span>${x.rastreio?`<span class="trk">${esc(x.rastreio)}</span>`:''}<span>chegou em ${br(x.chegada)}</span>${x.entregue&&x.entregueEm?`<span>entregue em ${br(x.entregueEm)}</span>`:''}${x.pago&&x.pagoEm?`<span>pago em ${br(x.pagoEm)}${x.forma?' ('+esc(x.forma)+')':''}</span>`:''}</div>
+   <div class="meta">${tagPlano(x)}<span class="tag">${esc(x.transportadora)}</span>${x.rastreio?`<span class="trk">${esc(x.rastreio)}</span>`:''}<span>chegou em ${br(x.chegada)}</span>${x.entregue&&x.entregueEm?`<span>entregue em ${br(x.entregueEm)}</span>`:''}${x.pago&&x.pagoEm?`<span>pago em ${br(x.pagoEm)}${x.forma?' ('+esc(x.forma)+')':''}</span>`:''}</div>
    ${x.obs?`<div class="meta">${esc(x.obs)}</div>`:''}</div>
-  <div class="side"><div class="val">${brl(x.valor)}</div>
-   <div class="tgs"><button class="tg ${x.entregue?'on':'pend'}" data-t="ent" data-id="${x.id}">${x.entregue?'Entregue':'Marcar entregue'}</button><button class="tg ${x.pago?'on':'owe'}" data-t="pg" data-id="${x.id}">${x.pago?'Pago':'Marcar pago'}</button></div>
+  <div class="side"><div class="val">${x.plano?'Plano':brl(x.valor)}</div>
+   <div class="tgs"><button class="tg ${x.entregue?'on':'pend'}" data-t="ent" data-id="${x.id}">${x.entregue?'Entregue':'Marcar entregue'}</button>${x.plano?`<span class="tg on" style="display:inline-flex;align-items:center;justify-content:center">${x.pago?'Pago no plano':'No plano'}</span>`:`<button class="tg ${x.pago?'on':'owe'}" data-t="pg" data-id="${x.id}">${x.pago?'Pago':'Marcar pago'}</button>`}</div>
    <div class="mini"><button data-t="ed" data-id="${x.id}">editar</button><button data-t="del" data-id="${x.id}">excluir</button></div></div>
  </article>`;
 function listaHTML(L,vazio){const MAX=300;
@@ -141,13 +152,13 @@ function listaHTML(L,vazio){const MAX=300;
  return L.slice(0,MAX).map(itemHTML).join('')+(L.length>MAX?`<p class="note">Mostrando as ${MAX} primeiras de ${L.length} encomendas. Use a busca ou os filtros para encontrar as outras.</p>`:'')}
 function renderClientes(){
  const q=norm($('qc').value),st={};
- for(const x of itens){const k=norm(x.destinatario);const s=st[k]||(st[k]={n:0,a:0,ab:0});s.n++;if(!x.entregue)s.a++;if(!x.pago)s.ab+=+x.valor||0}
+ for(const x of itens){const k=norm(x.destinatario);const s=st[k]||(st[k]={n:0,a:0,ab:0,np:0});s.n++;if(!x.entregue)s.a++;if(!x.pago){s.ab+=+x.valor||0;s.np++}}
  $('kTit').textContent='Clientes cadastrados: '+clientes.length;
  const bc=$('bairroC').value;let C=clientes.filter(c=>(!bc||norm(c.bairro)===bc)&&(!q||norm([c.nome,c.endereco,c.bairro,c.telefone,c.obs].join(' ')).includes(q))).sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'));
- $('listCli').innerHTML=C.length?C.map(c=>{const s=st[norm(c.nome)]||{n:0,a:0,ab:0};return`<article class="it cli">
+ $('listCli').innerHTML=C.length?C.map(c=>{const s=st[norm(c.nome)]||{n:0,a:0,ab:0,np:0};return`<article class="it cli">
   <div><div class="who">${esc(c.nome)}${c.exemplo?' <span class="tag">exemplo</span>':''}</div><div class="addr">${esc(c.endereco)}${c.bairro?`<span class="bt">${esc(c.bairro)}</span>`:''}${c.telefone?' · '+esc(c.telefone):''}</div>
-  <div class="meta"><span>${s.n} encomendas</span><span>${s.a} a entregar</span>${s.ab?`<span style="color:var(--alert)">${brl(s.ab)} em aberto</span>`:''}</div>${c.obs?`<div class="meta">${esc(c.obs)}</div>`:''}</div>
-  <div class="side"><div class="mini"><button data-c="ver" data-id="${c.id}">ver encomendas</button><button data-c="ed" data-id="${c.id}">editar</button><button data-c="del" data-id="${c.id}">excluir</button></div></div></article>`}).join('')
+  <div class="meta"><span>${s.n} encomendas</span><span>${s.a} a entregar</span>${!ehPlano(c)&&s.ab?`<span style="color:var(--alert)">${pl(s.np)} em aberto, ${brl(s.ab)}</span>`:''}</div>${ehPlano(c)?planoHTML(c,false):''}${c.obs?`<div class="meta">${esc(c.obs)}</div>`:''}</div>
+  <div class="side">${ehPlano(c)?`<button class="btn rec" data-rec="${esc(c.nome)}">Fechar plano</button>`:s.ab?`<button class="btn rec" data-rec="${esc(c.nome)}">Receber ${brl(s.ab)}</button>`:''}<div class="mini"><button data-c="ver" data-id="${c.id}">ver encomendas</button><button data-c="ed" data-id="${c.id}">editar</button><button data-c="del" data-id="${c.id}">excluir</button></div></div></article>`}).join('')
  :`<div class="empty">${clientes.length?'Nenhum cliente encontrado.':'Nenhum cliente cadastrado. Os destinatários entram aqui quando você cadastra uma encomenda ou importa a planilha de clientes.'}</div>`;
 }
 
@@ -189,20 +200,74 @@ function caixa(tit,html,botoes){$('mTit').textContent=tit;$('mBody').innerHTML=h
  $('mBtns').innerHTML=botoes.map((b,i)=>`<button class="btn ${b.cls||''}" data-i="${i}">${b.t}</button>`).join('');
  $('mBtns').onclick=e=>{const b=botoes[e.target.dataset.i];if(!b)return;if(b.f&&b.f()===false)return;fechar('ovMsg')};$('ovMsg').classList.add('show')}
 
+/* ---------- conta acumulada e pagamento de uma vez ---------- */
+const abertasDe=nome=>{const k=norm(nome);return itens.filter(x=>norm(x.destinatario)===k&&!x.pago)};
+const ehPlano=c=>!!c&&c.pagamento==='acumulado';
+const ordPlano=(a,b)=>(a.chegada||'').localeCompare(b.chegada||'')||(a.criadoEm||0)-(b.criadoEm||0);
+function proxVenc(c){const dia=+c.diaPagamento||0;if(!dia)return'';const base=c.inicioCiclo||hoje(),b=parse(base);let y=b.getFullYear(),m=b.getMonth();
+ const mk=(y,m)=>{const ult=new Date(y,m+1,0).getDate();return iso(new Date(y,m,Math.min(dia,ult)))};let d=mk(y,m);if(d<=base)d=mk(y,m+1);return d}
+function estadoPlano(c){const L=abertasDe(c.nome).sort(ordPlano),n=L.length,lim=+c.limite||0,v=proxVenc(c),dias=v?Math.round((parse(v)-parse(hoje()))/864e5):null;
+ let st='',nivel=0;const fimQ=lim&&n>=lim,fimD=v&&dias<=0;
+ if(fimQ||fimD){st=fimQ?'Plano completo: hora de renovar':(dias<0?'Pagamento atrasado desde '+br(v):'Hoje é o dia do pagamento')+': hora de renovar';nivel=2}
+ else if(dias!==null&&dias<=3){st=dias===1?'O pagamento vence amanhã':'O pagamento vence em '+dias+' dias';nivel=1}
+ else if(lim&&lim-n<=2){st=lim-n===1?'Falta 1 encomenda para completar o plano':'Faltam '+(lim-n)+' encomendas para completar o plano';nivel=1}
+ return{L,n,lim,v,dias,st,nivel,cont:lim?n+' de '+lim:pl(n),valor:+c.valorPlano||0}}
+const barra=(n,lim)=>lim?`<div class="bar"><i style="width:${Math.min(100,Math.round(n/lim*100))}%"></i></div>`:'';
+function planoHTML(c,btn){const e=estadoPlano(c);
+ return`<div class="rcli ${e.nivel===2?'cobrar':''}" style="margin-top:8px"><b>Plano: ${e.cont}</b>${barra(e.n,e.lim)}${e.valor?'Valor do plano: '+brl(e.valor):''}${e.v?(e.valor?' · ':'')+'pagamento em '+br(e.v):''}${e.st?`<br><b style="color:${e.nivel===2?'var(--alert)':'inherit'}">${e.st}</b>`:''}${btn?`<br><button type="button" class="btn rec" data-rec="${esc(c.nome)}" style="margin-top:8px">Fechar plano e receber</button>`:''}</div>`}
+function tagPlano(x){if(!x.plano)return'';if(x.pago)return'<span class="tag tp">plano pago</span>';
+ const c=acharCliente(x.destinatario),L=abertasDe(x.destinatario).sort(ordPlano),i=L.findIndex(y=>y.id===x.id)+1,lim=c?+c.limite||0:0;return`<span class="tag tp">plano: ${i}${lim?' de '+lim:''}</span>`}
+const lerCob=(p,atual)=>{const pg=$(p+'Pag').value;return{pagamento:pg,limite:Math.max(0,parseInt($(p+'Lim').value)||0),valorPlano:Math.max(0,Math.round((parseFloat($(p+'VP').value)||0)*100)/100),
+ diaPagamento:Math.min(31,Math.max(0,parseInt($(p+'Dia').value)||0)),inicioCiclo:pg==='acumulado'?(ehPlano(atual)&&atual.inicioCiclo||hoje()):''}};
+const preencherCob=(p,c)=>{$(p+'Pag').value=ehPlano(c)?'acumulado':'avulso';$(p+'Lim').value=c&&c.limite||'';$(p+'VP').value=c&&c.valorPlano||'';$(p+'Dia').value=c&&c.diaPagamento||'';$(p+'Plano').hidden=!ehPlano(c)};
+const limparCob=p=>preencherCob(p,null);
+document.addEventListener('change',e=>{const sel=e.target.closest('[data-cob]');if(sel)$(sel.dataset.cob+'Plano').hidden=sel.value!=='acumulado'});
+function avisoConta(nome){const c=acharCliente(nome);if(ehPlano(c))return planoHTML(c,true);const L=abertasDe(nome);if(!L.length)return'';
+ return`<div class="rcli" style="margin-top:8px"><b>Conta em aberto</b><br>${pl(L.length)} não paga${L.length>1?'s':''}, ${brl(soma(L))}<br><button type="button" class="btn rec" data-rec="${esc(nome)}" style="margin-top:8px">Receber pagamento</button></div>`}
+function fecharPlano(c){const e=estadoPlano(c),L=e.L;
+ caixa('Fechar plano e receber',`<p style="margin:0"><b>${esc(c.nome)}</b>: ${e.cont} neste plano${c.inicioCiclo?', desde '+br(c.inicioCiclo):''}${e.v?'. Pagamento previsto para '+br(e.v):''}.</p>
+  ${L.length?`<div class="pgl">${L.map((x,i)=>`<div class="pr">${i+1}. ${br(x.chegada)} · ${esc(x.transportadora)}${x.rastreio?' · '+esc(x.rastreio):''}</div>`).join('')}</div>`:''}
+  <div class="row2"><label>Valor recebido (R$)<input type="number" inputmode="decimal" min="0" step="0.01" id="fpV" value="${e.valor||''}"></label><label>Data do pagamento<input type="date" id="fpD" value="${hoje()}"></label></div>
+  <label>Forma de pagamento<select id="fpF"><option>Pix</option><option>Dinheiro</option><option>Cartão</option><option>Outra</option></select></label>
+  <p class="note" style="margin:0">As encomendas deste plano ficam como pagas e a contagem recomeça do zero${e.lim?' (0 de '+e.lim+')':''}. O próximo pagamento é contado a partir desta data.</p><div class="warn" id="fpErr"></div>`,
+ [{t:'Cancelar'},{t:'Confirmar',cls:'main',f:()=>{const v=Math.round((parseFloat($('fpV').value)||0)*100)/100;if(!(v>0)){$('fpErr').textContent='Informe o valor recebido.';return false}
+  const d=$('fpD').value||hoje(),fm=$('fpF').value;
+  (async()=>{if(!await gravar('pagamentos',{id:novoId(),cliente:c.nome,valor:v,data:d,forma:fm,qtd:L.length,inicio:c.inicioCiclo||'',criadoEm:Date.now()}))return;
+   await gravarVarios('encomendas',L.map(x=>({...x,pago:true,pagoEm:d,forma:'Plano',valor:0,plano:true})));
+   await gravar('clientes',{...c,inicioCiclo:d});toast(`Plano de ${c.nome} fechado: ${brl(v)} recebidos. A contagem recomeçou.`)})()}}]);
+}
+function receber(nome){
+ const pc=acharCliente(nome);if(ehPlano(pc))return fecharPlano(pc);
+ const L=abertasDe(nome).sort((a,b)=>(a.chegada||'').localeCompare(b.chegada||''));
+ if(!L.length)return toast(nome+' não tem encomendas em aberto.');
+ caixa('Receber pagamento',`<p style="margin:0"><b>${esc(nome)}</b>: ${pl(L.length)} não paga${L.length>1?'s':''}. Desmarque as que não fazem parte deste pagamento.</p>
+  <div class="pgl" id="pgL">${L.map(x=>`<label><input type="checkbox" data-pid="${x.id}" checked><span>${br(x.chegada)} · ${esc(x.transportadora)}${x.rastreio?' · '+esc(x.rastreio):''}${x.entregue?'':' · <i>ainda não entregue</i>'}</span><span class="v">${brl(x.valor)}</span></label>`).join('')}</div>
+  <div class="row2"><label>Data do pagamento<input type="date" id="pgD" value="${hoje()}"></label><label>Forma de pagamento<select id="pgF"><option>Pix</option><option>Dinheiro</option><option>Cartão</option><option>Outra</option></select></label></div>
+  <div class="ic"><div class="c k"><div class="l">Total deste pagamento</div><div class="num" id="pgT"></div><div class="s" id="pgN"></div></div></div>`,
+ [{t:'Cancelar'},{t:'Confirmar pagamento',cls:'main',f:()=>{
+  const ids=new Set([...document.querySelectorAll('#pgL input:checked')].map(i=>i.dataset.pid));if(!ids.size){toast('Marque pelo menos 1 encomenda.');return false}
+  const d=$('pgD').value||hoje(),fm=$('pgF').value,S=L.filter(x=>ids.has(x.id)).map(x=>({...x,pago:true,pagoEm:d,forma:fm}));
+  (async()=>{const ok=await gravarVarios('encomendas',S);toast(ok===S.length?`Pagamento de ${brl(soma(S))} registrado para ${nome}.`:'Não foi possível registrar todos. Tente de novo.')})()}}]);
+ const tot=()=>{const S=L.filter(x=>document.querySelector(`#pgL input[data-pid="${x.id}"]`)?.checked);$('pgT').textContent=brl(soma(S));$('pgN').textContent=pl(S.length)};
+ $('pgL').onchange=tot;tot();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rec]');if(b){e.preventDefault();receber(b.dataset.rec)}});
+
 /* ---------- clientes ---------- */
 function abrirCliente(c){
- caixa(c?'Editar cliente':'Novo cliente',`<label>Nome<input id="cNome" value="${esc(c?.nome)}"></label><label>Endereço de entrega (rua, número e complemento)<input id="cEnd" value="${esc(c?.endereco)}"></label><label>Bairro<input id="cBai" list="bairros" value="${esc(c?.bairro)}"></label><label>Telefone<input id="cTel" type="tel" value="${esc(c?.telefone)}"></label><label>Observação<textarea id="cObs">${esc(c?.obs)}</textarea></label><div class="warn" id="cErr"></div>`,
+ caixa(c?'Editar cliente':'Novo cliente',`<label>Nome<input id="cNome" value="${esc(c?.nome)}"></label><label>Endereço de entrega (rua, número e complemento)<input id="cEnd" value="${esc(c?.endereco)}"></label><label>Bairro<input id="cBai" list="bairros" value="${esc(c?.bairro)}"></label><label>Telefone<input id="cTel" type="tel" value="${esc(c?.telefone)}"></label><label>Forma de cobrança<select id="cPag" data-cob="c"><option value="avulso">Paga a cada encomenda</option><option value="acumulado">Plano (paga depois, com valor fechado)</option></select></label><div class="row3" id="cPlano" hidden><label>Encomendas no plano<input id="cLim" type="number" inputmode="numeric" min="0" step="1" placeholder="Ex.: 20"></label><label>Valor do plano (R$)<input id="cVP" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Ex.: 180"></label><label>Dia do pagamento<input id="cDia" type="number" inputmode="numeric" min="1" max="31" step="1" placeholder="Ex.: 24"></label></div><label>Observação<textarea id="cObs">${esc(c?.obs)}</textarea></label><div class="warn" id="cErr"></div>`,
  [{t:'Cancelar'},{t:'Salvar',cls:'main',f:()=>{const nome=$('cNome').value.trim();if(!nome){$('cErr').textContent='Preencha o nome.';return false}
   const dup=acharCliente(nome);if(dup&&dup.id!==c?.id){$('cErr').textContent='Já existe um cliente com esse nome.';return false}
-  const o={...(c||{}),id:c?.id||novoId(),nome,endereco:$('cEnd').value.trim(),bairro:$('cBai').value.trim(),telefone:$('cTel').value.trim(),obs:$('cObs').value.trim(),criadoEm:c?.criadoEm||Date.now()};delete o.exemplo;
+  const o={...(c||{}),id:c?.id||novoId(),nome,endereco:$('cEnd').value.trim(),bairro:$('cBai').value.trim(),telefone:$('cTel').value.trim(),obs:$('cObs').value.trim(),criadoEm:c?.criadoEm||Date.now(),...lerCob('c',c)};delete o.exemplo;
   gravar('clientes',o).then(ok=>ok&&toast('Cliente salvo.'))}}]);
+ preencherCob('c',c);
  setTimeout(()=>$('cNome').focus(),30);
 }
 $('kForm').addEventListener('submit',async e=>{
  e.preventDefault();const nome=$('kNome').value.trim();$('kErr').textContent='';if(!nome)return;
  const d=acharCliente(nome);if(d){$('kErr').textContent='Já existe um cliente com esse nome. Para mudar os dados, toque em editar na lista abaixo.';return}
- const o={id:novoId(),nome,endereco:$('kEnd').value.trim(),bairro:$('kBai').value.trim(),telefone:$('kTel').value.trim(),obs:$('kObs').value.trim(),criadoEm:Date.now()};
- if(await gravar('clientes',o)){toast(nome+' cadastrado.');for(const i of['kNome','kEnd','kBai','kTel','kObs'])$(i).value='';$('kNome').focus()}
+ const o={id:novoId(),nome,endereco:$('kEnd').value.trim(),bairro:$('kBai').value.trim(),telefone:$('kTel').value.trim(),obs:$('kObs').value.trim(),criadoEm:Date.now(),...lerCob('k')};
+ if(await gravar('clientes',o)){toast(nome+' cadastrado.');for(const i of['kNome','kEnd','kBai','kTel','kObs'])$(i).value='';limparCob('k');$('kNome').focus()}
 });
 $('qc').addEventListener('input',renderClientes);$('bairroC').addEventListener('change',renderClientes);
 $('bairroF').addEventListener('change',()=>{F.bairro=$('bairroF').value;gravarFiltros();render()});
@@ -243,12 +308,13 @@ $('bEx').addEventListener('click',()=>caixa('Apagar exemplos?','<p style="margin
 async function baixar(nome,blob){
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nome;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);
 }
-$('bBk').addEventListener('click',()=>caixa('Baixar cópia de segurança','<p class="note" style="margin:0">A cópia tem todos os dados dos clientes. Guarde o arquivo num lugar com senha.</p>',[{t:'Cancelar'},{t:'Baixar cópia',cls:'main',f:()=>{baixar('Encomendas cópia de segurança '+hoje()+'.json',new Blob([JSON.stringify({itens,clientes,valorPadrao},null,1)],{type:'application/json'}))}}]));
+$('bBk').addEventListener('click',()=>caixa('Baixar cópia de segurança','<p class="note" style="margin:0">A cópia tem todos os dados dos clientes. Guarde o arquivo num lugar com senha.</p>',[{t:'Cancelar'},{t:'Baixar cópia',cls:'main',f:()=>{baixar('Encomendas cópia de segurança '+hoje()+'.json',new Blob([JSON.stringify({itens,clientes,pagamentos:pags,valorPadrao},null,1)],{type:'application/json'}))}}]));
 $('fBk').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
  try{const d=JSON.parse(await f.text());const L=Array.isArray(d)?d:d.itens,C=Array.isArray(d.clientes)?d.clientes:[];if(!Array.isArray(L))throw 0;
   toast('Restaurando a cópia.');
   const n=await gravarVarios('encomendas',L.filter(x=>x&&x.destinatario).map(x=>({...x,id:String(x.id||novoId())})));
   const m=await gravarVarios('clientes',C.filter(c=>c&&c.nome).map(c=>({...c,id:String(c.id||novoId())})));
+  if(Array.isArray(d.pagamentos))await gravarVarios('pagamentos',d.pagamentos.filter(p=>p&&p.cliente).map(p=>({...p,id:String(p.id||novoId())})));
   toast(n+' encomendas e '+m+' clientes restaurados.')}
  catch(err){toast('Esse arquivo não é uma cópia de segurança válida.')}});
 
@@ -290,21 +356,22 @@ function xlsx(sheets){
 }
 const HE=['Chegada','Rastreio','Transportadora','Destinatário','Endereço','Bairro','Telefone','Valor','Entregue','Data da entrega','Pago','Data do pagamento','Forma de pagamento','Observação'];
 const WE=[12,20,16,24,36,20,16,11,10,15,8,17,18,30];
-const HC=['Nome','Endereço','Bairro','Telefone','Observação'];
+const HC=['Nome','Endereço','Bairro','Telefone','Observação','Forma de cobrança','Encomendas no plano','Valor do plano','Dia do pagamento'];
 const linhaEnc=x=>[x.chegada?{d:x.chegada}:'',x.rastreio||'',x.transportadora||'',x.destinatario,x.endereco||'',x.bairro||'',x.telefone||'',{m:+x.valor||0},x.entregue?'Sim':'Não',x.entregueEm?{d:x.entregueEm}:'',x.pago?'Sim':'Não',x.pagoEm?{d:x.pagoEm}:'',x.forma||'',x.obs||''];
 function porBairro(L){const m=new Map();for(const x of L){const b=String(x.bairro||'').trim(),k=norm(b)||'~';const o=m.get(k)||{nome:b||'Sem bairro informado',t:0,a:0,np:0,v:0};o.t++;if(!x.entregue)o.a++;if(!x.pago){o.np++;o.v+=+x.valor||0}m.set(k,o)}
  return[...m.entries()].sort((a,b)=>a[0].localeCompare(b[0],'pt-BR')).map(([,o])=>[o.nome,o.t,o.a,o.np,{m:o.v}])}
 function planilha(L,titulo){
  const n=numeros(L),meses={};
  L.filter(x=>x.pago&&x.pagoEm).forEach(x=>{const k=x.pagoEm.slice(0,7);meses[k]=meses[k]||{q:0,v:0};meses[k].q++;meses[k].v+=+x.valor||0});
- const res=[[{b:'Indicador'},{b:'Valor'}],['Conteúdo da planilha',titulo],['Encomendas',n.total],['A entregar',n.aEnt],['Entregues',n.ent],['Pagas',n.pg],['Não pagas',n.naoPg],['Valor já pago',{m:n.recebido}],['Valor a receber',{m:n.aberto}],
+ const res=[[{b:'Indicador'},{b:'Valor'}],['Conteúdo da planilha',titulo],['Encomendas',n.total],['A entregar',n.aEnt],['Entregues',n.ent],['Pagas',n.pg],['Não pagas',n.naoPg],['Valor já pago (sem planos)',{m:n.recebido}],['Recebido em planos (total)',{m:pags.reduce((t,p)=>t+(+p.valor||0),0)}],['Valor a receber',{m:n.aberto}],
   ['Recebido hoje ('+br(hoje())+')',{m:n.dia}],['Recebido na semana ('+br(n.ini)+' a '+br(n.fim)+')',{m:n.sem}],['Recebido no mês ('+n.mesNome+')',{m:n.mes}],[],
   [{b:'Mês do pagamento'},{b:'Encomendas pagas'},{b:'Total recebido'}],...Object.keys(meses).sort().map(k=>[MESES[+k.slice(5)-1]+' de '+k.slice(0,4),meses[k].q,{m:meses[k].v}]),[],
   [{b:'Bairro'},{b:'Encomendas'},{b:'A entregar'},{b:'Não pagas'},{b:'Valor a receber'}],...porBairro(L)];
  const L2=[...L].sort((a,b)=>(a.chegada||'').localeCompare(b.chegada||''));
  const C=[...clientes].sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'));
  return xlsx([{name:'Encomendas',rows:[HE.map(h=>({b:h})),...L2.map(linhaEnc)],widths:WE},{name:'Resumo',rows:res,widths:[44,22,16,14,18]},
-  {name:'Clientes',rows:[HC.map(h=>({b:h})),...C.map(c=>[c.nome,c.endereco||'',c.bairro||'',c.telefone||'',c.obs||''])],widths:[28,40,20,18,30]}]);
+  {name:'Clientes',rows:[HC.map(h=>({b:h})),...C.map(c=>[c.nome,c.endereco||'',c.bairro||'',c.telefone||'',c.obs||'',ehPlano(c)?'Plano':'A cada encomenda',ehPlano(c)&&c.limite?+c.limite:'',ehPlano(c)&&c.valorPlano?{m:+c.valorPlano}:'',ehPlano(c)&&c.diaPagamento?+c.diaPagamento:''])],widths:[28,40,20,18,30,18,18,16,16]},
+  {name:'Planos pagos',rows:[['Data do pagamento','Cliente','Valor','Forma de pagamento','Encomendas no plano','Início do plano'].map(h=>({b:h})),...[...pags].sort((a,b)=>(a.data||'').localeCompare(b.data||'')).map(p=>[p.data?{d:p.data}:'',p.cliente,{m:+p.valor||0},p.forma||'',+p.qtd||0,p.inicio?{d:p.inicio}:''])],widths:[18,28,14,18,18,16]}]);
 }
 $('bExp').addEventListener('click',()=>{
  if(!itens.length)return toast('Ainda não há encomendas para exportar.');
@@ -448,7 +515,7 @@ function infoCliente(){
  const nome=$('rNome').value.trim(),c=acharCliente(nome);
  if(!nome){$('rInfo').innerHTML='';$('rNovo').hidden=true;return null}
  if(c){$('rNovo').hidden=true;const n=itens.filter(x=>norm(x.destinatario)===norm(c.nome)&&!x.entregue).length;
-  $('rInfo').innerHTML=`<div class="rcli"><b>${esc(c.nome)}</b><br>${esc(c.endereco||'Sem endereço cadastrado')}${c.bairro?' · '+esc(c.bairro):''}${c.telefone?' · '+esc(c.telefone):''}${n?`<br>Já tem ${n} encomenda${n>1?'s':''} esperando entrega.`:''}${rOrdem==='cli'?'<br>Depois de registrar, o cliente continua selecionado para você lançar outro rastreio dele.':''}</div>`;return c}
+  $('rInfo').innerHTML=`<div class="rcli"><b>${esc(c.nome)}</b><br>${esc(c.endereco||'Sem endereço cadastrado')}${c.bairro?' · '+esc(c.bairro):''}${c.telefone?' · '+esc(c.telefone):''}${n?`<br>Já tem ${n} encomenda${n>1?'s':''} esperando entrega.`:''}${rOrdem==='cli'?'<br>Depois de registrar, o cliente continua selecionado para você lançar outro rastreio dele.':''}</div>`+avisoConta(c.nome);return c}
  const q=norm(nome),temSug=clientes.some(x=>norm([x.nome,x.endereco,x.bairro,x.telefone].join(' ')).includes(q));
  $('rNovo').hidden=false;$('rInfo').innerHTML=`<div class="rcli novo">${temSug?'Toque num dos clientes acima ou, se for alguém novo, preencha o endereço abaixo.':'Cliente novo. Preencha o endereço e ele fica cadastrado junto com a encomenda.'}</div>`;return null;
 }
@@ -485,10 +552,11 @@ $('rEnc').addEventListener('submit',async e=>{
  const tr=$('rTr').value==='Outra'?($('rOutra').value.trim()||'Outra'):$('rTr').value;
  const it={id:novoId(),rastreio:$('rTrk').value.trim(),transportadora:tr,chegada:$('rCh').value||hoje(),destinatario:c?c.nome:nome,
   endereco:c?(c.endereco||''):$('rEnd').value.trim(),bairro:c?(c.bairro||''):$('rBai').value.trim(),telefone:c?(c.telefone||''):$('rTel').value.trim(),
-  valor:Math.round((parseFloat($('rVal').value)||0)*100)/100,entregue:false,entregueEm:'',pago:false,pagoEm:'',forma:'',obs:$('rObs').value.trim(),criadoEm:Date.now()};
+  valor:ehPlano(c)?0:Math.round((parseFloat($('rVal').value)||0)*100)/100,entregue:false,entregueEm:'',pago:false,pagoEm:'',forma:'',obs:$('rObs').value.trim(),criadoEm:Date.now(),plano:ehPlano(c)};
  $('rOk').disabled=true;const ok=await gravar('encomendas',it);
  if(ok){if(!c)await garantirCliente(it.destinatario,it.endereco,it.telefone,it.bairro);
-  toast('Encomenda de '+it.destinatario+' registrada.');
+  if(ehPlano(c)){const lim=+c.limite||0,n=abertasDe(c.nome).length+(itens.some(x=>x.id===it.id)?0:1);toast(`Registrada: ${n}${lim?' de '+lim:''} do plano de ${c.nome}.`+(lim&&n>=lim?' Plano completo: hora de renovar.':''))}
+  else toast('Encomenda de '+it.destinatario+' registrada.');
   const limpar=rOrdem==='cli'?['rTrk','rObs']:['rNome','rTrk','rEnd','rBai','rTel','rObs'];for(const i of limpar)$(i).value='';$('rWTrk').textContent='';
   if(rOrdem==='cli'&&!c){$('rNome').value=it.destinatario;for(const i of['rEnd','rBai','rTel'])$(i).value=''}
   infoCliente();sugestoes();$(rOrdem==='cli'?'rTrk':'rTrk').focus()}
@@ -497,8 +565,8 @@ $('rEnc').addEventListener('submit',async e=>{
 $('rCliF').addEventListener('submit',async e=>{
  e.preventDefault();const nome=$('cNomeR').value.trim();$('cErrR').textContent='';if(!nome)return;
  if(acharCliente(nome)){$('cErrR').textContent='Já existe um cliente com esse nome. Para mudar os dados dele, use a aba Clientes no Controle.';return}
- const o={id:novoId(),nome,endereco:$('cEndR').value.trim(),bairro:$('cBaiR').value.trim(),telefone:$('cTelR').value.trim(),obs:$('cObsR').value.trim(),criadoEm:Date.now()};
- if(await gravar('clientes',o)){toast(nome+' cadastrado.');for(const i of['cNomeR','cEndR','cBaiR','cTelR','cObsR'])$(i).value='';$('cNomeR').focus()}
+ const o={id:novoId(),nome,endereco:$('cEndR').value.trim(),bairro:$('cBaiR').value.trim(),telefone:$('cTelR').value.trim(),obs:$('cObsR').value.trim(),...lerCob('cR'),criadoEm:Date.now()};
+ if(await gravar('clientes',o)){toast(nome+' cadastrado.');for(const i of['cNomeR','cEndR','cBaiR','cTelR','cObsR'])$(i).value='';limparCob('cR');$('cNomeR').focus()}
 });
 
 /* ---------- login ---------- */
@@ -516,7 +584,6 @@ $('fLogin').addEventListener('submit',async e=>{e.preventDefault();const em=$('l
 $('lEsq').addEventListener('click',async()=>{const em=$('lEmail').value.trim();if(!em){$('lErr').textContent='Digite o seu e-mail acima e toque de novo em Esqueci a senha.';return}
  try{await sendPasswordResetEmail(auth,em);$('lErr').textContent='Se esse e-mail tiver conta, chegará uma mensagem para criar uma senha nova. Confira também o spam.'}catch(err){$('lErr').textContent=msgErro(err)}});
 $('bSair').addEventListener('click',()=>caixa('Sair da conta?','<p style="margin:0">Para ver as encomendas de novo, será preciso entrar com e-mail e senha.</p>',[{t:'Cancelar'},{t:'Sair',cls:'main',f:()=>{signOut(auth)}}]));
-
 
 /* ---------- demonstração: clientes e encomendas fictícios, recriados a cada carregamento da página ---------- */
 let demoSemeado=false;
@@ -538,8 +605,17 @@ async function semearDemo(){
   ['Gael Monteiro','Rua Nova Esperança, 64, loja','Centro','(21) 99000-0111'],
   ['Valéria Sampaio','Praça da Matriz, 5, sala 2','Centro','(21) 99000-0112']
  ];
- const t0=Date.now();
+ const t0=Date.now(),planoEnc=[];
+ const somaDiaHoje=n=>+somaDias(hoje(),n).slice(8);
+ const diasDesde=s=>Math.max(0,Math.round((parse(hoje())-parse(s))/864e5));
+ const cicloInicio=(dia,voltas)=>{if(!voltas)return hoje();const d=parse(hoje());let y=d.getFullYear(),m=d.getMonth();const mk=(y,m)=>iso(new Date(y,m,Math.min(dia,new Date(y,m+1,0).getDate())));let v=mk(y,m);if(v>=hoje()){m--;v=mk(y,m)}if(voltas>1)v=mk(y,m-(voltas-1));return v};
  const clientes=CLI.map(([nome,endereco,bairro,telefone],i)=>({id:'cli'+(i+1),nome,endereco,bairro,telefone,obs:i===3?'Deixar com o porteiro se não houver ninguém.':'',criadoEm:t0-(60-i)*864e5}));
+ // 3 clientes com plano (paga depois, valor fechado): um perto de completar, um com o pagamento atrasado e um no começo
+ const PLANOS=[['cli1',20,180,24,18,1],['cli5',10,90,somaDiaHoje(-2),7,2],['cli9',15,130,somaDiaHoje(9),3,1],['cli10',12,120,somaDiaHoje(0),0,0]];
+ const pagamentos=[];
+ for(const[id,lim,vp,dia,usadas,voltas]of PLANOS){const c=clientes.find(x=>x.id===id);const ini=cicloInicio(dia,voltas);Object.assign(c,{pagamento:'acumulado',limite:lim,valorPlano:vp,diaPagamento:dia,inicioCiclo:ini});
+  pagamentos.push({id:'pag'+id,cliente:c.nome,valor:vp,data:ini,forma:'Pix',qtd:lim-2,inicio:somaDias(ini,-30),criadoEm:t0-40*864e5});
+}
  const codigo=tr=>({'Correios':()=>'Q'+'ABCDEFGHJKLMNPRSTUVWXYZ'[Math.floor(rnd()*23)]+dig(9)+'BR','Mercado Livre':()=>'4'+dig(10),'Shopee':()=>'BR'+dig(13),'Amazon':()=>'TBA'+dig(12),'Shein':()=>'SH'+dig(12),'Jadlog':()=>dig(14),'Magalu':()=>'MG'+dig(11),'TikTok Shop':()=>'TT'+dig(13),'Loggi':()=>'LG'+dig(10)}[tr]||(()=>dig(12)))();
  const TR=['Mercado Livre','Shopee','Correios','Amazon','Mercado Livre','Shein','Shopee','Jadlog','Magalu','TikTok Shop','Correios','Loggi'];
  const FORMAS=['Pix','Pix','Pix','Dinheiro','Cartão'];
@@ -547,7 +623,7 @@ async function semearDemo(){
  for(let k=0;k<34;k++){
   const dias=Math.floor(k*1.1);
   const chegada=somaDias(hoje(),-dias);
-  const c=clientes[Math.floor(rnd()*clientes.length)];
+  const avulsos=clientes.filter(x=>x.pagamento!=='acumulado');const c=avulsos[Math.floor(rnd()*avulsos.length)];
   const tr=TR[Math.floor(rnd()*TR.length)];
   const valor=rnd()<0.8?10:15;
   let entregue=false,entregueEm='',pago=false,pagoEm='',forma='';
@@ -556,16 +632,21 @@ async function semearDemo(){
   if(!entregue&&rnd()<0.2){pago=true;pagoEm=chegada;forma='Pix'}
   encomendas.push({id:'enc'+(k+1),rastreio:codigo(tr),transportadora:tr,chegada,destinatario:c.nome,endereco:c.endereco,bairro:c.bairro,telefone:c.telefone,valor,entregue,entregueEm,pago,pagoEm,forma,obs:k===2?'Caixa grande, frágil.':'',criadoEm:t0-dias*864e5-k*6e4});
  }
+
+ for(const[id,lim,vp,dia,usadas]of PLANOS){const c=clientes.find(x=>x.id===id),ini=c.inicioCiclo;
+  for(let u=0;u<usadas;u++){const ch=somaDias(ini,Math.min(Math.floor((u+1)*(diasDesde(ini)/(usadas+1))),diasDesde(ini)));const tr=TR[Math.floor(rnd()*TR.length)];const ent=ch<hoje()||rnd()<0.5;
+   planoEnc.push({id:'pl'+id+'-'+u,rastreio:codigo(tr),transportadora:tr,chegada:ch,destinatario:c.nome,endereco:c.endereco,bairro:c.bairro,telefone:c.telefone,valor:0,entregue:ent,entregueEm:ent?ch:'',pago:false,pagoEm:'',forma:'',obs:'',criadoEm:t0-diasDesde(ch)*864e5-u*6e4,plano:true})}}
  await setDoc(doc(fdb,'usuarios',UID,'config','geral'),{valorPadrao:10});
  await gravarVarios('clientes',clientes);
- await gravarVarios('encomendas',encomendas);
+ await gravarVarios('encomendas',encomendas.concat(planoEnc));
+ await gravarVarios('pagamentos',pagamentos);
 }
 
 /* ---------- início ---------- */
 try{const f=JSON.parse(localStorage.getItem(LS+'-filtros')||'null');if(f)F={...F,...f}}catch(e){}
 try{localStorage.removeItem(LS);const o=localStorage.getItem(LS+'-ordem');if(o==='cli'||o==='trk')rOrdem=o}catch(e){}
 onAuthStateChanged(auth,u=>{
- subs.forEach(f=>f());subs=[];itens=[];clientes=[];valorPadrao=10;carregado=false;
+ subs.forEach(f=>f());subs=[];itens=[];clientes=[];pags=[];valorPadrao=10;carregado=false;
  if(!u){UID=null;$('vApp').hidden=true;$('vLogin').hidden=false;$('lSenha').value='';$('lConf').value='';['ovForm','ovMsg','ovImp'].forEach(fechar);render();return}
  UID=u.uid;tela='reg';$('rVal').value='';$('vLogin').hidden=true;$('vApp').hidden=false;render();
  const tm=setTimeout(()=>{$('status').textContent='Os dados ainda não chegaram. Verifique a conexão.'},10000);
@@ -573,6 +654,7 @@ onAuthStateChanged(auth,u=>{
  subs.push(onSnapshot(collection(fdb,'usuarios',UID,'encomendas'),s=>{itens=s.docs.map(d=>({...d.data(),id:d.id}));carregado=true;clearTimeout(tm);render()},erro));
  subs.push(onSnapshot(collection(fdb,'usuarios',UID,'clientes'),s=>{clientes=s.docs.map(d=>({...d.data(),id:d.id}));render()},erro));
  semearDemo();
+ subs.push(onSnapshot(collection(fdb,'usuarios',UID,'pagamentos'),s=>{pags=s.docs.map(d=>({...d.data(),id:d.id}));render()},()=>{}));
  subs.push(onSnapshot(doc(fdb,'usuarios',UID,'config','geral'),s=>{if(s.exists()){valorPadrao=+s.data().valorPadrao||10;render()}},()=>{}));
 });
 }
