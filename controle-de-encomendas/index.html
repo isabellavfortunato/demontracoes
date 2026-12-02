@@ -29,6 +29,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none !important}
+#rSug:empty,#rInfo:empty,#rWTrk:empty,#rErr:empty,#wTrk:empty,#kErr:empty,#cErrR:empty{display:none}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Barlow Semi Condensed",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.num,.btn,.chip,.tab{font-family:"Barlow Condensed","Arial Narrow",sans-serif}
 .wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,14px)}
@@ -162,7 +163,7 @@ td.ex{color:var(--mute);font-size:14px;overflow-wrap:anywhere}
  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.money{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
  .c{padding:10px 12px;border-radius:10px}.c .num{font-size:26px}.c .l{font-size:13px}.c .s{font-size:12px}
  .money .c .num{font-size:18px}.money .c .l{font-size:12px;line-height:1.2}
- .tabs{margin-top:12px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tab{flex:1 0 auto;font-size:17px;min-height:46px;padding:0 10px;white-space:nowrap;border-radius:10px 10px 0 0}
+ .tabs{margin-top:12px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tab{flex:1 0 auto;font-size:16px;min-height:46px;padding:0 8px;white-space:nowrap;border-radius:10px 10px 0 0}
  h1{font-size:23px;white-space:nowrap}.status .r{display:none}.modo{min-height:54px;padding:8px 14px}.modo span{display:none}.modo b{font-size:25px}
  #vCon section{padding-top:16px}#vReg{padding-top:4px}
  main{padding:14px 0 calc(40px + env(safe-area-inset-bottom))}
@@ -180,9 +181,10 @@ td.ex{color:var(--mute);font-size:14px;overflow-wrap:anywhere}
  .pane .pbtn .btn{flex:1}
  .login .pane{min-height:0;border-radius:14px;padding:20px}
  .mapt thead{display:none}.mapt tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.mapt td{border:0;padding:2px 0}
- .seg button{min-height:52px;font-size:19px}.rform{padding:14px}
+ .seg button{min-height:52px;font-size:18px;line-height:1.1;padding:4px 6px}
+ .fg label:first-of-type{grid-column:1/-1}.rform{padding:14px}
  .toast{bottom:auto;top:calc(12px + env(safe-area-inset-top));width:max-content;max-width:calc(100vw - 28px);text-align:center}
- .rform .pbtn,.btn.full{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom));z-index:2;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+ .btn.full{margin-top:4px}
 }
 @media(max-width:600px){.it{grid-template-columns:minmax(0,1fr)}.side{align-items:flex-start;flex-direction:row;flex-wrap:wrap;justify-content:space-between}.tgs{justify-content:flex-start}.row2{grid-template-columns:minmax(0,1fr)}.fg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fg select{grid-column:1/-1}.tab{padding:0 14px}}
 </style>
@@ -222,7 +224,7 @@ td.ex{color:var(--mute);font-size:14px;overflow-wrap:anywhere}
   <form class="rform f" id="rEnc" autocomplete="off">
    <div class="seg min" id="rOrdem"><button type="button" data-o="cli">Começar pelo cliente</button><button type="button" data-o="trk">Começar pelo rastreio</button></div>
    <div id="rBlocoCli" class="f">
-   <label>Para qual cliente<input id="rNome" class="grande" autocomplete="off" autocorrect="off" enterkeyhint="next" placeholder="Digite o nome, a rua, o bairro ou o telefone" required></label>
+   <label>Para qual cliente<input id="rNome" class="grande" autocomplete="off" autocorrect="off" enterkeyhint="next" placeholder="Nome, rua, bairro ou telefone" required></label>
    <div class="sug" id="rSug"></div>
    <div id="rInfo"></div>
    <div id="rNovo" class="f" hidden>
