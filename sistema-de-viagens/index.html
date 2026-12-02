@@ -67,7 +67,7 @@ main{max-width:1180px;margin:0 auto;padding:24px max(20px,env(safe-area-inset-ri
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
 .card-num{background:#fff;border-radius:var(--raio);padding:18px;box-shadow:var(--sombra);border:1px solid var(--linha);display:flex;flex-direction:column;gap:4px;min-width:0}
 .card-num .rot{font-size:15px;color:var(--suave)}
-.card-num strong{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:28px;color:var(--roxo-esc);line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-num strong{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:28px;color:var(--roxo-esc);line-height:1.1}
 .card-num small{color:var(--suave);font-size:14px}
 .card-num.alerta strong{color:var(--vermelho)}
 .card-num.bom strong{color:var(--verde)}
@@ -214,9 +214,49 @@ tr[data-acao]:hover td{background:#fbf7fc}
   .painel-topo h2{font-size:27px}
   .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .card-num{padding:14px}
-  .card-num strong{font-size:22px}
+  .card-num strong{font-size:clamp(17px,5.6vw,23px)}
+  .card-num .rot{font-size:14px}
+  .card-num small{font-size:13px}
+  .topo{gap:12px;padding-top:calc(8px + env(safe-area-inset-top));padding-bottom:8px}
+  .marca{font-size:20px}
+  .marca-icone{width:30px;height:30px}
+  .sair{padding:6px 12px;font-size:14px}
+  main{padding-top:16px;padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right));padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+  .secao{margin-top:22px}
+  .secao-cab{margin-bottom:10px}
+  .secao-cab h2{font-size:26px}
+  .secao-cab p{font-size:15px}
+  .hero{border-radius:20px;padding:18px;align-items:center}
+  .hero h1{font-size:25px}
+  .hero p{font-size:14px}
+  .hero .sup{font-size:13px}
+  .fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(80px + env(safe-area-inset-bottom));z-index:25;border-radius:999px;padding:12px 22px;min-height:52px;box-shadow:0 8px 24px rgba(74,26,94,.35);font-size:17px}
+  .fab::before{content:"+";font-size:24px;line-height:1;margin-right:2px}
+  .vcard-capa{min-height:104px;padding:14px 14px 14px}
+  .vcard-capa h3{font-size:23px}
+  .vgrade{gap:12px}
+  .linha{padding:12px 14px;gap:10px}
+  .linha .dir{max-width:46%}
+  .linha .dir strong{font-size:15px;white-space:nowrap}
+  .tabela{font-size:14px}
+  .tabela th,.tabela td{padding:9px 10px}
+  .chip{padding:7px 14px;min-height:40px;font-size:14px}
+  .barra{margin:12px 0}
+  .so-desk{display:none !important}
+  .painel-cab{padding-top:calc(10px + env(safe-area-inset-top));padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+  .painel-topo{gap:10px;align-items:center}
+  .painel-topo h2{font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .painel-topo p{font-size:13px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .voltar{padding:8px 10px;font-size:15px}
+  .subabas{margin-top:8px;gap:6px;justify-content:space-between}
+  .subabas button{flex:none;font-size:15px;padding:10px 4px;min-height:46px}
+  .painel-corpo{padding:16px max(14px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+  .painel-corpo h3{font-size:22px;margin:20px 0 10px}
+  .dados{grid-template-columns:1fr}
   .linha{align-items:flex-start}
 }
+@media (min-width:901px){.so-cel{display:none !important}}
+@media (max-width:370px){.subabas button{font-size:14px}.nav button{font-size:13px}}
 @media print{
   body{background:#fff}
   body > *{display:none !important}
@@ -228,6 +268,8 @@ tr[data-acao]:hover td{background:#fbf7fc}
 }
 .faixa-demo{background:#fff4e0;color:#5a3a05;border-bottom:1px solid #f0d9a8;padding:10px max(20px,env(safe-area-inset-right)) 10px max(20px,env(safe-area-inset-left));display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:15px}
 .faixa-demo button{background:#fff;border:1.5px solid #a8620a;color:#a8620a;border-radius:12px;padding:6px 14px;min-height:40px;font-weight:600}
+@media (max-width:900px){.faixa-demo{padding:6px max(14px,env(safe-area-inset-right)) 6px max(14px,env(safe-area-inset-left));font-size:13px;flex-wrap:nowrap}.faixa-demo .longo{display:none}.faixa-demo button{min-height:34px;padding:4px 10px;font-size:13px;flex:none}}
+@media (min-width:901px){.faixa-demo .curto{display:none}}
 @media print{.faixa-demo{display:none !important}}
 </style>
 </head>
@@ -265,7 +307,7 @@ tr[data-acao]:hover td{background:#fbf7fc}
     </nav>
     <button class="sair" data-acao="sair">Sair</button>
   </header>
-  <div class="faixa-demo"><span><strong>Demonstração com dados fictícios.</strong> Tudo funciona, mas nada fica salvo depois que a página é fechada.</span><button type="button" id="restaurar-demo">Restaurar exemplo</button></div>
+  <div class="faixa-demo"><span class="longo"><strong>Demonstração com dados fictícios.</strong> Tudo funciona, mas nada fica salvo depois que a página é fechada.</span><span class="curto"><strong>Demonstração:</strong> nada fica salvo ao fechar.</span><button type="button" id="restaurar-demo">Restaurar</button></div>
   <main id="conteudo"></main>
 </div>
 
@@ -812,7 +854,7 @@ function telaViagens() {
   let l = filtrarViagens(S.filtroViagem);
   if (q) l = l.filter(v => [v.destino, v.clienteNome, v.consultor, v.passageiros].join(' ').toLowerCase().includes(q));
   return `
-  <div class="secao-cab"><div><h2>Viagens</h2><p>Cada pedido vira uma viagem, do orçamento ao pós-viagem</p></div><button class="btn" data-acao="nova-viagem">Nova viagem</button></div>
+  <div class="secao-cab"><div><h2>Viagens</h2><p>Cada pedido vira uma viagem, do orçamento ao pós-viagem</p></div><button class="btn fab" data-acao="nova-viagem">Nova viagem</button></div>
   <div class="chips">${FILTROS_V.map(([k, n]) => `<button class="chip ${S.filtroViagem === k ? 'ativo' : ''}" data-acao="filtro-viagem" data-f="${k}">${n}<span class="n">${filtrarViagens(k).length}</span></button>`).join('')}</div>
   <div class="barra"><input class="busca" id="busca-viagem" type="search" placeholder="Buscar por destino, cliente ou consultor" value="${esc(S.busca)}"></div>
   ${l.length ? `<div class="vgrade">${ordenarViagens(l).map(cartaoViagem).join('')}</div>` : `<p class="vazio">${S.viagens.length ? 'Nenhuma viagem neste filtro' : 'Nenhuma viagem cadastrada ainda. Comece em Nova viagem.'}</p>`}`;
@@ -823,7 +865,7 @@ function telaClientes() {
   let l = [...S.clientes].sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
   if (q) l = l.filter(c => [c.nome, c.telefone, c.email].join(' ').toLowerCase().includes(q));
   return `
-  <div class="secao-cab"><div><h2>Clientes</h2><p>Cadastro, documentos, histórico de viagens e pós-viagem</p></div><button class="btn" data-acao="novo-cliente">Novo cliente</button></div>
+  <div class="secao-cab"><div><h2>Clientes</h2><p>Cadastro, documentos, histórico de viagens e pós-viagem</p></div><button class="btn fab" data-acao="novo-cliente">Novo cliente</button></div>
   <div class="barra"><input class="busca" id="busca-cliente" type="search" placeholder="Buscar por nome, telefone ou e-mail" value="${esc(S.buscaCli)}"></div>
   ${l.length ? `<div class="lista">${l.map(c => {
     const vs = S.viagens.filter(v => v.clienteId === c.id);
@@ -847,7 +889,7 @@ function telaFinanceiro() {
   if (S.subFin === 'cancelamentos') {
     const cs = S.viagens.filter(v => v.status === 'cancelada');
     corpo = `<div class="cards">${card('Reembolsos a devolver', moeda(soma(cs, v => v.reembolso)), qtd(cs.length, 'viagem cancelada', 'viagens canceladas'))}${card('Valores retidos', moeda(soma(cs, v => v.retido)), 'Multas e taxas de fornecedores')}${card('Créditos para o cliente', moeda(soma(cs, v => v.credito)), 'Para usar em outra viagem')}</div>
-    <div class="secao">${cs.length ? `<div class="rolagem"><table class="tabela"><thead><tr><th>Viagem</th><th>Cliente</th><th class="num">Reembolso</th><th class="num">Retido</th><th class="num">Crédito</th><th>Prazo</th></tr></thead><tbody>
+    <div class="secao">${cs.length ? `<div class="lista so-cel">${cs.map(v => `<button class="linha" data-acao="abrir-viagem" data-id="${esc(v.id)}"><div><strong>${esc(v.destino)}</strong><small>${esc(v.clienteNome)}${v.prazoReembolso ? ' • Devolver até ' + esc(dataBR(v.prazoReembolso)) : ''}</small><small>Retido ${esc(moeda(v.retido))} • Crédito ${esc(moeda(v.credito))}</small></div><div class="dir"><strong>${esc(moeda(v.reembolso))}</strong><small>a devolver</small></div></button>`).join('')}</div><div class="rolagem so-desk"><table class="tabela"><thead><tr><th>Viagem</th><th>Cliente</th><th class="num">Reembolso</th><th class="num">Retido</th><th class="num">Crédito</th><th>Prazo</th></tr></thead><tbody>
     ${cs.map(v => `<tr data-acao="abrir-viagem" data-id="${esc(v.id)}"><td>${esc(v.destino)}</td><td>${esc(v.clienteNome)}</td><td class="num">${moeda(v.reembolso)}</td><td class="num">${moeda(v.retido)}</td><td class="num">${moeda(v.credito)}</td><td>${esc(dataBR(v.prazoReembolso))}</td></tr>`).join('')}
     <tr class="total"><td colspan="2">Total</td><td class="num">${moeda(soma(cs, v => v.reembolso))}</td><td class="num">${moeda(soma(cs, v => v.retido))}</td><td class="num">${moeda(soma(cs, v => v.credito))}</td><td></td></tr></tbody></table></div>` : '<p class="vazio">Nenhuma viagem cancelada</p>'}</div>`;
   } else {
@@ -864,7 +906,7 @@ function telaFinanceiro() {
     ${l.length ? `<div class="lista">${l.map(x => linhaLanc(x, true)).join('')}</div>` : '<p class="vazio">Nada por aqui</p>'}`;
   }
   return `
-  <div class="secao-cab"><div><h2>Financeiro</h2><p>O dinheiro de todas as viagens num lugar só</p></div>${S.subFin !== 'cancelamentos' ? `<button class="btn" data-acao="novo-lanc" data-tipo="${S.subFin}">Novo lançamento</button>` : ''}</div>
+  <div class="secao-cab"><div><h2>Financeiro</h2><p>O dinheiro de todas as viagens num lugar só</p></div>${S.subFin !== 'cancelamentos' ? `<button class="btn fab" data-acao="novo-lanc" data-tipo="${S.subFin}">Novo lançamento</button>` : ''}</div>
   <div class="chips">${SUB_FIN.map(([k, n]) => `<button class="chip ${S.subFin === k ? 'ativo' : ''}" data-acao="sub-fin" data-s="${k}">${n}</button>`).join('')}</div>
   <div class="secao">${corpo}</div>`;
 }
@@ -874,13 +916,13 @@ function telaCadastros() {
   let corpo = '';
   if (S.subCad === 'fornecedores') {
     const l = [...S.fornecedores].sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
-    corpo = `<div class="secao-cab"><div><p>Operadoras, consolidadoras, hotéis, receptivos e seguradoras</p></div><button class="btn" data-acao="novo-fornecedor">Novo fornecedor</button></div>
+    corpo = `<div class="secao-cab"><div><p>Operadoras, consolidadoras, hotéis, receptivos e seguradoras</p></div><button class="btn fab" data-acao="novo-fornecedor">Novo fornecedor</button></div>
     ${l.length ? `<div class="lista">${l.map(f => {
       const its = S.itens.filter(i => i.fornecedorId === f.id && i.status !== 'cancelado');
       return `<button class="linha" data-acao="editar-fornecedor" data-id="${esc(f.id)}"><div><strong>${esc(f.nome)}</strong><small>${esc([f.tipo, f.contato, f.telefone].filter(Boolean).join(' • '))}</small>${f.problemas ? '<small class="pend">Tem problemas registrados</small>' : ''}</div><div class="dir"><small>${f.comissao ? 'Comissão ' + esc(numTxt(f.comissao)) + '%' : ''}</small><small>${its.length} ${its.length === 1 ? 'item' : 'itens'} • ${esc(moeda(soma(its, i => i.custo)))}</small></div></button>`;
     }).join('')}</div>` : '<p class="vazio">Nenhum fornecedor cadastrado</p>'}`;
   } else if (S.subCad === 'modelos') {
-    corpo = `<div class="secao-cab"><div><p>Textos prontos para WhatsApp e e-mail. Use {cliente}, {destino}, {ida}, {volta}, {valor} e {agencia}, que o sistema troca pelos dados da viagem.</p></div><button class="btn" data-acao="novo-modelo">Novo modelo</button></div>
+    corpo = `<div class="secao-cab"><div><p>Textos prontos para WhatsApp e e-mail. Use {cliente}, {destino}, {ida}, {volta}, {valor} e {agencia}, que o sistema troca pelos dados da viagem.</p></div><button class="btn fab" data-acao="novo-modelo">Novo modelo</button></div>
     ${S.modelos.length ? `<div class="lista">${[...S.modelos].sort((a, b) => a.titulo.localeCompare(b.titulo, 'pt-BR')).map(m => `<button class="linha" data-acao="editar-modelo" data-id="${esc(m.id)}"><div><strong>${esc(m.titulo)}</strong><small>${esc(m.texto.slice(0, 120))}${m.texto.length > 120 ? '...' : ''}</small></div></button>`).join('')}</div>` : '<p class="vazio">Nenhum modelo cadastrado</p>'}`;
   } else {
     corpo = `<div class="grade2">
