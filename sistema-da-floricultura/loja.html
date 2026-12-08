@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f3ee">
+<meta name="robots" content="noindex">
+<title>Faça seu pedido de flores</title>
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="stylesheet" href="fonts/fontes.css">
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="loja.css">
+<script src="selo-demo.js"></script>
+</head>
+<body class="vitrine">
+
+<div id="aviso" hidden role="status" aria-live="polite"></div>
+
+<header class="capa">
+  <svg class="flor" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><circle cx="32" cy="17" r="11"/><circle cx="46.3" cy="27.4" r="11"/><circle cx="40.8" cy="44.1" r="11"/><circle cx="23.2" cy="44.1" r="11"/><circle cx="17.7" cy="27.4" r="11"/></g><circle cx="32" cy="32" r="7" fill="#f7f3ee"/></svg>
+  <h1 id="v-nome">Floricultura</h1>
+  <p id="v-aviso" class="muted" hidden></p>
+</header>
+
+<main id="v-conteudo">
+  <div class="vazio">Carregando a vitrine.</div>
+</main>
+
+<div class="carrinho" id="v-carrinho" hidden>
+  <div><span id="v-qtd"></span><strong id="v-soma"></strong></div>
+  <button type="button" class="btn rosa" id="v-ir">Fazer pedido</button>
+</div>
+
+<footer class="rodape">
+  <div id="v-rodape"></div>
+  <div>Os seus dados e os de quem recebe são usados só para preparar e entregar o pedido. (Demonstração com dados fictícios: o pedido não vai para lugar nenhum.)</div>
+</footer>
+
+<script type="module" src="loja.js"></script>
+<script src="/voltar.js" defer></script>
+</body>
+</html>
