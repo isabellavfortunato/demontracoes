@@ -313,18 +313,19 @@ nav.abas .ic{display:none}
 
 <script type="module">
 const firebaseConfig = {};
-/* ===== Dados fictícios da demonstração, calculados a partir da data de hoje ===== */
-function __semente() {
+// Dados de exemplo (alunas fictícias), calculados a partir da data de hoje.
+// Todos os registros têm o código começando com "exemplo-", para poderem ser apagados depois sem tocar nos dados reais.
+const PREFIXO_EXEMPLO = 'exemplo-';
+function gerarExemplos() {
   const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const hojeD = new Date(); hojeD.setHours(0, 0, 0, 0);
   const hojeS = iso(hojeD);
   const seg = new Date(hojeD); seg.setDate(seg.getDate() - ((seg.getDay() + 6) % 7));
   const diaDaSemana = (semanas, dow) => { const d = new Date(seg); d.setDate(d.getDate() + semanas * 7 + dow); return iso(d); };
   const maisMeses = (s, n) => { const [a, m, d] = s.split('-').map(Number); const x = new Date(a, m - 1 + n, Math.min(d, 28)); return iso(x); };
-  const db = {}; const put = (c, id, v) => { db[`usuarios/demo/${c}/${id}`] = v; };
-  let n = 0; const id = p => `${p}${String(++n).padStart(4, '0')}`; const t0 = Date.now() - 90 * 864e5;
+  const lista = []; const put = (colecao, id, dados) => { lista.push({ colecao, id, dados }); };
+  let n = 0; const id = p => `${PREFIXO_EXEMPLO}${p}${String(++n).padStart(4, '0')}`; const t0 = Date.now() - 90 * 864e5;
 
-  put('config', 'geral', { nome: 'Ana Ribeiro', valorPadrao: 2500, sessoesPadrao: 12, duracaoPadrao: 60, horaInicio: 7, horaFim: 22, atualizadoEm: t0 });
 
   const coaching = [
     ['Levantamento da rotina atual: onde o tempo vai durante a semana e o que gera mais cansaço.', 'Anotar por 5 dias, de hora em hora, o que fez e o nível de energia de 1 a 5.'],
@@ -421,6 +422,12 @@ function __semente() {
   // reuniões
   [['Reunião com parceira de eventos', 1, '12:00', 60, 'Café no Leblon'], ['Gravação de conteúdo', 2, '08:00', 90, 'Estúdio'], ['Planejamento do mês', 4, '14:00', 60, 'Online'], ['Reunião com a contadora', 8, '10:00', 45, 'https://meet.google.com/ctb-abc-def']]
     .forEach(([titulo, d, hora, dur, local], k) => put('reunioes', id('r'), { titulo, data: diaDaSemana(Math.floor(d / 7), d % 7), hora, duracao: dur, local, obs: '', criadoEm: t0 + 3000 + k }));
+  return lista;
+}
+
+function __semente() {
+  const db = { 'usuarios/demo/config/geral': { nome: 'Isabella Fortunato', valorPadrao: 2500, sessoesPadrao: 12, duracaoPadrao: 60, horaInicio: 7, horaFim: 22, atualizadoEm: Date.now() } };
+  for (const x of gerarExemplos()) db[`usuarios/demo/${x.colecao}/${x.id}`] = x.dados;
   return db;
 }
 
@@ -954,7 +961,7 @@ function telaAlunos() {
     <select data-filtro="status"><option value="">Todos os status</option>${Object.entries(STATUS_ALUNO).map(([k, v]) => `<option value="${k}" ${f.status === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
     <select data-filtro="programa"><option value="">Todos os programas</option><option value="coaching" ${f.programa === 'coaching' ? 'selected' : ''}>Coaching</option><option value="mentoria" ${f.programa === 'mentoria' ? 'selected' : ''}>Mentoria</option></select>
   </div>`;
-  if (!lista.length) return html + `<div class="cartao vazio">${todos.length ? 'Nenhum aluno com esses filtros.' : 'Cadastre o seu primeiro aluno no botão Novo aluno.'}</div>`;
+  if (!lista.length) return html + `<div class="cartao vazio">${todos.length ? 'Nenhum aluno com esses filtros.' : `Cadastre o seu primeiro aluno no botão +.<br><br>Se quiser conhecer o sistema antes, carregue alunas fictícias e apague quando terminar.<br><br><button class="btn ouro" data-acao="carregarExemplos">Carregar dados de exemplo</button>`}</div>`;
   html += `<div class="listaAlunos">`;
   for (const a of lista) {
     const p = pacotesDoAluno(a.id).find(x => statusPacote(x) === 'ativo') || pacotesDoAluno(a.id)[0];
@@ -968,7 +975,7 @@ function telaAlunos() {
     const atraso = [...estado.pagamentos.values()].some(x => x.alunoId === a.id && statusParcela(x) === 'atrasado');
     html += `<button class="cartaoAluno" data-acao="ficha" data-id="${a.id}">
       <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><h3>${esc(a.nome)}</h3>
-      <span class="selo ${a.programa === 'mentoria' ? 'ouro' : a.programa === 'ambos' ? 'azul' : 'ameixa'}">${esc(PROGRAMAS[a.programa] || 'Coaching')}</span></div>
+      <span style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end">${ehExemplo(a.id) ? '<span class="selo cinza">Exemplo</span>' : ''}<span class="selo ${a.programa === 'mentoria' ? 'ouro' : a.programa === 'ambos' ? 'azul' : 'ameixa'}">${esc(PROGRAMAS[a.programa] || 'Coaching')}</span></span></div>
       <div class="linhaInfo">${esc([a.profissao, a.empresa].filter(Boolean).join(' · ') || a.email || '')}</div>
       <div class="linhaInfo">Próxima sessão: ${prox ? `${dataBr(prox.data)} às ${esc(prox.hora)}` : 'nenhuma marcada'}</div>
       ${pac}
@@ -1125,6 +1132,14 @@ function telaAjustes() {
       <button class="btn" type="submit">Salvar padrões</button>
     </form>
   </div>
+  <div class="cartao" style="max-width:720px;margin-bottom:16px">
+    <h3 style="font-size:22px;font-weight:400;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">Dados de exemplo</h3>
+    ${temExemplos()
+      ? `<p class="ajuda" style="margin:0 0 12px">A conta está com ${contarExemplos()} registros de exemplo (alunas fictícias com o selo Exemplo). Quando terminar de conhecer o sistema, apague os exemplos. Os seus dados reais não são apagados.</p>
+         <button class="btn perigo" data-acao="apagarExemplos">Apagar dados de exemplo</button>`
+      : `<p class="ajuda" style="margin:0 0 12px">Preenche a conta com 8 alunas fictícias, com fichas de sessão, pacotes, pagamentos, encontros em grupo e reuniões nas semanas atuais, para você ver como o sistema funciona. Tudo pode ser apagado depois com um clique, sem mexer nos seus dados reais.</p>
+         <button class="btn ouro" data-acao="carregarExemplos">Carregar dados de exemplo</button>`}
+  </div>
   <div class="cartao" style="max-width:720px">
     <h3 style="font-size:22px;font-weight:400;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">Cópia de segurança</h3>
     <p class="ajuda" style="margin:0 0 12px">A cópia guarda todos os alunos, as fichas das sessões e os pagamentos. O arquivo tem dados pessoais dos seus alunos: guarde em local com senha e não mande por grupos.</p>
@@ -1168,6 +1183,8 @@ $('#conteudo').addEventListener('click', ev => {
   else if (a === 'renovar') renovarPacote(el.dataset.id);
   else if (a === 'receber') abrirRecebimento(el.dataset.id);
   else if (a === 'exportar') exportar();
+  else if (a === 'carregarExemplos') carregarExemplos(el);
+  else if (a === 'apagarExemplos') apagarExemplos(el);
 });
 $('#conteudo').addEventListener('input', ev => {
   const k = ev.target.dataset.filtro; if (!k) return;
@@ -1755,6 +1772,51 @@ async function importar(arq) {
   }
   if (dados.config) { try { ops.push({ tipo: 'set', colecao: 'config', id: 'geral', dados: dados.config }); } catch (e) { } }
   try { await emLote(ops); aviso(`${ops.length} registros restaurados.`, 'ok'); } catch (e) { }
+}
+
+/* ============================================================
+   Dados de exemplo
+   ============================================================ */
+function ehExemplo(id) { return typeof id === 'string' && id.startsWith(PREFIXO_EXEMPLO); }
+function registrosDeExemplo() {
+  const lista = [];
+  for (const c of COLECOES) for (const item of estado[c].values()) {
+    const ligado = ehExemplo(item.id) || ehExemplo(item.alunoId) || ehExemplo(item.pacoteId);
+    if (ligado) lista.push({ colecao: c, item });
+  }
+  return lista;
+}
+function temExemplos() { return registrosDeExemplo().length > 0; }
+function contarExemplos() { return registrosDeExemplo().length; }
+async function carregarExemplos(botao) {
+  if (temExemplos()) { aviso('Os dados de exemplo já estão carregados.'); return; }
+  if (!await confirmar('Carregar 8 alunas fictícias com sessões, pacotes, pagamentos, encontros e reuniões? Elas aparecem com o selo Exemplo e podem ser apagadas depois em Ajustes.', 'Carregar')) return;
+  if (botao) botao.disabled = true;
+  try {
+    await emLote(gerarExemplos().map(x => ({ tipo: 'set', colecao: x.colecao, id: x.id, dados: x.dados })));
+    aviso('Dados de exemplo carregados. Para apagar, use Ajustes.', 'ok');
+    estado.aba = 'agenda'; estado.semana = segundaDa(new Date());
+    try { localStorage.setItem('coaching.aba', 'agenda'); } catch (e) { }
+    marcarAba(); desenhar(); window.scrollTo(0, 0);
+  } catch (e) { if (botao) botao.disabled = false; }
+}
+async function apagarExemplos(botao) {
+  const lista = registrosDeExemplo();
+  if (!lista.length) { aviso('Não há dados de exemplo na conta.'); return; }
+  if (!await confirmar(`Apagar os ${lista.length} registros de exemplo? Os seus alunos e registros reais continuam como estão.`)) return;
+  const ops = lista.map(x => ({ tipo: 'del', colecao: x.colecao, id: x.item.id }));
+  // Tira as alunas de exemplo dos encontros reais em que tenham sido incluídas
+  for (const e of estado.encontros.values()) {
+    if (ehExemplo(e.id)) continue;
+    const parts = (e.participantes || []).filter(x => !ehExemplo(x));
+    if (parts.length !== (e.participantes || []).length) {
+      const { id, ...dados } = e;
+      ops.push({ tipo: 'set', colecao: 'encontros', id, dados: { ...dados, participantes: parts, presentes: (e.presentes || []).filter(x => !ehExemplo(x)) } });
+    }
+  }
+  if (botao) botao.disabled = true;
+  try { await emLote(ops); aviso('Dados de exemplo apagados.', 'ok'); }
+  catch (e) { if (botao) botao.disabled = false; }
 }
 
 </script>
