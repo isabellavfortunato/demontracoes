@@ -797,6 +797,7 @@ function telaInicio() {
     <div><p class="sup">${esc(S.config?.nomeAgencia || 'Minha agência')}</p><h1>Como está a agência hoje</h1><p>${esc(dataLonga)}</p></div>
     <button class="btn btn-claro" data-acao="nova-viagem">Nova viagem</button>
   </section>
+  ${!S.viagens.length && !S.clientes.length ? `<section class="secao">${caixaExemplo()}</section>` : ''}
   <section class="secao">
     <div class="cards">
       ${card('Vendas fechadas no mês', moeda(soma(tMes, t => t.venda)), doMes.length + (doMes.length === 1 ? ' viagem' : ' viagens'))}
@@ -928,6 +929,7 @@ function telaCadastros() {
     corpo = `<div class="grade2">
       <div class="caixa"><h3 class="titulo-caixa">Dados da agência</h3><dl class="dados"><div><dt>Nome</dt><dd>${esc(S.config?.nomeAgencia || 'Minha agência')}</dd></div><div><dt>Imposto estimado sobre a receita da agência</dt><dd>${esc(numTxt(S.config?.imposto || 0))}%</dd></div></dl><div class="acoes" style="margin-top:14px"><button class="btn" data-acao="editar-config">Editar</button></div></div>
       <div class="caixa"><h3 class="titulo-caixa">Cópia de segurança</h3><p>Baixe um arquivo com todos os dados do sistema ou restaure uma cópia baixada antes.</p><div class="acoes"><button class="btn" data-acao="exportar">Baixar cópia</button><button class="btn btn-sec" data-acao="importar">Restaurar cópia</button></div></div>
+      ${caixaExemplo()}
       <div class="caixa"><h3 class="titulo-caixa">Conta</h3><p>Conectada como ${esc(S.email)}</p><button class="btn btn-perigo" data-acao="sair">Sair da conta</button></div>
     </div>`;
   }
@@ -1408,7 +1410,7 @@ async function importar(arquivo) {
   if (!await confirmar('Restaurar ' + total + ' registros? Os registros com o mesmo código serão substituídos pelos da cópia e os demais continuam como estão.', 'Restaurar')) return;
   const ops = [];
   for (const c of COLECOES) for (const r of (Array.isArray(dados[c]) ? dados[c] : [])) {
-    if (!r || typeof r.id !== 'string' || !/^[a-z0-9]{1,40}$/i.test(r.id)) continue;
+    if (!r || typeof r.id !== 'string' || !/^[a-z0-9-]{1,40}$/i.test(r.id)) continue;
     const l = limpar(c, r);
     const falta = Object.entries(ESQ[c]).some(([k, f]) => f.req && !l[k]);
     if (!falta) ops.push({ col: c, id: r.id, dados: r });
@@ -1418,6 +1420,147 @@ async function importar(arquivo) {
     if (dados.config) await salvar('config', 'geral', dados.config);
     aviso(ops.length + ' registros restaurados');
   } catch (e) { console.error(e); aviso('A restauração parou no meio. Tente de novo.', true); }
+}
+
+
+/* ---------- Dados de exemplo (agência fictícia), com códigos começando por ex- ---------- */
+const PREFIXO_EX = 'ex-';
+function dadosExemplo() {
+  const ops = [];
+  const put = (col, id, obj) => { if (col === 'config' || col === 'modelos') return; ops.push({ col, id, dados: obj }); };
+
+  const pad = n => String(n).padStart(2, '0');
+  const isoD = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  const d = n => { const x = new Date(); x.setHours(12, 0, 0, 0); x.setDate(x.getDate() + n); return isoD(x); };
+  const t = n => Date.now() + n * 86400000;
+  put('config', 'geral', { nomeAgencia: 'Rota Lilás Viagens', imposto: 6 });
+
+  const anivDia = d(3).slice(5);
+  const clientes = [
+    ['c1', { nome: 'Mariana Souza Lima', telefone: '21 99876-5432', email: 'mariana.lima@exemplo.com', documento: '123.456.789-00', nascimento: '1988-' + anivDia, passaporte: 'FX123456', passaporteValidade: d(150), vistos: '', preferencias: 'Prefere assento na janela e hotel perto do centro histórico. Não come carne vermelha.', origem: 'Instagram', obs: 'Viaja com o marido, Pedro.' }],
+    ['c2', { nome: 'Rafael Mendes Costa', telefone: '11 98765-1122', email: 'rafael.costa@exemplo.com', documento: '234.567.890-11', nascimento: '1979-06-14', passaporte: 'GA654321', passaporteValidade: d(1500), vistos: 'Estados Unidos, válido até 2031', preferencias: 'Gosta de hotéis com piscina e de parques temáticos.', origem: 'Indicação', obs: 'Indicado pela Mariana.' }],
+    ['c3', { nome: 'Patrícia Oliveira', telefone: '21 97654-3344', email: 'patricia.oliveira@exemplo.com', documento: '345.678.901-22', nascimento: '1985-09-02', passaporte: '', passaporteValidade: '', vistos: '', preferencias: 'Família com 2 crianças (7 e 10 anos). Quarto família ou apartamento.', origem: 'WhatsApp', obs: '' }],
+    ['c4', { nome: 'Juliana Prado', telefone: '31 99123-4455', email: 'juliana.prado@exemplo.com', documento: '456.789.012-33', nascimento: '1992-02-20', passaporte: '', passaporteValidade: '', vistos: '', preferencias: 'Lua de mel, quer pousada romântica.', origem: 'Site', obs: '' }],
+    ['c5', { nome: 'Renata Azevedo', telefone: '21 98888-5566', email: 'renata.azevedo@exemplo.com', documento: '567.890.123-44', nascimento: '1970-11-11', passaporte: 'FB778899', passaporteValidade: d(900), vistos: '', preferencias: 'Viaja com o marido, Carlos. Gostam de vinho e gastronomia.', origem: 'Cliente antigo', obs: 'Clientes desde 2019.' }],
+    ['c6', { nome: 'Beatriz Nogueira', telefone: '41 99777-6677', email: 'beatriz.nogueira@exemplo.com', documento: '678.901.234-55', nascimento: '1995-04-08', passaporte: 'GB112233', passaporteValidade: d(2000), vistos: '', preferencias: 'Ecoturismo e trilhas.', origem: 'Google', obs: '' }],
+    ['c7', { nome: 'Lucas Fernandes', telefone: '21 96666-7788', email: 'lucas.fernandes@exemplo.com', documento: '789.012.345-66', nascimento: '1990-07-30', passaporte: '', passaporteValidade: '', vistos: '', preferencias: '', origem: 'Instagram', obs: '' }]
+  ];
+  for (const [id, c] of clientes) put('clientes', id, { ...c, criadoEm: t(-120), atualizadoEm: t(-10) });
+  const nome = id => clientes.find(c => c[0] === id)[1].nome;
+
+  const forn = [
+    ['f1', { nome: 'Horizonte Operadora', tipo: 'Operadora', contato: 'Fábio', telefone: '11 3333-1000', email: 'reservas@horizonte.exemplo', comissao: 10, condicoes: 'Pagamento em até 7 dias após a reserva. Cancelamento sem multa até 30 dias antes.', problemas: '' }],
+    ['f2', { nome: 'Céu Aberto Consolidadora', tipo: 'Consolidadora', contato: 'Simone', telefone: '11 3333-2000', email: 'emissao@ceuaberto.exemplo', comissao: 0, condicoes: 'Emissão em até 72 horas após a reserva. Tarifa sujeita a alteração até a emissão.', problemas: 'Atrasou a emissão de 2 bilhetes em agosto e a tarifa subiu.' }],
+    ['f3', { nome: 'Pousada Brisa do Mar', tipo: 'Hotel', contato: 'Marta', telefone: '81 3333-3000', email: 'reservas@brisadomar.exemplo', comissao: 12, condicoes: '30% na reserva e o restante até 15 dias antes do check-in.', problemas: '' }],
+    ['f4', { nome: 'Lisboa a Pé Receptivo', tipo: 'Receptivo', contato: 'Joana', telefone: '+351 21 000 0000', email: 'ola@lisboaape.exemplo', comissao: 0, condicoes: 'Pagamento em euro no dia do passeio ou antecipado com 5% de desconto.', problemas: '' }],
+    ['f5', { nome: 'Viaje Tranquilo Seguros', tipo: 'Seguradora', contato: 'Atendimento', telefone: '0800 000 0000', email: 'agencias@viajetranquilo.exemplo', comissao: 15, condicoes: 'Emissão imediata.', problemas: '' }],
+    ['f6', { nome: 'Serra Gaúcha Turismo', tipo: 'Receptivo', contato: 'Eduardo', telefone: '54 3333-6000', email: 'contato@serragaucha.exemplo', comissao: 8, condicoes: 'Transfer e passeios pagos até 10 dias antes.', problemas: '' }]
+  ];
+  for (const [id, f] of forn) put('fornecedores', id, { ...f, criadoEm: t(-200) });
+  const fn = id => forn.find(f => f[0] === id)[1].nome;
+
+  const viagens = [
+    ['v1', { destino: 'Lisboa e Porto', clienteId: 'c1', ida: d(6), volta: d(17), passageiros: 'Mariana Souza Lima\nPedro Lima', status: 'fechada', consultor: 'Júlia', origem: 'Instagram', obs: 'Querem 3 noites no Porto e um dia em Sintra.', docs: { proposta: true, contrato: true, termos: true }, linksDocs: 'Contrato assinado: https://drive.google.com/exemplo-contrato', fechadoEm: t(-2), criadoEm: t(-20), atualizadoEm: t(-1) }],
+    ['v2', { destino: 'Gramado e Canela', clienteId: 'c3', ida: d(-2), volta: d(3), passageiros: 'Patrícia Oliveira\nMarcos Oliveira\nLuísa Oliveira (10 anos)\nTiago Oliveira (7 anos)', status: 'andamento', consultor: 'Júlia', origem: 'WhatsApp', obs: '', docs: { proposta: true, contrato: true, termos: true, documentos: true, vouchers: true, roteiro: true, embarque: true }, fechadoEm: t(-35), criadoEm: t(-45), atualizadoEm: t(-2) }],
+    ['v3', { destino: 'Orlando', clienteId: 'c2', ida: d(75), volta: d(88), passageiros: 'Rafael Mendes Costa\nAna Costa\nBruno Costa (9 anos)', status: 'orcamento', consultor: 'Felipe', origem: 'Indicação', obs: 'Quer 4 parques e hotel com transporte para os parques. Orçamento de até R$ 45 mil.', docs: { proposta: true }, fechadoEm: 0, criadoEm: t(-9), atualizadoEm: t(-7) }],
+    ['v4', { destino: 'Fernando de Noronha', clienteId: 'c4', ida: d(50), volta: d(56), passageiros: 'Juliana Prado\nGustavo Prado', status: 'orcamento', consultor: 'Felipe', origem: 'Site', obs: 'Lua de mel.', docs: {}, fechadoEm: 0, criadoEm: t(-2), atualizadoEm: t(-1) }],
+    ['v5', { destino: 'Buenos Aires', clienteId: 'c5', ida: d(-11), volta: d(-5), passageiros: 'Renata Azevedo\nCarlos Azevedo', status: 'concluida', consultor: 'Júlia', origem: 'Cliente antigo', obs: '', docs: { proposta: true, contrato: true, termos: true, documentos: true, vouchers: true, roteiro: true, embarque: true }, fechadoEm: t(-50), criadoEm: t(-58), atualizadoEm: t(-5) }],
+    ['v6', { destino: 'Santiago e Atacama', clienteId: 'c6', ida: d(-52), volta: d(-42), passageiros: 'Beatriz Nogueira', status: 'concluida', consultor: 'Felipe', origem: 'Google', obs: '', docs: { proposta: true, contrato: true, termos: true, documentos: true, vouchers: true, roteiro: true, embarque: true }, avaliacao: 5, comentario: 'Viagem perfeita, o roteiro do Atacama foi impecável. Já quero a próxima!', fechadoEm: t(-110), criadoEm: t(-118), atualizadoEm: t(-40) }],
+    ['v7', { destino: 'Cancún', clienteId: 'c7', ida: d(30), volta: d(37), passageiros: 'Lucas Fernandes\nCamila Rocha', status: 'perdida', consultor: 'Júlia', origem: 'Instagram', motivoPerda: 'Preço', obs: '', docs: { proposta: true }, fechadoEm: 0, criadoEm: t(-25), atualizadoEm: t(-18) }],
+    ['v8', { destino: 'Paris', clienteId: 'c2', ida: d(20), volta: d(28), passageiros: 'Rafael Mendes Costa\nAna Costa', status: 'cancelada', consultor: 'Felipe', origem: 'Indicação', obs: 'Cancelada por motivo de saúde na família.', docs: { proposta: true, contrato: true, termos: true }, reembolso: 3200, retido: 800, credito: 0, prazoReembolso: d(5), fechadoEm: t(-60), criadoEm: t(-70), atualizadoEm: t(-6) }],
+    ['v9', { destino: 'Porto de Galinhas', clienteId: 'c3', ida: d(-98), volta: d(-91), passageiros: 'Patrícia Oliveira\nMarcos Oliveira\nLuísa Oliveira\nTiago Oliveira', status: 'concluida', consultor: 'Júlia', origem: 'WhatsApp', obs: '', docs: { proposta: true, contrato: true, termos: true, documentos: true, vouchers: true, roteiro: true, embarque: true }, avaliacao: 4, comentario: 'Gostamos muito da pousada. O transfer do aeroporto atrasou 40 minutos.', fechadoEm: t(-140), criadoEm: t(-150), atualizadoEm: t(-90) }],
+    ['v10', { destino: 'Bariloche', clienteId: 'c5', ida: d(40), volta: d(46), passageiros: 'Renata Azevedo\nCarlos Azevedo', status: 'fechada', consultor: 'Felipe', origem: 'Cliente antigo', obs: 'Querem neve e jantar harmonizado.', docs: { proposta: true }, fechadoEm: t(-1), criadoEm: t(-6), atualizadoEm: t(-1) }],
+    ['v11', { destino: 'Madri e Barcelona', clienteId: 'c6', ida: d(90), volta: d(102), passageiros: 'Beatriz Nogueira\nLarissa Nogueira', status: 'perdida', consultor: 'Felipe', origem: 'Google', motivoPerda: 'Fechou com outra agência', obs: '', docs: { proposta: true }, fechadoEm: 0, criadoEm: t(-30), atualizadoEm: t(-21) }]
+  ];
+  for (const [id, v] of viagens) put('viagens', id, { motivoPerda: '', linksDocs: '', avaliacao: 0, comentario: '', reembolso: 0, retido: 0, credito: 0, prazoReembolso: '', ...v, clienteNome: nome(v.clienteId) });
+
+  let n = 0;
+  const item = (v, tipo, descricao, f, custo, venda, status, data, prazo, loc) => put('itens', 'i' + (++n), { viagemId: v, tipo, descricao, fornecedorId: f || '', fornecedorNome: f ? fn(f) : '', localizador: loc || '', data: data || '', prazoEmissao: prazo || '', custo, venda, status, obs: '', criadoEm: t(-15) });
+  item('v1', 'aereo', 'Voo Rio a Lisboa, ida e volta, 2 adultos', 'f2', 8200, 9400, 'emitido', d(6), d(-5), 'KX7Q2M');
+  item('v1', 'hotel', 'Hotel no Chiado, 7 noites, quarto duplo', 'f1', 4100, 4900, 'reservado', d(6), d(2), 'HZ-55821');
+  item('v1', 'hotel', 'Hotel na Ribeira do Porto, 3 noites', 'f1', 1900, 2300, 'reservado', d(13), d(4), 'HZ-55822');
+  item('v1', 'passeio', 'Passeio de um dia em Sintra com guia', 'f4', 600, 850, 'cotado', d(9), d(3));
+  item('v1', 'seguro', 'Seguro viagem Europa, 2 pessoas', 'f5', 380, 520, 'emitido', d(6), '', 'VT-90012');
+  item('v2', 'aereo', 'Voo Rio a Porto Alegre, 4 passageiros', 'f2', 3600, 4200, 'emitido', d(-2), '', 'PL3D8K');
+  item('v2', 'hotel', 'Hotel em Gramado, 5 noites, quarto família', 'f1', 3900, 4650, 'emitido', d(-2), '', 'HZ-50110');
+  item('v2', 'transfer', 'Transfer aeroporto e passeios na serra', 'f6', 900, 1250, 'emitido', d(-2));
+  item('v3', 'aereo', 'Voo Rio a Orlando, 3 passageiros', 'f2', 14500, 16200, 'cotado', d(75));
+  item('v3', 'hotel', 'Hotel com transporte para os parques, 12 noites', 'f1', 13800, 15900, 'cotado', d(75));
+  item('v3', 'ingresso', 'Ingressos para 4 parques, 3 pessoas', 'f1', 7200, 8300, 'cotado', d(76));
+  item('v3', 'seguro', 'Seguro viagem Estados Unidos, 3 pessoas', 'f5', 690, 950, 'cotado', d(75));
+  item('v4', 'aereo', 'Voo Belo Horizonte a Noronha, 2 adultos', 'f2', 5200, 5900, 'cotado', d(50));
+  item('v4', 'hotel', 'Pousada com vista para o mar, 6 noites', 'f3', 9600, 11200, 'cotado', d(50));
+  item('v5', 'aereo', 'Voo Rio a Buenos Aires, 2 adultos', 'f2', 3100, 3600, 'emitido', d(-11), '', 'BA9T4R');
+  item('v5', 'hotel', 'Hotel em Palermo, 6 noites', 'f1', 3300, 3950, 'emitido', d(-11));
+  item('v5', 'passeio', 'Jantar com show de tango', 'f1', 700, 950, 'emitido', d(-9));
+  item('v6', 'aereo', 'Voo Curitiba a Santiago e Calama', 'f2', 4200, 4900, 'emitido', d(-52));
+  item('v6', 'hotel', 'Hotéis em Santiago e San Pedro de Atacama', 'f1', 5100, 6100, 'emitido', d(-52));
+  item('v6', 'passeio', 'Pacote de passeios no Atacama', 'f1', 1800, 2300, 'emitido', d(-49));
+  item('v8', 'aereo', 'Voo Rio a Paris, 2 adultos', 'f2', 7400, 8600, 'cancelado', d(20));
+  item('v8', 'hotel', 'Hotel no Marais, 8 noites', 'f1', 6200, 7300, 'cancelado', d(20));
+  item('v9', 'aereo', 'Voo Rio a Recife, 4 passageiros', 'f2', 3800, 4400, 'emitido', d(-98));
+  item('v9', 'hotel', 'Pousada Brisa do Mar, 7 noites', 'f3', 5600, 6700, 'emitido', d(-98));
+  item('v9', 'transfer', 'Transfer Recife a Porto de Galinhas', 'f3', 400, 600, 'emitido', d(-98));
+  item('v10', 'aereo', 'Voo Rio a Bariloche, 2 adultos', 'f2', 5400, 6200, 'reservado', d(40), d(1), 'BR5W1Z');
+  item('v10', 'hotel', 'Hotel com vista para o lago, 6 noites', 'f1', 6300, 7400, 'reservado', d(40), d(10), 'HZ-60231');
+  item('v10', 'passeio', 'Cerro Catedral e jantar harmonizado', 'f1', 1300, 1700, 'cotado', d(42));
+  item('v7', 'aereo', 'Voo Rio a Cancún, 2 adultos', 'f2', 7900, 8900, 'cotado', d(30));
+  item('v7', 'hotel', 'Resort com tudo incluído, 7 noites', 'f1', 11200, 12900, 'cotado', d(30));
+
+  let k = 0;
+  const lanc = (v, tipo, descricao, valor, venc, pago, f, itemId) => put('lancamentos', 'l' + (++k), { viagemId: v, itemId: itemId || '', tipo, descricao, valor, vencimento: venc, pago: !!pago, pagoEm: pago ? venc : '', fornecedorId: f || '', fornecedorNome: f ? fn(f) : '', criadoEm: t(-15) });
+  lanc('v1', 'receber', 'Parcela 1 de 3', 5990, d(-17), true);
+  lanc('v1', 'receber', 'Parcela 2 de 3', 5990, d(-3), false);
+  lanc('v1', 'receber', 'Parcela 3 de 3', 5990, d(13), false);
+  lanc('v1', 'pagar', 'Voo Rio a Lisboa, ida e volta, 2 adultos', 8200, d(-5), true, 'f2', 'i1');
+  lanc('v1', 'pagar', 'Hotel no Chiado, 7 noites, quarto duplo', 4100, d(2), false, 'f1', 'i2');
+  lanc('v1', 'pagar', 'Hotel na Ribeira do Porto, 3 noites', 1900, d(4), false, 'f1', 'i3');
+  lanc('v1', 'comissao', 'Comissão do seguro viagem', 57, d(20), false, 'f5');
+  lanc('v2', 'receber', 'Pagamento à vista', 10100, d(-35), true);
+  lanc('v2', 'pagar', 'Pacote Gramado', 8400, d(-20), true, 'f1');
+  lanc('v5', 'receber', 'Parcela 1 de 2', 4250, d(-50), true);
+  lanc('v5', 'receber', 'Parcela 2 de 2', 4250, d(-20), true);
+  lanc('v5', 'pagar', 'Aéreo e hotel Buenos Aires', 7100, d(-30), true, 'f1');
+  lanc('v5', 'comissao', 'Comissão da operadora', 330, d(5), false, 'f1');
+  lanc('v6', 'receber', 'Pagamento à vista', 13300, d(-110), true);
+  lanc('v6', 'pagar', 'Pacote Santiago e Atacama', 11100, d(-80), true, 'f1');
+  lanc('v8', 'receber', 'Sinal', 4000, d(-58), true);
+  lanc('v9', 'receber', 'Pagamento à vista', 11700, d(-140), true);
+  lanc('v9', 'pagar', 'Pacote Porto de Galinhas', 9800, d(-120), true, 'f3');
+  lanc('v10', 'receber', 'Entrada', 4000, d(0), false);
+  lanc('v10', 'receber', 'Parcela 2 de 2', 11300, d(30), false);
+  lanc('v10', 'pagar', 'Voo Rio a Bariloche, 2 adultos', 5400, d(1), false, 'f2', 'i26');
+
+  let h = 0;
+  const hist = (v, texto, dias) => put('historico', 'h' + (++h), { viagemId: v, texto, quando: t(dias) });
+  hist('v1', 'Viagem criada como orçamento', -20); hist('v1', 'Proposta impressa ou salva em PDF', -18); hist('v1', 'Status alterado de Orçamento para Fechada', -2);
+  hist('v1', '3 parcelas geradas, total de R$ 17.970,00', -2); hist('v1', 'Marcado como pago: Parcela 1 de 3 (R$ 5.990,00)', -1); hist('v1', 'Contrato assinado: feito', -1);
+  hist('v3', 'Viagem criada como orçamento', -9); hist('v3', 'Mensagem enviada pelo WhatsApp: Confirmação de reserva', -7);
+  hist('v7', 'Status alterado de Orçamento para Perdida', -18); hist('v8', 'Status alterado de Fechada para Cancelada', -6);
+  hist('v10', 'Viagem criada como orçamento', -6); hist('v10', 'Status alterado de Orçamento para Fechada', -1);
+
+  const modelos = [
+    ['Confirmação de reserva', 'Olá, {cliente}! Sua viagem para {destino} está confirmada, com ida em {ida} e volta em {volta}. Em breve enviaremos os vouchers e o roteiro completo. Qualquer dúvida, estamos à disposição.\n\nEquipe {agencia}'],
+    ['Cobrança de parcela', 'Olá, {cliente}! Passando para lembrar que a parcela da sua viagem para {destino} vence em breve. Se o pagamento já foi feito, por favor, desconsidere esta mensagem.\n\nEquipe {agencia}'],
+    ['Lembrete de documentação', 'Olá, {cliente}! Sua viagem para {destino} está chegando. Confira se o passaporte, os vistos e os demais documentos de todos os passageiros estarão válidos na data de {ida}.\n\nEquipe {agencia}'],
+    ['Alteração de voo', 'Olá, {cliente}! A companhia aérea informou uma alteração no voo da sua viagem para {destino}. Já estamos verificando os novos horários e as opções disponíveis e daqui a pouco passamos tudo para você.\n\nEquipe {agencia}'],
+    ['Pós-viagem', 'Olá, {cliente}! Como foi a viagem para {destino}? Queremos saber a sua opinião, com uma nota de 1 a 5, e o que podemos melhorar. Quando quiser planejar a próxima, é só chamar.\n\nEquipe {agencia}'],
+    ['Aniversário', 'Feliz aniversário, {cliente}! Desejamos um novo ano cheio de viagens incríveis.\n\nEquipe {agencia}']
+  ];
+  modelos.forEach(([titulo, texto], i) => put('modelos', 'm' + (i + 1), { titulo, texto, criadoEm: t(-200) }));
+
+  const ref = v => v ? PREFIXO_EX + v : '';
+  return ops.map(o => {
+    const d = { ...o.dados };
+    for (const k of ['clienteId', 'fornecedorId', 'viagemId', 'itemId']) if (k in d) d[k] = ref(d[k]);
+    return { col: o.col, id: PREFIXO_EX + o.id, dados: d };
+  });
+}
+const ehExemplo = x => String(x.id).startsWith(PREFIXO_EX) || String(x.viagemId || '').startsWith(PREFIXO_EX);
+const temExemplo = () => COLECOES.some(c => S[c].some(ehExemplo));
+function caixaExemplo() {
+  const tem = temExemplo();
+  return `<div class="caixa"><h3 class="titulo-caixa">Dados de exemplo</h3><p>${tem ? 'A conta está com os dados da agência fictícia Rota Lilás Viagens. Apagar remove só esses dados e o que foi lançado nas viagens de exemplo, sem mexer nos seus.' : 'Preenche a conta com uma agência fictícia, com 7 clientes, 6 fornecedores e 11 viagens, para conhecer o sistema. Depois, os dados de exemplo podem ser apagados sem mexer nos seus.'}</p><div class="acoes">${tem ? '<button class="btn btn-perigo" data-acao="apagar-exemplo">Apagar dados de exemplo</button>' : '<button class="btn" data-acao="carregar-exemplo">Carregar dados de exemplo</button>'}</div></div>`;
 }
 
 /* ---------- Ações ---------- */
@@ -1542,6 +1685,18 @@ const acoes = {
     campos: [{ k: 'nomeAgencia', rot: 'Nome da agência', max: 100 }, { k: 'imposto', rot: 'Imposto estimado (%)', tipo: 'valor', ajuda: 'Percentual aplicado sobre a receita da agência (venda menos custo, mais comissões). Confirme o número com a contadora.' }],
     onSalvar: async vals => { if (!await salvar('config', 'geral', vals)) return false; aviso('Dados salvos'); }
   }),
+  'carregar-exemplo': async () => {
+    if (!await confirmar('Carregar os dados da agência fictícia Rota Lilás Viagens? Eles ficam misturados com os seus até você apagar, e o botão Apagar dados de exemplo remove só eles.', 'Carregar')) return;
+    try { await emLotes(dadosExemplo()); aviso('Dados de exemplo carregados'); S.aba = 'inicio'; guardarAba(); render(); }
+    catch (e) { console.error(e); aviso('Não foi possível carregar os dados de exemplo.', true); }
+  },
+  'apagar-exemplo': async () => {
+    if (!await confirmar('Apagar os dados de exemplo? Somem os clientes, fornecedores e viagens fictícios e tudo o que foi lançado nessas viagens. Os seus dados continuam como estão.', 'Excluir')) return;
+    const ops = [];
+    for (const c of COLECOES) for (const x of S[c]) if (ehExemplo(x)) ops.push({ col: c, id: x.id, apagar: true });
+    try { await emLotes(ops); if (S.painel && String(S.painel.id).startsWith(PREFIXO_EX)) fecharPainel(); aviso('Dados de exemplo apagados'); }
+    catch (e) { console.error(e); aviso('Não foi possível apagar todos os dados de exemplo. Tente de novo.', true); }
+  },
   'exportar': () => exportar(),
   'importar': () => $('#arquivo-copia').click(),
   'fechar-modal': () => fecharModal(),
@@ -1663,6 +1818,7 @@ onAuthStateChanged(auth, user => {
   }, erro));
 });
 
+caixaExemplo = () => '';
 document.getElementById('restaurar-demo').addEventListener('click', async () => { if (await confirmar('Restaurar o exemplo? Tudo o que você mudou nesta demonstração será desfeito.', 'Restaurar')) location.reload(); });
 </script>
 <script src="/voltar.js" defer></script>
