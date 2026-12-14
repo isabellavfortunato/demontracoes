@@ -184,7 +184,8 @@ main{padding:18px calc(16px + env(safe-area-inset-right)) calc(90px + env(safe-a
 .blocoSessao h4 .n{background:var(--ameixa);color:#fff;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:14px}
 .blocoSessao textarea{min-height:110px}
 .dadosAluno{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px 14px;font-size:15px}
-.dadosAluno div span{display:block;font-size:13px;color:var(--suave);font-family:'Barlow Condensed','Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.dadosAluno div{min-width:0;overflow-wrap:anywhere}
+.dadosAluno div > span:first-child{display:block;font-size:13px;color:var(--suave);font-family:'Barlow Condensed','Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.04em}
 .ajuda{font-size:14px;color:var(--suave);margin:-6px 0 10px}
 
 .historico .itemHist{border:1px solid var(--linha);border-radius:10px;margin-bottom:10px;background:#fff}
@@ -219,7 +220,7 @@ nav.abas .ic{display:none}
   .soCel{display:inline}
   header.topo{padding-top:calc(8px + env(safe-area-inset-top));padding-bottom:8px}
   #btnSair{min-height:38px;padding:4px 12px}
-  nav.abas{position:fixed;top:auto;bottom:0;left:0;right:0;z-index:40;display:grid;grid-template-columns:repeat(5,1fr);gap:0;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);border-top:1px solid var(--linha);border-bottom:none;box-shadow:0 -4px 18px rgba(30,35,64,.06);overflow:visible}
+  nav.abas{position:fixed;top:auto;bottom:0;left:0;right:0;z-index:40;display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);border-top:1px solid var(--linha);border-bottom:none;box-shadow:0 -4px 18px rgba(30,35,64,.06);overflow:visible}
   nav.abas button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:60px;padding:6px 2px 6px;border-bottom:none;border-top:3px solid transparent;font-size:12px;letter-spacing:.06em}
   nav.abas button.ativa{border-top-color:var(--ameixa);border-bottom-color:transparent}
   nav.abas .ic{display:block;width:24px;height:24px}
@@ -335,6 +336,15 @@ nav.abas .ic{display:none}
 }
 @media (max-width:360px){nav.abas button{font-size:12px}}
 
+/* Lista de alunos em linhas */
+.linhasAlunos{background:var(--papel);border:1px solid var(--linha);border-radius:var(--raio);box-shadow:var(--sombra);overflow:hidden}
+.linhaAluno{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:54px;padding:10px 16px;background:none;border:none;border-bottom:1px solid var(--linha);text-align:left}
+.linhaAluno:last-child{border-bottom:none}
+.linhaAluno:hover{background:var(--creme)}
+.linhaAluno .nomeAluno{font-size:18px;font-weight:500;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.linhaAluno .etiquetas{display:flex;gap:6px;flex:none}
+@media (max-width:520px){.linhaAluno{padding:10px 12px;align-items:flex-start}.linhaAluno .nomeAluno{font-size:17px;white-space:normal;overflow:visible;flex:1 1 auto;padding-top:1px}.linhaAluno .etiquetas{gap:4px;flex:0 1 auto;flex-wrap:wrap;justify-content:flex-end;max-width:58%}.linhaAluno .selo{font-size:12px;padding:2px 7px}}
+
 .faixaDemo{background:linear-gradient(90deg,#FCEFD9,#F6D9A8);color:#5A3E16;font-size:14px;padding:8px calc(16px + env(safe-area-inset-right)) 8px calc(16px + env(safe-area-inset-left));padding-top:calc(8px + env(safe-area-inset-top));display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid #F1D3A3}
 .faixaDemo button{border:1px solid currentColor;background:transparent;color:inherit;border-radius:999px;min-height:32px;padding:0 12px;font:inherit;font-weight:600;cursor:pointer}
 </style>
@@ -377,7 +387,6 @@ nav.abas .ic{display:none}
   <nav class="abas" id="abas">
     <button data-aba="agenda" class="ativa"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span class="rotAba">Agenda</span></button>
     <button data-aba="alunos"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-3.8 3.8-6 7.5-6s6.7 2.2 7.5 6"/></svg></span><span class="rotAba">Alunos</span></button>
-    <button data-aba="documentacao"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 3.5h8.5L19 8v12.5H6z"/><path d="M14 3.5V8h5M9 12h7M9 15.5h7M9 19h4"/></svg></span><span class="rotAba">Documentação</span></button>
     <button data-aba="financeiro"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12.5" rx="2.5"/><circle cx="12" cy="12.25" r="2.6"/><path d="M6.5 9.5v5.5M17.5 9.5v5.5"/></svg></span><span class="rotAba">Financeiro</span></button>
     <button data-aba="ajustes"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5"/></svg></span><span class="rotAba">Ajustes</span></button>
   </nav>
@@ -791,7 +800,7 @@ onAuthStateChanged(auth, usuario => {
   estado.uid = usuario.uid;
   $('#emailUsuario').textContent = usuario.email || '';
   $('#telaLogin').hidden = true; $('#telaApp').hidden = false;
-  try { const a = localStorage.getItem('coaching.aba'); if (a) estado.aba = a === 'encontros' ? 'documentacao' : a; } catch (e) { }
+  try { const a = localStorage.getItem('coaching.aba'); if (a) estado.aba = (a === 'encontros' || a === 'documentacao') ? 'alunos' : a; } catch (e) { }
   marcarAba();
   $('#conteudo').innerHTML = '<div class="carregando">Carregando...</div>';
   iniciarAssinaturas();
@@ -842,15 +851,14 @@ $('#abas').addEventListener('click', ev => {
 });
 function marcarAba() { $$('#abas button').forEach(b => b.classList.toggle('ativa', b.dataset.aba === estado.aba)); }
 $('#btnFlutuante').addEventListener('click', () => {
-  if (estado.aba === 'alunos') abrirAluno();
-  else if (estado.aba === 'documentacao') { if (estado.docVisao === 'encontros') abrirEncontro(); else abrirSessao({ semData: true }); }
+  if (estado.aba === 'alunos') { if (estado.docVisao === 'encontros') abrirEncontro(); else abrirAluno(); }
   else if (estado.aba === 'financeiro') abrirPacote();
   else abrirMenuNovo();
 });
 
 function desenhar() {
   const alvo = $('#conteudo');
-  const f = { agenda: telaAgenda, alunos: telaAlunos, documentacao: telaDocumentacao, financeiro: telaFinanceiro, ajustes: telaAjustes }[estado.aba] || telaAgenda;
+  const f = { agenda: telaAgenda, alunos: telaDocumentacao, financeiro: telaFinanceiro, ajustes: telaAjustes }[estado.aba] || telaAgenda;
   const foco = document.activeElement && alvo.contains(document.activeElement) ? document.activeElement.id : null;
   const pos = foco ? document.activeElement.selectionStart : null;
   alvo.innerHTML = f();
@@ -1056,79 +1064,48 @@ function distribuir(evs) {
 /* ============================================================
    Alunos
    ============================================================ */
-function telaAlunos() {
-  const f = estado.filtroAlunos;
-  const busca = f.busca.trim().toLowerCase();
-  const lista = [...estado.alunos.values()]
-    .filter(a => !f.status || (a.status || 'ativo') === f.status)
-    .filter(a => !f.programa || a.programa === f.programa || a.programa === 'ambos')
-    .filter(a => !busca || [a.nome, a.email, a.empresa, a.telefone].some(x => String(x || '').toLowerCase().includes(busca)))
-    .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
-  const todos = [...estado.alunos.values()];
-  let html = `
-  <div class="secao-topo"><h2>Alunos</h2><div class="acoes"><button class="soPc btn" data-acao="novoAluno">Novo aluno</button></div></div>
-  <div class="filtros">
-    <input type="text" id="buscaAluno" placeholder="Buscar por nome, e-mail ou empresa" value="${esc(f.busca)}" data-filtro="busca">
-    <select data-filtro="status"><option value="">Todos os status</option>${Object.entries(STATUS_ALUNO).map(([k, v]) => `<option value="${k}" ${f.status === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
-    <select data-filtro="programa"><option value="">Todos os programas</option><option value="coaching" ${f.programa === 'coaching' ? 'selected' : ''}>Coaching</option><option value="mentoria" ${f.programa === 'mentoria' ? 'selected' : ''}>Mentoria</option></select>
-  </div>`;
-  if (!lista.length) return html + `<div class="cartao vazio">${todos.length ? 'Nenhum aluno com esses filtros.' : `Cadastre o seu primeiro aluno no botão +.<br><br>Se quiser conhecer o sistema antes, carregue alunas fictícias e apague quando terminar.<br><br><button class="btn ouro" data-acao="carregarExemplos">Carregar dados de exemplo</button>`}</div>`;
-  html += `<div class="listaAlunos">`;
-  for (const a of lista) {
-    const p = pacotesDoAluno(a.id).find(x => statusPacote(x) === 'ativo') || pacotesDoAluno(a.id)[0];
-    const prox = proximaSessao(a.id);
-    let pac = '<div class="linhaInfo">Sem pacote</div>';
-    if (p) {
-      const u = usoPacote(p);
-      pac = `<div class="linhaInfo">Pacote: ${u.usadas} de ${u.total} sessões ${precisaRenovar(p) ? '<span class="selo ouro">Renovar</span>' : ''}</div>
-        <div class="progresso"><div style="width:${u.total ? Math.min(100, u.usadas / u.total * 100) : 0}%"></div></div>`;
-    }
-    const atraso = [...estado.pagamentos.values()].some(x => x.alunoId === a.id && statusParcela(x) === 'atrasado');
-    html += `<button class="cartaoAluno" data-acao="ficha" data-id="${a.id}">
-      <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><h3>${esc(a.nome)}</h3>
-      <span style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end">${ehExemplo(a.id) ? '<span class="selo cinza">Exemplo</span>' : ''}<span class="selo ${a.programa === 'mentoria' ? 'ouro' : a.programa === 'ambos' ? 'azul' : 'ameixa'}">${esc(PROGRAMAS[a.programa] || 'Coaching')}</span></span></div>
-      <div class="linhaInfo">${esc([a.profissao, a.empresa].filter(Boolean).join(' · ') || a.email || '')}</div>
-      <div class="linhaInfo">Próxima sessão: ${prox ? `${dataBr(prox.data)} às ${esc(prox.hora)}` : 'nenhuma marcada'}</div>
-      ${pac}
-      ${atraso ? '<div style="margin-top:6px"><span class="selo verm">Pagamento em atraso</span></div>' : ''}
-    </button>`;
-  }
-  return html + `</div>`;
-}
-
 /* ============================================================
    Documentação
    ============================================================ */
 function telaDocumentacao() {
   const v = estado.docVisao;
   let html = `
-  <div class="secao-topo"><h2>Documentação</h2>
-    <div class="acoes">${v === 'encontros' ? '<button class="soPc btn" data-acao="novoEncontro">Novo encontro</button>' : ''}</div></div>
+  <div class="secao-topo"><h2>Alunos</h2>
+    <div class="acoes">${v === 'encontros' ? '<button class="soPc btn" data-acao="novoEncontro">Novo encontro</button>' : '<button class="soPc btn" data-acao="novoAluno">Novo aluno</button>'}</div></div>
   <div class="segmento">
-    <button class="${v === 'sessoes' ? 'ativo' : ''}" data-acao="docVisao" data-v="sessoes">Sessões</button>
+    <button class="${v === 'sessoes' ? 'ativo' : ''}" data-acao="docVisao" data-v="sessoes"><span class="soPc">Coaching e mentoria</span><span class="soCel">Alunos</span></button>
     <button class="${v === 'encontros' ? 'ativo' : ''}" data-acao="docVisao" data-v="encontros"><span class="soPc">Encontros em grupo</span><span class="soCel">Encontros</span></button>
   </div>`;
   return html + (v === 'encontros' ? docEncontros() : docSessoes());
 }
 function docSessoes() {
-  const alunos = [...estado.alunos.values()].sort((a, b) => ((a.status || 'ativo') !== 'ativo') - ((b.status || 'ativo') !== 'ativo') || a.nome.localeCompare(b.nome, 'pt-BR'));
+  const f = estado.filtroAlunos; const busca = f.busca.trim().toLowerCase();
+  const todos = [...estado.alunos.values()];
+  let h = `<div class="filtros">
+    <input type="text" id="buscaAluno" placeholder="Buscar por nome, e-mail ou empresa" value="${esc(f.busca)}" data-filtro="busca">
+    <select data-filtro="status"><option value="">Todos os status</option>${Object.entries(STATUS_ALUNO).map(([k, v]) => `<option value="${k}" ${f.status === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
+  </div>`;
+  if (!todos.length) return h + `<div class="cartao vazio">Cadastre o seu primeiro aluno no botão +.<br><br>Se quiser conhecer o sistema antes, carregue alunas fictícias e apague quando terminar.<br><br><button class="btn ouro" data-acao="carregarExemplos">Carregar dados de exemplo</button></div>`;
+  const alunos = todos
+    .filter(a => !f.status || (a.status || 'ativo') === f.status)
+    .filter(a => !busca || [a.nome, a.email, a.empresa, a.telefone].some(x => String(x || '').toLowerCase().includes(busca)))
+    .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
   const coluna = (prog, titulo, vazio) => {
     const lista = alunos.filter(a => a.programa === prog || a.programa === 'ambos');
-    let h = `<div class="colunaDoc"><h3>${titulo} <span class="contagem">${lista.length}</span></h3>`;
-    if (!lista.length) return h + `<div class="cartao vazio">${vazio}</div></div>`;
+    let c = `<div class="colunaDoc"><h3>${titulo} <span class="contagem">${lista.length}</span></h3>`;
+    if (!lista.length) return c + `<div class="cartao vazio">${vazio}</div></div>`;
+    c += '<div class="linhasAlunos">';
     for (const a of lista) {
-      const p = pacotesDoAluno(a.id).filter(x => x.programa === prog && x.status !== 'cancelado')[0];
-      const u = p ? usoPacote(p) : null;
-      const n = [...estado.sessoes.values()].filter(x => x.alunoId === a.id && (x.programa === 'mentoria' ? 'mentoria' : 'coaching') === prog && x.status !== 'cancelada').length;
-      h += `<button class="itemDoc" data-acao="docAluno" data-id="${a.id}" data-prog="${prog}">
-        <span class="nomeDoc">${esc(a.nome)} ${(a.status || 'ativo') !== 'ativo' ? `<span class="selo cinza">${esc(STATUS_ALUNO[a.status] || '')}</span>` : ''}</span>
-        <span class="infoDoc">${u ? `${u.usadas} de ${u.total} sessões realizadas` : `${n} sess${n === 1 ? 'ão' : 'ões'} registrada${n === 1 ? '' : 's'}`}</span>
-        ${u ? `<span class="progresso"><span style="width:${u.total ? Math.min(100, u.usadas / u.total * 100) : 0}%"></span></span>` : ''}
-        <span class="abrirDoc">Abrir sessões ›</span></button>`;
+      const renovar = pacotesDoAluno(a.id).some(p => p.programa === prog && precisaRenovar(p));
+      const progs = a.programa === 'ambos' ? ['coaching', 'mentoria'] : [prog];
+      c += `<button class="linhaAluno" data-acao="docAluno" data-id="${a.id}" data-prog="${prog}">
+        <span class="nomeAluno">${esc(a.nome)}</span>
+        <span class="etiquetas">${renovar ? '<span class="selo ouro">Renovar</span>' : ''}${ehExemplo(a.id) ? '<span class="selo cinza">Exemplo</span>' : ''}${progs.map(k => k === 'mentoria' ? '<span class="selo azul">Mentoria</span>' : '<span class="selo ameixa">Coaching</span>').join('')}</span>
+      </button>`;
     }
-    return h + '</div>';
+    return c + '</div></div>';
   };
-  return `<div class="duasColunas">${coluna('coaching', 'Coaching', 'Nenhum aluno de coaching.')}${coluna('mentoria', 'Mentoria', 'Nenhum mentorado.')}</div>`;
+  return h + `<div class="duasColunas">${coluna('coaching', 'Coaching', 'Nenhum aluno de coaching com esses filtros.')}${coluna('mentoria', 'Mentoria', 'Nenhum mentorado com esses filtros.')}</div>`;
 }
 function docEncontros() {
   const hj = hoje(); const filtro = estado.filtroEncontros;
@@ -1153,23 +1130,33 @@ function docEncontros() {
   return h + '</div>';
 }
 function abrirDocAluno(id, prog) {
-  let progAtual = prog; let pacoteSel = null;
-  const j = abrirJanela({ titulo: nomeAluno(id), largura: 860, corpo: '<div id="docCorpo"></div>',
-    rodape: `<button class="btn sec soPc" data-a="fechar">Fechar</button><button class="btn" data-a="novaSessao">Nova sessão</button>`,
-    atualizar: () => { if (!estado.alunos.has(id)) { j.fechar(); return; } desenhar_(); } });
-  function desenhar_() {
-    const a = estado.alunos.get(id); if (!a) return;
+  const al0 = estado.alunos.get(id); if (!al0) return;
+  let progAtual = prog || (al0.programa === 'mentoria' ? 'mentoria' : 'coaching'); let pacoteSel = null; let aba = 'sessoes';
+  const j = abrirJanela({ titulo: nomeAluno(id), largura: 880, corpo: '<div id="docCorpo"></div>',
+    rodape: `<button class="btn perigo esq" data-a="apagar">Apagar</button><button class="btn sec soPc" data-a="fechar">Fechar</button><button class="btn" data-a="novaSessao">Nova sessão</button>`,
+    atualizar: () => { if (!estado.alunos.has(id)) { j.fechar(); return; } $('.jcab h2', j.el).textContent = nomeAluno(id); if (aba !== 'dados') desenhar_(); } });
+  function resumo(a) {
+    const pr = proximaSessao(a.id);
+    const p = pacotesDoAluno(a.id).find(x => statusPacote(x) === 'ativo') || pacotesDoAluno(a.id)[0];
+    const atraso = [...estado.pagamentos.values()].some(x => x.alunoId === a.id && statusParcela(x) === 'atrasado');
+    return `<div class="dadosAluno" style="margin-bottom:12px">
+      <div><span>Programa</span>${esc(PROGRAMAS[a.programa] || 'Coaching')}</div>
+      <div><span>Status</span>${esc(STATUS_ALUNO[a.status] || 'Ativo')}</div>
+      <div><span>Contato</span>${esc(a.telefone || '-')}${a.email ? '<br>' + esc(a.email) : ''}</div>
+      <div><span>Profissão e empresa</span>${esc([a.profissao, a.empresa].filter(Boolean).join(' · ') || '-')}</div>
+      <div><span>Início</span>${a.dataInicio ? dataBr(a.dataInicio) : '-'}</div>
+      <div><span>Próxima sessão</span>${pr ? `${dataBr(pr.data)} às ${esc(pr.hora)}` : 'Nenhuma marcada'}</div>
+      <div><span>Pacote atual</span>${p ? `${usoPacote(p).usadas} de ${usoPacote(p).total} sessões ${rotuloPacote(p)}` : 'Sem pacote'}</div>
+      <div><span>Pagamentos</span>${atraso ? '<span class="selo verm">Em atraso</span>' : 'Em dia'}</div>
+    </div>`;
+  }
+  function sessoesHtml(a) {
     const pacs = pacotesDoAluno(id).filter(p => p.programa === progAtual && p.status !== 'cancelado');
     if (!pacoteSel || !pacs.some(p => p.id === pacoteSel)) pacoteSel = pacs[0]?.id || '';
     const ses = [...estado.sessoes.values()].filter(x => x.alunoId === id && (x.programa === 'mentoria' ? 'mentoria' : 'coaching') === progAtual);
     const ferr = [...new Set(ses.flatMap(x => String(x.ferramentas || '').split(/[\n,;]+/).map(t => t.trim()).filter(Boolean)))];
     let h = '';
     if (a.programa === 'ambos') h += `<div class="segmento">${['coaching', 'mentoria'].map(k => `<button class="${progAtual === k ? 'ativo' : ''}" data-a="prog" data-v="${k}">${k === 'coaching' ? 'Coaching' : 'Mentoria'}</button>`).join('')}</div>`;
-    h += `<div class="dadosAluno" style="margin-bottom:12px">
-      <div><span>Programa</span>${progAtual === 'mentoria' ? 'Mentoria' : 'Coaching'}</div>
-      <div><span>Contato</span>${esc(a.telefone || a.email || '-')}</div>
-      <div><span>Início</span>${a.dataInicio ? dataBr(a.dataInicio) : '-'}</div>
-    </div>`;
     if (a.objetivo) h += `<div class="blocoSessao" style="background:var(--dourado-claro);border-color:#F1D3A3"><h4 style="color:#8A6A35">Objetivo do processo</h4><p style="margin:0;white-space:pre-wrap">${esc(a.objetivo)}</p></div>`;
     if (ferr.length) h += `<div class="blocoSessao"><h4>Ferramentas usadas até agora</h4><div class="chipsFerr">${ferr.map(f => `<span>${esc(f)}</span>`).join('')}</div></div>`;
     if (pacs.length) {
@@ -1192,19 +1179,46 @@ function abrirDocAluno(id, prog) {
       for (const x of avulsas) h += `<div class="itemHist"><button type="button" data-a="abrirSes" data-id="${x.id}"><span><b>${x.data ? dataBr(x.data) : 'Sem data'}</b>${x.objetivo ? ' · ' + esc(x.objetivo.slice(0, 60)) : ''}</span>${seloSessao(x.status)}</button></div>`;
       h += '</div>';
     }
+    return h;
+  }
+  function desenhar_() {
+    const a = estado.alunos.get(id); if (!a) return;
+    let h = `<div class="abasFicha">${[['sessoes', 'Sessões'], ['pacotes', 'Pacotes e pagamentos'], ['encontros', 'Encontros em grupo'], ['dados', 'Dados do aluno']].map(([k, v]) => `<button data-aba="${k}" class="${aba === k ? 'ativa' : ''}">${v}</button>`).join('')}</div>`;
+    if (aba !== 'dados') h += resumo(a);
+    if (aba === 'dados') h += `<form id="fFicha">${formAluno(a)}<button class="btn" type="submit">Salvar dados</button></form>`;
+    else if (aba === 'sessoes') h += sessoesHtml(a);
+    else if (aba === 'pacotes') h += fichaPacotes(a);
+    else h += fichaEncontros(a);
     $('#docCorpo', j.el).innerHTML = h;
   }
   desenhar_();
   j.el.addEventListener('change', ev => { if (ev.target.id === 'selPacDoc') { pacoteSel = ev.target.value; desenhar_(); } });
-  j.el.addEventListener('click', ev => {
+  j.el.addEventListener('click', async ev => {
+    const ab = ev.target.closest('.abasFicha button'); if (ab) { aba = ab.dataset.aba; desenhar_(); return; }
     const b = ev.target.closest('[data-a]'); if (!b) return;
     const a = b.dataset.a;
     if (a === 'fechar') j.fechar();
     else if (a === 'prog') { progAtual = b.dataset.v; pacoteSel = null; desenhar_(); }
     else if (a === 'slot') { if (b.dataset.id) abrirSessao({ id: b.dataset.id }); else abrirSessao({ alunoId: id, programa: progAtual, pacoteId: pacoteSel, numero: Number(b.dataset.n), semData: true }); }
     else if (a === 'abrirSes') abrirSessao({ id: b.dataset.id });
-    else if (a === 'novoPacote') abrirPacote({ alunoId: id, programa: progAtual });
     else if (a === 'novaSessao') abrirSessao({ alunoId: id, programa: progAtual, pacoteId: pacoteSel || '', semData: true });
+    else if (a === 'novoPacote') abrirPacote({ alunoId: id, programa: progAtual });
+    else if (a === 'editarPacote') abrirPacote({ id: b.dataset.id });
+    else if (a === 'renovar') renovarPacote(b.dataset.id);
+    else if (a === 'receber') abrirRecebimento(b.dataset.id);
+    else if (a === 'abrirEncontro') abrirEncontro({ id: b.dataset.id });
+    else if (a === 'apagar') {
+      const ses = [...estado.sessoes.values()].filter(s => s.alunoId === id);
+      const pac = [...estado.pacotes.values()].filter(p => p.alunoId === id);
+      const pag = [...estado.pagamentos.values()].filter(p => p.alunoId === id || pac.some(x => x.id === p.pacoteId));
+      if (!await confirmar(`Apagar ${nomeAluno(id)} apaga também ${ses.length} sessões, ${pac.length} pacotes e ${pag.length} pagamentos. Não dá para desfazer.`)) return;
+      const ops = [...ses.map(s => ({ tipo: 'del', colecao: 'sessoes', id: s.id })), ...pac.map(s => ({ tipo: 'del', colecao: 'pacotes', id: s.id })), ...pag.map(s => ({ tipo: 'del', colecao: 'pagamentos', id: s.id })), { tipo: 'del', colecao: 'alunos', id }];
+      try { await emLote(ops); aviso('Aluno apagado.', 'ok'); j.fechar(); } catch (e) { }
+    }
+  });
+  j.el.addEventListener('submit', async ev => {
+    if (ev.target.id !== 'fFicha') return; ev.preventDefault();
+    if (await salvarAluno(ev.target, id)) { aba = 'sessoes'; const a = estado.alunos.get(id); if (a && a.programa !== 'ambos') progAtual = a.programa === 'mentoria' ? 'mentoria' : 'coaching'; desenhar_(); }
   });
 }
 function seloEncontro(s) {
@@ -1355,7 +1369,7 @@ $('#conteudo').addEventListener('click', ev => {
     else abrirReuniao({ id: el.dataset.id });
   }
   else if (a === 'novoAluno') abrirAluno();
-  else if (a === 'ficha') abrirFicha(el.dataset.id);
+  else if (a === 'ficha') abrirDocAluno(el.dataset.id);
   else if (a === 'novoEncontro') abrirEncontro();
   else if (a === 'filtroEnc') { estado.filtroEncontros = el.dataset.v; desenhar(); }
   else if (a === 'docVisao') { estado.docVisao = el.dataset.v; desenhar(); }
@@ -1468,7 +1482,7 @@ function abrirAluno(id) {
     const b = ev.target.closest('[data-a]'); if (!b) return;
     if (b.dataset.a === 'cancelar') return j.fechar();
     const nid = await salvarAluno($('#fAluno', j.el), id);
-    if (nid) { j.fechar(); if (!id) abrirFicha(nid); }
+    if (nid) { j.fechar(); if (!id) abrirDocAluno(nid); }
   });
   setTimeout(() => $('input[name=nome]', j.el)?.focus(), 50);
 }
@@ -1482,75 +1496,6 @@ async function salvarAluno(form, id) {
 }
 
 /* ---------------- Ficha do aluno ---------------- */
-function abrirFicha(id) {
-  let aba = 'sessoes';
-  const j = abrirJanela({ titulo: nomeAluno(id), largura: 860, corpo: '<div id="fichaCorpo"></div>',
-    rodape: `<button class="btn perigo esq" data-a="apagar">Apagar</button><button class="btn sec soPc" data-a="fechar">Fechar</button><button class="btn" data-a="novaSessao">Nova sessão</button>`,
-    atualizar: jj => { if (!estado.alunos.has(id)) { jj.fechar(); return; } if (aba !== 'dados') desenhar_(); $('.jcab h2', jj.el).textContent = nomeAluno(id); } });
-  function desenhar_() {
-    const a = estado.alunos.get(id); if (!a) return;
-    let h = `<div class="abasFicha">${[['sessoes', 'Sessões'], ['pacotes', 'Pacotes e pagamentos'], ['encontros', 'Encontros em grupo'], ['dados', 'Dados do aluno']].map(([k, v]) => `<button data-aba="${k}" class="${aba === k ? 'ativa' : ''}">${v}</button>`).join('')}</div>`;
-    if (aba === 'dados') h += `<form id="fFicha">${formAluno(a)}<button class="btn" type="submit">Salvar dados</button></form>`;
-    else if (aba === 'sessoes') h += fichaSessoes(a);
-    else if (aba === 'pacotes') h += fichaPacotes(a);
-    else h += fichaEncontros(a);
-    $('#fichaCorpo', j.el).innerHTML = h;
-  }
-  desenhar_();
-  j.el.addEventListener('click', async ev => {
-    const t = ev.target;
-    const ab = t.closest('.abasFicha button'); if (ab) { aba = ab.dataset.aba; desenhar_(); return; }
-    const acc = t.closest('.itemHist > button'); if (acc) { const c = acc.nextElementSibling; c.hidden = !c.hidden; return; }
-    const b = t.closest('[data-a]'); if (!b) return;
-    const a = b.dataset.a;
-    if (a === 'fechar') j.fechar();
-    else if (a === 'novaSessao') abrirSessao({ alunoId: id });
-    else if (a === 'editarSessao') abrirSessao({ id: b.dataset.id });
-    else if (a === 'novoPacote') abrirPacote({ alunoId: id });
-    else if (a === 'editarPacote') abrirPacote({ id: b.dataset.id });
-    else if (a === 'renovar') renovarPacote(b.dataset.id);
-    else if (a === 'receber') abrirRecebimento(b.dataset.id);
-    else if (a === 'abrirEncontro') abrirEncontro({ id: b.dataset.id });
-    else if (a === 'apagar') {
-      const ses = [...estado.sessoes.values()].filter(s => s.alunoId === id);
-      const pac = [...estado.pacotes.values()].filter(p => p.alunoId === id);
-      const pag = [...estado.pagamentos.values()].filter(p => p.alunoId === id || pac.some(x => x.id === p.pacoteId));
-      if (!await confirmar(`Apagar ${nomeAluno(id)} apaga também ${ses.length} sessões, ${pac.length} pacotes e ${pag.length} pagamentos. Não dá para desfazer.`)) return;
-      const ops = [...ses.map(s => ({ tipo: 'del', colecao: 'sessoes', id: s.id })), ...pac.map(s => ({ tipo: 'del', colecao: 'pacotes', id: s.id })), ...pag.map(s => ({ tipo: 'del', colecao: 'pagamentos', id: s.id })), { tipo: 'del', colecao: 'alunos', id }];
-      try { await emLote(ops); aviso('Aluno apagado.', 'ok'); j.fechar(); } catch (e) { }
-    }
-  });
-  j.el.addEventListener('submit', async ev => {
-    if (ev.target.id !== 'fFicha') return; ev.preventDefault();
-    if (await salvarAluno(ev.target, id)) { aba = 'sessoes'; desenhar_(); }
-  });
-}
-function fichaSessoes(a) {
-  const lista = [...estado.sessoes.values()].filter(s => s.alunoId === a.id).sort((x, y) => chave(y).localeCompare(chave(x)));
-  let h = `<div class="dadosAluno" style="margin-bottom:14px">
-    <div><span>Programa</span>${esc(PROGRAMAS[a.programa] || '')}</div>
-    <div><span>Status</span>${esc(STATUS_ALUNO[a.status] || 'Ativo')}</div>
-    <div><span>Contato</span>${esc(a.telefone || a.email || '-')}</div>
-    <div><span>Sessões realizadas</span>${lista.filter(s => s.status === 'realizada').length}</div>
-  </div>`;
-  if (a.objetivo) h += `<div class="blocoSessao" style="background:var(--dourado-claro);border-color:#F1D3A3"><h4 style="color:#8A6A35">Objetivo do processo</h4><p style="margin:0;white-space:pre-wrap">${esc(a.objetivo)}</p></div>`;
-  if (!lista.length) return h + `<div class="vazio">Nenhuma sessão registrada. Clique em Nova sessão.</div>`;
-  h += `<div class="historico">`;
-  for (const s of lista) {
-    const n = numeroNoPacote(s); const p = s.pacoteId ? estado.pacotes.get(s.pacoteId) : null;
-    h += `<div class="itemHist"><button type="button"><span><b>${s.data ? `${dataBr(s.data)} ${esc(s.hora || '')}` : 'Sem data'}</b> · ${esc(PROGRAMAS[s.programa] || 'Coaching')}${n && p ? ` · sessão ${n} de ${p.sessoes}` : ''}</span>${seloSessao(s.status)}</button>
-      <div class="conteudo" hidden>
-        <h5>O que foi feito na sessão anterior</h5><p>${esc(s.anterior || '-')}</p>
-        ${s.objetivo ? `<h5>Objetivo desta sessão</h5><p>${esc(s.objetivo)}</p>` : ''}
-        <h5>O que foi trabalhado nesta sessão</h5><p>${esc(s.trabalhado || '-')}</p>
-        ${s.ferramentas ? `<h5>Ferramentas e técnicas usadas</h5><p>${esc(s.ferramentas)}</p>` : ''}
-        <h5>Tarefas de casa para a próxima sessão</h5><p>${esc(s.tarefas || '-')}</p>
-        ${s.anotacoes ? `<h5>Anotações</h5><p>${esc(s.anotacoes)}</p>` : ''}
-        <div style="margin-top:12px"><button class="btn sec pequeno" data-a="editarSessao" data-id="${s.id}">Abrir ficha da sessão</button></div>
-      </div></div>`;
-  }
-  return h + `</div>`;
-}
 function fichaPacotes(a) {
   const lista = pacotesDoAluno(a.id);
   let h = `<div style="margin-bottom:12px"><button class="btn pequeno" data-a="novoPacote">Novo pacote</button></div>`;
