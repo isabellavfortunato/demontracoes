@@ -958,8 +958,11 @@ function itensEntre(ini, fim) {
 }
 
 function telaAgenda() {
-  const ini = estado.semana, fim = somaDias(ini, 6);
-  const itens = itensEntre(ini, fim);
+  // Semana de segunda a sexta; sábado e domingo só aparecem quando têm algo marcado
+  const ini = estado.semana;
+  const itens = itensEntre(ini, somaDias(ini, 6));
+  const dias = [0, 1, 2, 3, 4].concat([5, 6].filter(i => itens.some(x => x.data === somaDias(ini, i))));
+  const fim = somaDias(ini, dias[dias.length - 1]);
   const hi = Math.max(0, Math.min(23, Number(estado.config.horaInicio) || 7));
   const hf = Math.max(hi + 1, Math.min(24, Number(estado.config.horaFim) || 22));
   const alturaHora = 48;
@@ -984,15 +987,15 @@ function telaAgenda() {
   <div class="legenda"><span><i class="cor-coaching"></i>Coaching</span><span><i class="cor-mentoria"></i>Mentoria individual</span><span><i class="cor-grupo"></i>Encontro em grupo</span><span><i class="cor-reuniao"></i>Reunião</span></div>`;
 
   // Grade (computador)
-  html += `<div class="gradeSemana"><div class="cab"></div>`;
-  for (let i = 0; i < 7; i++) {
+  html += `<div class="gradeSemana" style="grid-template-columns:54px repeat(${dias.length},1fr)"><div class="cab"></div>`;
+  for (const i of dias) {
     const d = somaDias(ini, i); const dd = deIso(d);
     html += `<div class="cab ${d === hj ? 'hoje' : ''}"><div class="dsem">${DIAS_CURTOS[dd.getDay()]}</div><div class="dnum">${dd.getDate()}</div></div>`;
   }
   html += `<div class="horas">`;
   for (let h = hi; h < hf; h++) html += `<div>${String(h).padStart(2, '0')}:00</div>`;
   html += `</div>`;
-  for (let i = 0; i < 7; i++) {
+  for (const i of dias) {
     const d = somaDias(ini, i);
     const doDia = itens.filter(x => x.data === d);
     html += `<div class="coluna" data-acao="slot" data-data="${d}" style="height:${(hf - hi) * alturaHora}px">`;
@@ -1011,7 +1014,7 @@ function telaAgenda() {
 
   // Lista por dia (celular)
   html += `<div class="listaDias">`;
-  for (let i = 0; i < 7; i++) {
+  for (const i of dias) {
     const d = somaDias(ini, i); const dd = deIso(d);
     const doDia = itens.filter(x => x.data === d);
     const nd = DIAS[dd.getDay()];
