@@ -73,6 +73,8 @@
   .cabDia .mes{ font-size:10.5px; opacity:.7; }
   .corpo{ padding:6px; display:flex; flex-direction:column; gap:6px; flex:1; }
   .vazio{ font-size:12px; color:rgba(25,38,51,.28); text-align:center; padding:18px 4px; }
+  .grupoChip{ width:100%; text-align:left; background:rgba(62,76,89,.08); border:1px dashed rgba(62,76,89,.35); color:var(--vinho); border-radius:10px; padding:7px 10px; font-family:var(--serif); font-size:12px; font-weight:600; cursor:pointer; }
+  .grupoChip.aberto{ background:rgba(62,76,89,.14); border-style:solid; }
   .rodapeDia{ padding:6px 10px; background:rgba(62,76,89,.06); border-top:1px solid rgba(25,38,51,.08); display:flex; flex-direction:column; gap:2px; }
   .rodapeDia .linha{ display:flex; justify-content:space-between; align-items:baseline; }
   .rodapeDia .rot{ font-size:10.5px; color:var(--cinzaTx); text-transform:uppercase; letter-spacing:.06em; }
@@ -91,8 +93,11 @@
   .conta.prioritaria .nome{ color:#a3240f; }
   .conta.atencao{ background:#fff6e0; border-left-color:#d79000; }
   .conta.atencao .nome{ color:#8a5a00; }
+  .conta.descartada{ background:var(--cinza); border-left-color:var(--cinzaTx); opacity:.5; }
+  .conta.descartada .nome{ text-decoration:line-through; color:var(--cinzaTx); }
   .miniBtn.prio.alta{ background:#c62a12; color:#fff; opacity:1; font-weight:700; }
   .miniBtn.prio.media{ background:#d79000; color:#fff; opacity:1; font-weight:700; }
+  .miniBtn.prio.nao{ background:var(--cinzaTx); color:#fff; opacity:1; font-weight:700; }
   .linhaTopo{ display:flex; align-items:flex-start; gap:6px; }
   .alca{ touch-action:none; cursor:grab; padding:2px 3px; flex-shrink:0; display:flex; align-items:center; }
   .alca:active{ cursor:grabbing; }
@@ -457,11 +462,13 @@
   function nivelPrio(c){
     if(c.prioridade === true || c.prioridade === "alta") return "alta";
     if(c.prioridade === "media") return "media";
+    if(c.prioridade === "nao") return "nao";
     return "";
   }
   function proximoNivel(nivel){
     if(nivel === "alta") return "media";
-    if(nivel === "media") return false;
+    if(nivel === "media") return "nao";
+    if(nivel === "nao") return false;
     return "alta";
   }
   function contasDoDia(data){
@@ -486,7 +493,7 @@
       var td = 0, prio = 0, aten = 0;
       contasDoDia(d).forEach(function(c){
         var st = statusDe(c, d), v = parseValor(valorDe(c, d)), nv = nivelPrio(c);
-        if(st === "aberta"){ td += v; if(nv==="alta") prio += v; else if(nv==="media") aten += v; if(c.tipo==="empresa") e += v; else p += v; }
+        if(st === "aberta" && nv !== "nao"){ td += v; if(nv==="alta") prio += v; else if(nv==="media") aten += v; if(c.tipo==="empresa") e += v; else p += v; }
         else if(st === "paga"){ pago += v; }
       });
       if(refTotDia[i]) refTotDia[i].textContent = "R$ " + formatValor(td);
@@ -539,7 +546,7 @@
     var st = statusDe(c, dataCol);
     var wrap = document.createElement("div");
     var nvl = nivelPrio(c);
-    wrap.className = "conta " + c.tipo + (st==="paga" ? " paga" : "") + (st==="pulada" ? " pulada" : "") + (nvl==="alta" ? " prioritaria" : "") + (nvl==="media" ? " atencao" : "") + (estaSel(c, dataCol) ? " sel" : "");
+    wrap.className = "conta " + c.tipo + (st==="paga" ? " paga" : "") + (st==="pulada" ? " pulada" : "") + (nvl==="alta" ? " prioritaria" : "") + (nvl==="media" ? " atencao" : "") + (nvl==="nao" ? " descartada" : "") + (estaSel(c, dataCol) ? " sel" : "");
     wrap.style.setProperty("--fg", "#2a333c");
     wrap.style.setProperty("--ctrl", "rgba(42,51,60,.14)");
     wrap.dataset.occ = occKey(c, dataCol);
@@ -597,7 +604,7 @@
     var nivel = nivelPrio(c);
     var prio = document.createElement("button");
     prio.className = "miniBtn prio" + (nivel ? " " + nivel : "");
-    prio.title = nivel === "alta" ? "Prioritária (vermelho) · clique para atenção" : (nivel === "media" ? "Atenção (amarelo) · clique para tirar" : "Marcar como prioritária");
+    prio.title = nivel === "alta" ? "Prioritária (vermelho) · clique para atenção" : (nivel === "media" ? "Atenção (amarelo) · clique para não pagar" : (nivel === "nao" ? "Não pagar (cinza) · clique para tirar" : "Marcar como prioritária"));
     prio.textContent = "!";
     prio.addEventListener("click", function(){ c.prioridade = proximoNivel(nivel); salvar(); render(); });
     acoes.appendChild(prio);
@@ -692,11 +699,24 @@
       var corpo = document.createElement("div");
       corpo.className = "corpo";
       var doDia = contasDoDia(data);
+      var ymdCol = chaveDia(data);
       if(doDia.length === 0){
         var vazio = document.createElement("div"); vazio.className = "vazio"; vazio.textContent = "sem contas";
         corpo.appendChild(vazio);
       } else {
-        doDia.forEach(function(c){ corpo.appendChild(criaConta(c, data)); });
+        var visiveis = [], agrupadas = [];
+        doDia.forEach(function(c){ if(estaAgrupado(c, data)) agrupadas.push(c); else visiveis.push(c); });
+        visiveis.forEach(function(c){ corpo.appendChild(criaConta(c, data)); });
+        if(mostrarGrupo[ymdCol]){ agrupadas.forEach(function(c){ corpo.appendChild(criaConta(c, data)); }); }
+        if(agrupadas.length > 0){
+          var totG = 0;
+          agrupadas.forEach(function(c){ if(statusDe(c, data) === "aberta" && nivelPrio(c) !== "nao") totG += parseValor(valorDe(c, data)); });
+          var chip = document.createElement("button");
+          chip.className = "grupoChip" + (mostrarGrupo[ymdCol] ? " aberto" : "");
+          chip.textContent = (mostrarGrupo[ymdCol] ? "▾ " : "▸ ") + agrupadas.length + (agrupadas.length > 1 ? " contas agrupadas" : " conta agrupada") + " · R$ " + formatValor(totG);
+          (function(k){ chip.addEventListener("click", function(){ mostrarGrupo[k] = !mostrarGrupo[k]; render(); }); })(ymdCol);
+          corpo.appendChild(chip);
+        }
       }
       col.appendChild(corpo);
 
@@ -762,6 +782,18 @@
   }
   // ----- Seleção e arrastar cards (toque e mouse) -----
   var selecao = {};
+  var mostrarGrupo = {};
+  function estaAgrupado(conta, data){
+    if(conta.repete === false) return !!conta.agrupado;
+    return !!(conta.agrupadoDias && conta.agrupadoDias.indexOf(chaveDia(data)) !== -1);
+  }
+  function definirAgrupado(conta, data, val){
+    if(conta.repete === false){ if(val) conta.agrupado = true; else delete conta.agrupado; return; }
+    if(!conta.agrupadoDias) conta.agrupadoDias = [];
+    var k = chaveDia(data), i = conta.agrupadoDias.indexOf(k);
+    if(val && i === -1) conta.agrupadoDias.push(k);
+    if(!val && i !== -1) conta.agrupadoDias.splice(i, 1);
+  }
   function occKey(conta, data){ return conta.id + "|" + chaveDia(data); }
   function estaSel(conta, data){ return !!selecao[occKey(conta, data)]; }
   function nSel(){ return Object.keys(selecao).length; }
@@ -773,9 +805,29 @@
       if(!b){ b = document.createElement("div"); b.id = "barraSel"; b.className = "barraSel"; document.body.appendChild(b); }
       b.innerHTML = "";
       var sp = document.createElement("span");
-      sp.textContent = nSel() + (nSel() > 1 ? " selecionadas, arraste um deles" : " selecionada, arraste pela alça");
+      sp.textContent = nSel() + (nSel() > 1 ? " selecionadas" : " selecionada");
+      b.appendChild(sp);
+      var itens = Object.keys(selecao).map(function(kk){ return selecao[kk]; });
+      var temAgrupada = itens.some(function(it){ return estaAgrupado(it.conta, it.data); });
+      var temSolta = itens.some(function(it){ return !estaAgrupado(it.conta, it.data); });
+      if(temSolta){
+        var btnJ = document.createElement("button"); btnJ.textContent = "Juntar";
+        btnJ.addEventListener("click", function(){
+          itens.forEach(function(it){ definirAgrupado(it.conta, it.data, true); });
+          salvar(); limparSel();
+        });
+        b.appendChild(btnJ);
+      }
+      if(temAgrupada){
+        var btnT = document.createElement("button"); btnT.textContent = "Tirar do grupo";
+        btnT.addEventListener("click", function(){
+          itens.forEach(function(it){ definirAgrupado(it.conta, it.data, false); });
+          salvar(); limparSel();
+        });
+        b.appendChild(btnT);
+      }
       var lim = document.createElement("button"); lim.textContent = "Limpar"; lim.addEventListener("click", limparSel);
-      b.appendChild(sp); b.appendChild(lim);
+      b.appendChild(lim);
     } else if(b){ b.remove(); }
   }
 
