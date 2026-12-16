@@ -220,7 +220,7 @@ nav.abas .ic{display:none}
   .soCel{display:inline}
   header.topo{padding-top:calc(8px + env(safe-area-inset-top));padding-bottom:8px}
   #btnSair{min-height:38px;padding:4px 12px}
-  nav.abas{position:fixed;top:auto;bottom:0;left:0;right:0;z-index:40;display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);border-top:1px solid var(--linha);border-bottom:none;box-shadow:0 -4px 18px rgba(30,35,64,.06);overflow:visible}
+  nav.abas{position:fixed;top:auto;bottom:0;left:0;right:0;z-index:40;display:grid;grid-template-columns:repeat(5,1fr);gap:0;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);border-top:1px solid var(--linha);border-bottom:none;box-shadow:0 -4px 18px rgba(30,35,64,.06);overflow:visible}
   nav.abas button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:60px;padding:6px 2px 6px;border-bottom:none;border-top:3px solid transparent;font-size:12px;letter-spacing:.06em}
   nav.abas button.ativa{border-top-color:var(--ameixa);border-bottom-color:transparent}
   nav.abas .ic{display:block;width:24px;height:24px}
@@ -345,6 +345,25 @@ nav.abas .ic{display:none}
 .linhaAluno .etiquetas{display:flex;gap:6px;flex:none}
 @media (max-width:520px){.linhaAluno{padding:10px 12px;align-items:flex-start}.linhaAluno .nomeAluno{font-size:17px;white-space:normal;overflow:visible;flex:1 1 auto;padding-top:1px}.linhaAluno .etiquetas{gap:4px;flex:0 1 auto;flex-wrap:wrap;justify-content:flex-end;max-width:58%}.linhaAluno .selo{font-size:12px;padding:2px 7px}}
 
+/* Painel */
+.gradePainel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:900px;margin:8px auto 0}
+.botaoPainel{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:200px;border-radius:24px;border:1px solid transparent;padding:24px 16px;box-shadow:0 12px 30px rgba(30,35,64,.10);transition:transform .15s ease,box-shadow .15s ease}
+.botaoPainel:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(30,35,64,.14)}
+.botaoPainel:active{transform:translateY(0)}
+.icPainel svg{width:56px;height:56px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.nomePainel{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:28px;font-weight:400;text-transform:uppercase;letter-spacing:.14em}
+.botaoPainel.azulRoyal{background:linear-gradient(160deg,#5677F0,#2E4FCF);color:#fff}
+.botaoPainel.marinho{background:linear-gradient(160deg,#3A4682,#1E2340);color:#fff}
+.botaoPainel.pessego{background:linear-gradient(160deg,#FCEFD9,#F2C98C);color:#5A3E16;border-color:#F1D3A3}
+.botaoPainel.claro{background:var(--papel);color:var(--ameixa);border-color:var(--linha)}
+@media (max-width:820px){
+  .gradePainel{gap:12px}
+  .botaoPainel{min-height:calc((100vh - 290px) / 2);max-height:260px;border-radius:20px;gap:10px}
+  .icPainel svg{width:44px;height:44px}
+  .nomePainel{font-size:22px;letter-spacing:.1em}
+}
+@media (max-width:360px){.nomePainel{font-size:19px}}
+
 .faixaDemo{background:linear-gradient(90deg,#FCEFD9,#F6D9A8);color:#5A3E16;font-size:14px;padding:8px calc(16px + env(safe-area-inset-right)) 8px calc(16px + env(safe-area-inset-left));padding-top:calc(8px + env(safe-area-inset-top));display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid #F1D3A3}
 .faixaDemo button{border:1px solid currentColor;background:transparent;color:inherit;border-radius:999px;min-height:32px;padding:0 12px;font:inherit;font-weight:600;cursor:pointer}
 </style>
@@ -378,14 +397,15 @@ nav.abas .ic{display:none}
 <section id="telaApp" hidden>
   <div class="faixaDemo"><span><strong>Demonstração com dados fictícios.</strong> Tudo funciona, mas nada fica salvo depois que a página é fechada.</span><button type="button" id="btnRestaurar">Restaurar exemplo</button></div>
   <header class="topo">
-    <h1>Coaching e mentoria</h1>
+    <h1 id="tituloTopo" style="cursor:pointer">Coaching e mentoria</h1>
     <div class="direita">
       <span class="email" id="emailUsuario"></span>
       <button id="btnSair" type="button">Sair</button>
     </div>
   </header>
   <nav class="abas" id="abas">
-    <button data-aba="agenda" class="ativa"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span class="rotAba">Agenda</span></button>
+    <button data-aba="painel" class="ativa"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg></span><span class="rotAba">Painel</span></button>
+    <button data-aba="agenda"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span class="rotAba">Agenda</span></button>
     <button data-aba="alunos"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-3.8 3.8-6 7.5-6s6.7 2.2 7.5 6"/></svg></span><span class="rotAba">Alunos</span></button>
     <button data-aba="financeiro"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12.5" rx="2.5"/><circle cx="12" cy="12.25" r="2.6"/><path d="M6.5 9.5v5.5M17.5 9.5v5.5"/></svg></span><span class="rotAba">Financeiro</span></button>
     <button data-aba="ajustes"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5"/></svg></span><span class="rotAba">Ajustes</span></button>
@@ -662,7 +682,7 @@ const estado = {
   uid: null, assinaturas: [],
   alunos: new Map(), sessoes: new Map(), encontros: new Map(), reunioes: new Map(), pacotes: new Map(), pagamentos: new Map(),
   config: { ...PADRAO_CONFIG },
-  aba: 'agenda', semana: segundaDa(new Date()), mesFin: mesAtual(),
+  aba: 'painel', semana: segundaDa(new Date()), mesFin: mesAtual(),
   filtroAlunos: { busca: '', status: 'ativo', programa: '' }, filtroParcelas: 'mes', filtroPacotes: 'ativos', filtroEncontros: 'proximos', docVisao: 'sessoes'
 };
 let janelasAbertas = [];
@@ -800,7 +820,7 @@ onAuthStateChanged(auth, usuario => {
   estado.uid = usuario.uid;
   $('#emailUsuario').textContent = usuario.email || '';
   $('#telaLogin').hidden = true; $('#telaApp').hidden = false;
-  try { const a = localStorage.getItem('coaching.aba'); if (a) estado.aba = (a === 'encontros' || a === 'documentacao') ? 'alunos' : a; } catch (e) { }
+  estado.aba = 'painel';
   marcarAba();
   $('#conteudo').innerHTML = '<div class="carregando">Carregando...</div>';
   iniciarAssinaturas();
@@ -843,12 +863,12 @@ function aoMudar() {
 /* ============================================================
    Navegação
    ============================================================ */
+function irPara(aba) { estado.aba = aba; marcarAba(); desenhar(); window.scrollTo(0, 0); }
 $('#abas').addEventListener('click', ev => {
   const b = ev.target.closest('button[data-aba]'); if (!b) return;
-  estado.aba = b.dataset.aba;
-  try { localStorage.setItem('coaching.aba', estado.aba); } catch (e) { }
-  marcarAba(); desenhar(); window.scrollTo(0, 0);
+  irPara(b.dataset.aba);
 });
+$('#tituloTopo').addEventListener('click', () => irPara('painel'));
 function marcarAba() { $$('#abas button').forEach(b => b.classList.toggle('ativa', b.dataset.aba === estado.aba)); }
 $('#btnFlutuante').addEventListener('click', () => {
   if (estado.aba === 'alunos') { if (estado.docVisao === 'encontros') abrirEncontro(); else abrirAluno(); }
@@ -858,12 +878,12 @@ $('#btnFlutuante').addEventListener('click', () => {
 
 function desenhar() {
   const alvo = $('#conteudo');
-  const f = { agenda: telaAgenda, alunos: telaDocumentacao, financeiro: telaFinanceiro, ajustes: telaAjustes }[estado.aba] || telaAgenda;
+  const f = { painel: telaPainel, agenda: telaAgenda, alunos: telaDocumentacao, financeiro: telaFinanceiro, ajustes: telaAjustes }[estado.aba] || telaPainel;
   const foco = document.activeElement && alvo.contains(document.activeElement) ? document.activeElement.id : null;
   const pos = foco ? document.activeElement.selectionStart : null;
   alvo.innerHTML = f();
   if (foco) { const el = document.getElementById(foco); if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch (e) { } } }
-  $('#btnFlutuante').hidden = estado.aba === 'ajustes';
+  $('#btnFlutuante').hidden = estado.aba === 'ajustes' || estado.aba === 'painel';
 }
 
 /* ============================================================
@@ -939,6 +959,21 @@ function nomeAluno(id) { const a = estado.alunos.get(id); return a ? a.nome : 'A
 function proximaSessao(aid) {
   const agora = `${hoje()} ${new Date().toTimeString().slice(0, 5)}`;
   return [...estado.sessoes.values()].filter(s => s.alunoId === aid && s.status === 'agendada' && chave(s) >= agora).sort((a, b) => chave(a).localeCompare(chave(b)))[0] || null;
+}
+
+/* ============================================================
+   Painel (primeira página)
+   ============================================================ */
+const ICONES = {
+  agenda: '<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+  alunos: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-3.8 3.8-6 7.5-6s6.7 2.2 7.5 6"/></svg>',
+  financeiro: '<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12.5" rx="2.5"/><circle cx="12" cy="12.25" r="2.6"/><path d="M6.5 9.5v5.5M17.5 9.5v5.5"/></svg>',
+  ajustes: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5"/></svg>'
+};
+function telaPainel() {
+  const botoes = [['agenda', 'Agenda', 'azulRoyal'], ['alunos', 'Alunos', 'marinho'], ['financeiro', 'Financeiro', 'pessego'], ['ajustes', 'Ajustes', 'claro']];
+  return `<div class="secao-topo"><h2>Painel</h2></div>
+  <div class="gradePainel">${botoes.map(([aba, nome, cor]) => `<button class="botaoPainel ${cor}" data-acao="irPara" data-aba="${aba}"><span class="icPainel">${ICONES[aba]}</span><span class="nomePainel">${nome}</span></button>`).join('')}</div>`;
 }
 
 /* ============================================================
@@ -1352,6 +1387,7 @@ function telaAjustes() {
 $('#conteudo').addEventListener('click', ev => {
   const el = ev.target.closest('[data-acao]'); if (!el) return;
   const a = el.dataset.acao;
+  if (a === 'irPara') { irPara(el.dataset.aba); return; }
   if (a === 'semana') { estado.semana = somaDias(estado.semana, Number(el.dataset.n)); desenhar(); }
   else if (a === 'semanaHoje') { estado.semana = segundaDa(new Date()); desenhar(); }
   else if (a === 'novo') abrirMenuNovo();
@@ -1992,7 +2028,6 @@ async function carregarExemplos(botao) {
     await emLote(gerarExemplos().map(x => ({ tipo: 'set', colecao: x.colecao, id: x.id, dados: x.dados })));
     aviso('Dados de exemplo carregados. Para apagar, use Ajustes.', 'ok');
     estado.aba = 'agenda'; estado.semana = segundaDa(new Date());
-    try { localStorage.setItem('coaching.aba', 'agenda'); } catch (e) { }
     marcarAba(); desenhar(); window.scrollTo(0, 0);
   } catch (e) { if (botao) botao.disabled = false; }
 }
